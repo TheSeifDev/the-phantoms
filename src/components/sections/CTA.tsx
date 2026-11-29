@@ -29,15 +29,15 @@ export function CTA() {
     }
   }
   return (
-    <section ref={root} id="contact-cta" data-section="Contact" className="relative px-3 pb-6 pt-10 sm:px-4">
-      <div data-cta-panel className="relative mx-auto w-full max-w-[60rem] overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface">
+    <section ref={root} id="contact-cta" data-section="Contact" className="wrap relative pb-6 pt-10">
+      <div data-cta-panel className="relative w-full overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
           <div className="translate-y-1/2">
             <div data-sunrise className="sun h-[16rem] w-[16rem] sm:h-[24rem] sm:w-[24rem]" />
           </div>
         </div>
         <Hud />
-        <div className="relative flex min-h-[30rem] flex-col justify-between gap-12 p-7 sm:min-h-[34rem] sm:p-12">
+        <div className="relative flex min-h-[28rem] flex-col justify-between gap-10 p-7 sm:min-h-[31rem] sm:p-12">
           <div data-cta-copy className="flex items-start justify-between gap-4">
             <Caption lines={["Start a", "conversation"]} />
             <div className="mono text-right text-[0.6rem] uppercase tracking-[0.18em] text-muted">

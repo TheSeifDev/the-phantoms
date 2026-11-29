@@ -22,7 +22,7 @@ export function HexAvatar({
     .toUpperCase();
   const bg =
     tone === "red"
-      ? "linear-gradient(140deg,#ff4d6a,#b30000)"
+      ? "linear-gradient(140deg,#60a5fa,#3730a3)"
       : tone === "dark"
         ? "linear-gradient(140deg,#2a2a31,#0d0d11)"
         : "linear-gradient(140deg,#ffffff,#d9d5cc)";
@@ -64,7 +64,7 @@ export function HexOutline({
 }
 
 /** Multiplayer-style pointer arrow with a name tag. */
-export function CursorTag({ name, color = "#e8173a", className = "" }: { name: string; color?: string; className?: string }) {
+export function CursorTag({ name, color = "#2f8cff", className = "" }: { name: string; color?: string; className?: string }) {
   return (
     <span className={`pointer-events-none inline-flex items-start ${className}`}>
       <svg width="20" height="20" viewBox="0 0 18 18" className="drop-shadow-[0_4px_8px_rgba(0,0,0,.4)]">

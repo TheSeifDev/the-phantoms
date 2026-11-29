@@ -31,3 +31,4 @@
 - Memories: restored the previous polaroid (draggable + lightbox) section on home. Real photos still missing → drop up to 6 into public/memories.
 - Client UX: QuickContact dock (Start a project + WhatsApp), navbar CTA "Start a project", flagship → /contact?type=saas.
 - AI stand-in memory images exist in art-src/mem-*.jpg (not used on site).
+- v4.1: accent moved fully cool (light #0b6fe6 cobalt / dark #38bdf8 sky, indigo glow, `--on-red` text token); hero art replaced by HeroField (breathing dot grid + sky/indigo blurred glows, pointer-reactive, 30fps, paused off-screen); CTA panel aligned to .wrap; maple/work images recoloured; logo kept in brand red.

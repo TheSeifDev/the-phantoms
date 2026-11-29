@@ -40,10 +40,10 @@ export function AboutMarkBook() {
 
         <div className="mt-14 grid gap-0 overflow-hidden rounded-[2rem] border border-[var(--inv-line)] sm:grid-cols-[1.1fr_.9fr]">
           <div data-book-reveal className="relative flex min-h-[27rem] items-center justify-center overflow-hidden bg-[#080a0f] p-10 text-white sm:min-h-[42rem] sm:p-16">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(232,23,58,.28),transparent_42%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(47,140,255,.28),transparent_42%)]" />
             <div aria-hidden className="absolute inset-[9%] rounded-[1.5rem] border border-white/10" />
             <HexOutline size={420} className="absolute text-white/25" width={0.8} />
-            <div className="relative drop-shadow-[0_0_30px_rgba(232,23,58,.5)]"><Logo size={250} /></div>
+            <div className="relative drop-shadow-[0_0_30px_rgba(47,140,255,.5)]"><Logo size={250} /></div>
             <span className="mono absolute bottom-7 left-7 text-[0.62rem] uppercase tracking-[0.18em] text-white/50">Phantoms / mask / master</span>
             <span className="mono absolute right-7 top-7 text-[0.62rem] text-red">01—03</span>
           </div>
@@ -65,7 +65,7 @@ export function AboutMarkBook() {
         </div>
 
         <div data-book-reveal className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[["#e8173a", "Energy", "A mark that moves."], ["#07090d", "Depth", "A place for focused work."], ["#eef1f5", "Clarity", "A signal you can read."]].map(([color, title, line]) => (
+          {[["#2f8cff", "Energy", "A mark that moves."], ["#07090d", "Depth", "A place for focused work."], ["#eef1f5", "Clarity", "A signal you can read."]].map(([color, title, line]) => (
             <div key={title} className="border-t border-[var(--inv-line)] pt-5">
               <div className="flex items-center gap-3"><span className="h-5 w-5 rounded-full" style={{ background: color }} /><span className="mono text-[0.62rem] text-[var(--inv-muted)]">{color}</span></div>
               <div className="mt-5 font-display text-xl font-bold tracking-[-0.04em]">{title}</div>

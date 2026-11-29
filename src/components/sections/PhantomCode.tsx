@@ -80,7 +80,7 @@ export function PhantomCode() {
                       <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">{line}</p>
                     </div>
                   </div>
-                  <span aria-hidden className="absolute bottom-[-1px] left-0 h-px w-0 bg-red shadow-[0_0_18px_1px_rgba(232,23,58,.8)] transition-all duration-700 group-hover:w-full" />
+                  <span aria-hidden className="absolute bottom-[-1px] left-0 h-px w-0 bg-red shadow-[0_0_18px_1px_rgba(47,140,255,.8)] transition-all duration-700 group-hover:w-full" />
                 </article>
               ))}
             </div>
@@ -88,7 +88,7 @@ export function PhantomCode() {
               <div>
                 <div className="mono text-[0.58rem] uppercase tracking-[0.2em] text-muted">The system underneath</div>
                 <div className="mt-4 flex items-center gap-2">
-                  <span className="h-8 w-8 rounded-full bg-red shadow-[0_0_22px_rgba(232,23,58,.5)]" />
+                  <span className="h-8 w-8 rounded-full bg-red shadow-[0_0_22px_rgba(47,140,255,.5)]" />
                   <span className="h-8 w-8 rounded-full bg-[#080a0f] ring-1 ring-white/15" />
                   <span className="h-8 w-8 rounded-full bg-[#eef1f5]" />
                 </div>

@@ -24,7 +24,7 @@ const notes = [
   ["C", "A structure that holds", "The hexagon is a frame for many tracks working as one: sturdy, repeatable and made to connect."],
 ];
 const colors = [
-  ["#e8173a", "Signal", "A mark that moves."],
+  ["#2f8cff", "Signal", "A mark that moves."],
   ["#080a0e", "Ink", "A place for focused work."],
   ["#e8ebf0", "Concrete", "A signal you can read."],
 ];

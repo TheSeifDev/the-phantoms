@@ -7,6 +7,7 @@ import { Button } from "@/components/ui";
 import { Logo } from "@/components/ui/Brand";
 import { Caption, Clock, Kanji, Orbit } from "@/components/kit";
 import { site } from "@/data/site";
+import { HeroField } from "./HeroField";
 
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
@@ -28,11 +29,11 @@ export function HomeHero() {
       gsap.set(q("[data-swash]"), { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.set(q("[data-sun]"), { scale: 0, y: 40 });
       gsap.set(q("[data-in]"), { opacity: 0, y: 24 });
-      gsap.set(q("[data-art]"), { scale: 1.08 });
+      gsap.set(q("[data-art]"), { scale: 1.04, opacity: 0 });
 
       tl.current = gsap
         .timeline({ paused: true, defaults: { ease: "expo.out" } })
-        .to(q("[data-art]"), { scale: 1, duration: 2.4, ease: "power3.out" }, 0)
+        .to(q("[data-art]"), { scale: 1, opacity: 1, duration: 2.4, ease: "power3.out" }, 0)
         .to(ring, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 0)
         .to(q("[data-orbit-ticks], [data-orbit-inner]"), { opacity: 1, duration: 0.8 }, 0.5)
         .to(q("[data-logo]"), { scale: 1, opacity: 1, duration: 1.2 }, 0.25)
@@ -45,7 +46,7 @@ export function HomeHero() {
       // scroll: art sinks, the poster lifts and quiets
       gsap
         .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 } })
-        .to(q("[data-art]"), { yPercent: 10, scale: 1.06, ease: "none" }, 0)
+        .to(q("[data-art]"), { yPercent: 12, opacity: 0.35, ease: "none" }, 0)
         .to(q("[data-stack]"), { yPercent: -18, opacity: 0.15, ease: "none" }, 0)
         .to(q("[data-sun]"), { yPercent: 160, ease: "none" }, 0)
         .to(q(".orbit"), { rotate: 120, ease: "none" }, 0);
@@ -81,9 +82,9 @@ export function HomeHero() {
 
   return (
     <section ref={root} id="intro" data-section="Intro" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-      {/* calm artwork: concrete, still water, misty mountains */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 top-[24%] -z-20 overflow-hidden">
-        <div data-art className="art art-hero mask-top absolute inset-0 origin-bottom" />
+      {/* calm field: breathing dot grid + two soft cool glows */}
+      <div data-art aria-hidden className="absolute inset-0 -z-20 origin-center">
+        <HeroField />
       </div>
       <div data-sun-wrap aria-hidden className="absolute right-[12%] top-[17%] -z-10 sm:right-[17%] sm:top-[19%]">
         <div data-sun className="sun h-[clamp(2.6rem,6.4vw,6.2rem)] w-[clamp(2.6rem,6.4vw,6.2rem)]" />

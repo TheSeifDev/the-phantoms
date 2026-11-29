@@ -44,10 +44,10 @@ const compactProcess = [
 
 function ServiceVisual({ index, title, accent, visual }: { index: string; title: string; accent: string; visual: string }) {
   return (
-    <div className={`relative min-h-[22rem] overflow-hidden rounded-[2.2rem] border border-line bg-gradient-to-br ${visual} p-5 shadow-[0_25px_80px_rgba(232,23,58,.08)] sm:min-h-[28rem] sm:p-8`}>
+    <div className={`relative min-h-[22rem] overflow-hidden rounded-[2.2rem] border border-line bg-gradient-to-br ${visual} p-5 shadow-[0_25px_80px_rgba(47,140,255,.08)] sm:min-h-[28rem] sm:p-8`}>
       <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-red/10 blur-3xl" />
       <div className="relative flex h-full flex-col justify-between">
-        <div className="flex items-center justify-between"><span className="mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">Offer / {index}</span><span className={`h-3 w-3 rounded-full ${accent} shadow-[0_0_18px_rgba(232,23,58,.7)]`} /></div>
+        <div className="flex items-center justify-between"><span className="mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">Offer / {index}</span><span className={`h-3 w-3 rounded-full ${accent} shadow-[0_0_18px_rgba(47,140,255,.7)]`} /></div>
         <div>
           <div className="mb-8 flex items-end gap-2 sm:mb-12"><span className="font-display text-[clamp(5rem,14vw,10rem)] font-extralight leading-[.7] tracking-[-.12em] text-fg/90">{index}</span><span className="mono pb-2 text-xs uppercase tracking-[.18em] text-muted">service lane</span></div>
           <div className="rounded-[1.4rem] border border-line bg-bg/55 p-4 backdrop-blur-xl sm:p-5"><div className="flex items-center justify-between"><span className="font-display text-xl font-bold">{title}</span><ArrowUpRight size={18} className="text-red" /></div><div className="mt-4 h-1.5 w-2/3 rounded-full bg-fg/70" /><div className="mt-2 h-1.5 w-1/2 rounded-full bg-muted/40" /><div className="mt-6 flex gap-2"><span className="h-8 flex-1 rounded-lg bg-red/80" /><span className="h-8 w-1/4 rounded-lg bg-fg/10" /><span className="h-8 w-1/5 rounded-lg bg-fg/10" /></div></div>

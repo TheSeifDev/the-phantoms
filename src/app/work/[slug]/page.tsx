@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function BrowserFrame({ project, compact = false }: { project: NonNullable<ReturnType<typeof getProject>>; compact?: boolean }) {
   return (
-    <div className={`overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#090c11] p-2 shadow-[0_34px_100px_-48px_rgba(232,23,58,.65)] ${compact ? "" : "ring-1 ring-white/5"}`}>
+    <div className={`overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#090c11] p-2 shadow-[0_34px_100px_-48px_rgba(47,140,255,.65)] ${compact ? "" : "ring-1 ring-white/5"}`}>
       <div className="flex h-9 items-center gap-1.5 rounded-t-[1.1rem] border-b border-white/10 bg-[#17171c] px-4"><span className="h-2 w-2 rounded-full bg-[#ff5a75]" /><span className="h-2 w-2 rounded-full bg-[#f2b84b]" /><span className="h-2 w-2 rounded-full bg-[#2bc96f]" /><span className="mono ml-3 flex-1 truncate rounded-md bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/35">{project.slug}.product</span></div>
       <div className={compact ? "h-52 overflow-hidden rounded-b-[1.1rem]" : "h-[min(62vw,39rem)] min-h-[22rem] overflow-hidden rounded-b-[1.1rem]"}><ProjectCover p={project} fit="top" className="object-top" /></div>
     </div>
