@@ -16,7 +16,6 @@ export function PageHero({
   index = "P/00",
   kanji = "幽霊",
   caption = ["Phantoms", "Alexandria"],
-  art = "mountains",
   meta,
   mark,
 }: {
@@ -27,7 +26,6 @@ export function PageHero({
   index?: string;
   kanji?: string;
   caption?: string[];
-  art?: "mountains" | "maple" | "none";
   meta?: [string, string][];
   mark?: ReactNode;
 }) {
@@ -46,7 +44,6 @@ export function PageHero({
       const tl = gsap.timeline({ delay: 0.15 });
       tl.fromTo("[data-ph-ring]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: "expo.inOut" }, 0)
         .fromTo("[data-ph-sun]", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.4, ease: "expo.out" }, 0.25)
-        .fromTo("[data-ph-art]", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power3.out" }, 0)
         .fromTo(ins, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.07 }, 0.45)
         .fromTo("[data-ph-rule]", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.inOut" }, 0.3);
       document.fonts.ready.then(() => {
@@ -56,10 +53,9 @@ export function PageHero({
         gsap.set(h1.querySelectorAll(".ph-word"), { display: "inline-block", clipPath: "inset(-0.6em -0.5em -0.12em -0.5em)" });
         tl.fromTo(split.chars, { yPercent: 118, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.15, ease: "expo.out", stagger: 0.018 }, 0.1);
       });
-      // scroll: title drifts, orbit turns, art sinks
+      // scroll: title drifts, orbit turns
       gsap.to(h1, { yPercent: -18, opacity: 0.25, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
       gsap.to("[data-ph-orbit]", { rotate: 50, yPercent: 18, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
-      gsap.to("[data-ph-art]", { yPercent: 10, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
       return () => split?.revert();
     },
     { scope: root },
@@ -67,10 +63,9 @@ export function PageHero({
 
   return (
     <section ref={root} className="relative isolate overflow-hidden pb-[clamp(3rem,6vw,5rem)] pt-[clamp(7.5rem,17vh,11rem)]">
-      {/* backdrop */}
+      {/* abstract cold-light field — no photographic hero backgrounds */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {art === "mountains" && <div data-ph-art className="art art-hero mask-top absolute inset-x-0 bottom-0 h-[62%] opacity-50 dark:opacity-70" />}
-        {art === "maple" && <div data-ph-art className="art art-maple mask-left absolute inset-y-0 right-0 w-full opacity-70 sm:w-[58%] dark:opacity-25" />}
+        <div className="page-hero-field absolute inset-0" />
         <div data-ph-orbit className="absolute right-[-14vw] top-[6%] hidden aspect-square w-[min(46vw,40rem)] text-fg md:block lg:right-[-6vw] lg:w-[min(38vw,34rem)]">
           <svg viewBox="0 0 200 200" className="h-full w-full overflow-visible" fill="none">
             <circle data-ph-ring cx="100" cy="100" r="96" stroke="currentColor" strokeOpacity=".28" pathLength={1} strokeDasharray="1" />

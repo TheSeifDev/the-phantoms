@@ -14,7 +14,6 @@ export default function Page() {
         label="Flagship products / 02"
         kanji="旗艦"
         caption={["Our own", "products"]}
-        art="mountains"
         meta={[
           ["Products", "2"],
           ["Live", "RAFIQ"],

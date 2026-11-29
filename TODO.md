@@ -32,3 +32,8 @@
 - Client UX: QuickContact dock (Start a project + WhatsApp), navbar CTA "Start a project", flagship → /contact?type=saas.
 - AI stand-in memory images exist in art-src/mem-*.jpg (not used on site).
 - v4.1: accent moved fully cool (light #0b6fe6 cobalt / dark #38bdf8 sky, indigo glow, `--on-red` text token); hero art replaced by HeroField (breathing dot grid + sky/indigo blurred glows, pointer-reactive, 30fps, paused off-screen); CTA panel aligned to .wrap; maple/work images recoloured; logo kept in brand red.
+
+## v4.3 — Work archive + image-free heroes
+- User requirement: “improve صفحه ال work” — upgraded `/work` to a client-oriented archive with type filters/counts, editorial project cards that show status, actual shipped highlight and stack, product case links, clear counts, and a Start a project CTA. No client outcome metrics were invented.
+- User requirement: “مش عايز اي hero بكون صوره bg” — removed all photographic backgrounds from the shared PageHero component and all routes using it; the shared hero now uses a low-contrast cool glow/dot field. Kept project covers and other real content images in their cards/sections.
+- User requirement: “ضيف لل hero home شويه glowing and نغمشه خفيفه جدا” — slightly increased cool glow intensity and added a subtle overlay to the existing non-image HomeHero field.

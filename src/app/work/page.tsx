@@ -4,8 +4,8 @@ import { WorkPage } from "@/components/pages/WorkPage";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
-  title: "Work archive",
-  description: "An editorial archive of products, platforms and experiments shipped by Phantoms.",
+  title: "Selected work",
+  description: "Explore real products built by Phantoms: the challenge, approach, stack and product details behind each project.",
 };
 
 export default function Page() {
@@ -13,17 +13,18 @@ export default function Page() {
     <>
       <PageHero
         index="P/01"
-        label="The archive / 06"
+        label="Project archive / 06"
         kanji="記録"
-        caption={["Shipped", "work"]}
+        caption={["Built for", "real work"]}
         title={
           <>
-            Selected <span className="slant text-red">work.</span>
+            Work, made <span className="slant text-red">useful.</span>
           </>
         }
-        ar="شغلنا بيتكلم."
+        ar="مشاريع بتحل مشاكل حقيقية."
+        meta={[["Projects", "06"], ["In-house", "02"], ["Live / prod", "04"], ["Disciplines", "03"]]}
       >
-        A filterable record of useful products — from operational tools and learning platforms to the two flagship systems we are building in-house.
+        A clear look at the products behind the pitch — their challenge, approach, status and the details that actually shipped. Find a close match for your brief, then explore the full case.
       </PageHero>
       <WorkPage />
       <CTA />

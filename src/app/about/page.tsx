@@ -14,7 +14,6 @@ export default function Page() {
       <PageHero
         index="P/03"
         label="About Phantoms"
-        art="maple"
         kanji="影"
         caption={["Built in", "the shadows"]}
         title={

@@ -512,25 +512,40 @@ button.chip:hover,
 .folder { position: relative; border-radius: var(--r-lg); padding: 0.6rem; background: #000; isolation: isolate; }
 .folder-tab { display: none; }
 
-/* ───────── Artwork (CSS backgrounds so only the active theme's file loads) ───────── */
+/* ───────── Content artwork (kept for editorial panels, never hero backdrops) ───────── */
 .art { background-repeat: no-repeat; background-size: cover; background-position: center bottom; }
-.art-hero { background-image: url(/art/hero-light-sm.webp); }
-.dark .art-hero { background-image: url(/art/hero-dark-sm.webp); }
-@media (min-width: 900px) {
-  .art-hero { background-image: url(/art/hero-light.webp); }
-  .dark .art-hero { background-image: url(/art/hero-dark.webp); }
-}
-/* hero field glows (reference: soft sky + indigo light, blurred) */
+/* Soft cool glow language for the home field and abstract inner-page heroes. */
 .hero-glow {
   background:
-    radial-gradient(closest-side at 42% 40%, rgba(11, 111, 230, 0.12), transparent),
-    radial-gradient(closest-side at 64% 58%, rgba(91, 91, 240, 0.1), transparent);
-  filter: blur(30px);
+    radial-gradient(closest-side at 42% 40%, rgba(11, 111, 230, 0.15), transparent),
+    radial-gradient(closest-side at 64% 58%, rgba(91, 91, 240, 0.12), transparent);
+  filter: blur(36px);
 }
 .dark .hero-glow {
   background:
-    radial-gradient(closest-side at 42% 40%, rgba(56, 189, 248, 0.17), transparent),
-    radial-gradient(closest-side at 64% 58%, rgba(99, 102, 241, 0.15), transparent);
+    radial-gradient(closest-side at 42% 40%, rgba(56, 189, 248, 0.2), transparent),
+    radial-gradient(closest-side at 64% 58%, rgba(99, 102, 241, 0.17), transparent);
+}
+.hero-shade { background: rgba(0, 0, 0, 0.025); }
+.dark .hero-shade { background: rgba(0, 0, 0, 0.055); }
+.page-hero-field {
+  background:
+    radial-gradient(ellipse 34rem 25rem at 76% 34%, rgba(47, 140, 255, 0.09), transparent 72%),
+    radial-gradient(ellipse 25rem 22rem at 86% 52%, rgba(91, 91, 240, 0.055), transparent 76%);
+}
+.dark .page-hero-field {
+  background:
+    radial-gradient(ellipse 34rem 25rem at 76% 34%, rgba(56, 189, 248, 0.12), transparent 72%),
+    radial-gradient(ellipse 25rem 22rem at 86% 52%, rgba(99, 102, 241, 0.09), transparent 76%);
+}
+.page-hero-field::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: radial-gradient(color-mix(in srgb, var(--red) 38%, transparent) 0.8px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse at 76% 36%, #000 0%, transparent 72%);
+  opacity: 0.24;
 }
 .art-maple { background-image: url(/art/concrete-maple.webp); background-position: center; }
 .mask-top { mask-image: linear-gradient(to bottom, transparent 0%, #000 34%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%); }

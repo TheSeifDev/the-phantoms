@@ -127,6 +127,7 @@ export function HeroField({ className = "" }: { className?: string }) {
     <div aria-hidden className={`pointer-events-none absolute inset-0 -z-20 overflow-hidden ${className}`}>
       <div className="hero-glow absolute inset-0" />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+      <div className="hero-shade absolute inset-0" />
     </div>
   );
 }
