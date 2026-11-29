@@ -201,7 +201,7 @@ export function WordScrub({
 }
 
 /* ───────── Count-up ───────── */
-export function Counter({ to, suffix = "", className = "" }: { to: number; suffix?: string; className?: string }) {
+export function Counter({ to, from = 0, suffix = "", className = "" }: { to: number; from?: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useGSAP(
     () => {
@@ -211,10 +211,10 @@ export function Counter({ to, suffix = "", className = "" }: { to: number; suffi
         el.textContent = `${to}${suffix}`;
         return;
       }
-      const o = { v: 0 };
+      const o = { v: from };
       gsap.to(o, {
         v: to,
-        duration: 2.2,
+        duration: 1.5,
         ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 92%", once: true },
         onUpdate: () => {
@@ -226,7 +226,8 @@ export function Counter({ to, suffix = "", className = "" }: { to: number; suffi
   );
   return (
     <span ref={ref} className={className}>
-      0{suffix}
+      {to}
+      {suffix}
     </span>
   );
 }

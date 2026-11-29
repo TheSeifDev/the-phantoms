@@ -1,26 +1,33 @@
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Flagship } from "@/components/sections/Flagship";
-import { Services } from "@/components/sections/Services";
-import { Work } from "@/components/sections/Work";
-import { Process } from "@/components/sections/Process";
-import { Team } from "@/components/sections/Team";
-import { Memories } from "@/components/sections/Memories";
+import { preload } from "react-dom";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeName } from "@/components/home/HomeName";
+import { HomeFlagships } from "@/components/home/HomeFlagships";
+import { HomeCapabilities } from "@/components/home/HomeCapabilities";
+import { HomeWork } from "@/components/home/HomeWork";
+import { HomeProcess } from "@/components/home/HomeProcess";
+import { HomeTeam } from "@/components/home/HomeTeam";
+import { HomeMemories } from "@/components/home/HomeMemories";
 import { CTA } from "@/components/sections/CTA";
 import { memoryPhotos, teamPhotos } from "@/lib/media";
 
 export default function Home() {
+  preload("/art/hero-light.webp", {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: "/art/hero-light-sm.webp 1200w, /art/hero-light.webp 2400w",
+    imageSizes: "100vw",
+  });
   return (
-    <div className="home-refined">
-      <Hero />
-      <About />
-      <Flagship />
-      <Services />
-      <Work />
-      <Process />
-      <Team photos={teamPhotos()} />
-      <Memories photos={memoryPhotos()} />
+    <>
+      <HomeHero />
+      <HomeName />
+      <HomeFlagships />
+      <HomeCapabilities />
+      <HomeWork />
+      <HomeProcess />
+      <HomeTeam photos={teamPhotos()} />
+      <HomeMemories photos={memoryPhotos().slice(0, 6)} />
       <CTA />
-    </div>
+    </>
   );
 }

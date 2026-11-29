@@ -35,7 +35,7 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
       const x = col * w + (row % 2 ? w / 2 : 0);
       const y = row * rowH;
       const el = document.createElement("div");
-      el.style.cssText = `position:absolute;left:${x - w / 2}px;top:${y - s}px;width:${w + 1.5}px;height:${2 * s + 1.5}px;background:#ff2418;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transform:scale(0);will-change:transform`;
+      el.style.cssText = `position:absolute;left:${x - w / 2}px;top:${y - s}px;width:${w + 1.5}px;height:${2 * s + 1.5}px;background:#e3161d;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transform:scale(0);will-change:transform`;
       wrap.appendChild(el);
       tiles.push({ el, d: Math.hypot(x - origin.x, y - origin.y) });
     }

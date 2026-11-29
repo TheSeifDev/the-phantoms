@@ -32,7 +32,7 @@ export function FooterForm() {
   const [v, setV] = useState("");
   return (
     <form
-      className="mt-7 flex max-w-md items-center gap-2 rounded-full border border-line bg-bg/60 p-1.5 pl-5 transition-colors focus-within:border-red"
+      className="mt-7 flex max-w-md items-center gap-2 rounded-full border border-line bg-white/[0.04] p-1.5 pl-5 transition-colors focus-within:border-red"
       onSubmit={(e) => {
         e.preventDefault();
         try {

@@ -1,0 +1,87 @@
+"use client";
+import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { TLink } from "@/components/layout/PageTransition";
+import { Kanji } from "@/components/kit";
+
+const CAPTIONS = ["Night shift", "First demo", "RAFIQ v0.1", "Hackathon", "Team photo", "Alexandria"];
+const DATES = ["NOV 2025", "DEC 2025", "JAN 2026", "FEB 2026", "MAR 2026", "APR 2026"];
+const ROT = [-7, 4, -2, 6, -4, 3];
+
+export function HomeMemories({ photos }: { photos: string[] }) {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const el = root.current;
+      if (!el || prefersReducedMotion()) return;
+      const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", el);
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const deck = el.querySelector<HTMLElement>("[data-deck]")!;
+        const tl = gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "center 50%", scrub: 0.8 } });
+        frames.forEach((f, i) => {
+          const center = (deck.clientWidth - f.clientWidth) / 2 - f.offsetLeft;
+          tl.fromTo(f, { x: center, y: 40 + i * 4, rotate: ROT[i] * 2.2 }, { x: 0, y: 0, rotate: ROT[i], ease: "power2.out" }, 0);
+        });
+      });
+      gsap.fromTo(el.querySelectorAll("[data-m]"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 75%", once: true } });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} id="memories" data-section="Memories" className="relative overflow-hidden border-t border-line sec-pad">
+      <div className="wrap">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <div data-m className="flex items-center gap-4">
+              <span className="mono text-[0.7rem] text-red">07</span>
+              <span className="label">Memories</span>
+            </div>
+            <h2 data-m className="font-display tight mt-6 text-[clamp(2.6rem,5.6vw,5.6rem)] font-extrabold">
+              The frames between <span className="slant text-red">releases.</span>
+            </h2>
+          </div>
+          <div data-m className="flex items-end justify-between gap-6 lg:col-span-5">
+            <p className="script text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">Same vision, bigger impact.</p>
+            <TLink href="/memories" className="inline-flex shrink-0 items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.14em]">
+              <span className="roll" data-text="Open album">
+                <span>Open album</span>
+              </span>
+              <ArrowUpRight size={15} className="text-red" />
+            </TLink>
+          </div>
+        </div>
+
+        <div data-deck className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 sm:mt-20 lg:justify-between lg:gap-0 lg:overflow-visible lg:pb-0">
+          {CAPTIONS.map((c, i) => (
+            <figure
+              key={c}
+              data-frame
+              className="relative w-[64vw] shrink-0 snap-center rounded-[var(--r)] border border-line bg-surface p-2.5 pb-0 sm:w-[16rem] lg:w-[15.4%]"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--r)-8px)] bg-[#0b0b0d]">
+                {photos[i] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photos[i]} alt={c} loading="lazy" className="h-full w-full object-cover" />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center text-white/20">
+                    <Kanji className="text-3xl">記憶</Kanji>
+                    <span className="mono absolute left-3 top-3 text-[0.56rem] tracking-[0.16em] text-white/45">FR {String(i + 1).padStart(2, "0")}</span>
+                    <span className="absolute bottom-3 right-3 h-2 w-2 rounded-full bg-red" />
+                  </div>
+                )}
+              </div>
+              <figcaption className="flex items-center justify-between px-1 py-3">
+                <span className="text-[0.8rem] font-bold">{c}</span>
+                <span className="mono text-[0.56rem] tracking-[0.14em] text-muted">{DATES[i]}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

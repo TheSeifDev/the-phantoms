@@ -8,12 +8,11 @@ import { Preloader } from "@/components/layout/Preloader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Cursor } from "@/components/ui/Brand";
 import { Fx } from "@/components/ui/Fx";
-import { Grain } from "@/components/ui/Grain";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 
 export function Providers({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <SmoothScroll>
         <PageTransition>
           <Preloader />
@@ -22,7 +21,6 @@ export function Providers({ children, footer }: { children: ReactNode; footer?: 
           {footer}
           <ScrollProgress />
           <Fx />
-          <Grain />
           <Cursor />
         </PageTransition>
       </SmoothScroll>

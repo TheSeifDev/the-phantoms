@@ -3,7 +3,7 @@ import {
   Bricolage_Grotesque,
   Montserrat,
   IBM_Plex_Sans_Arabic,
-  Instrument_Serif,
+  Mrs_Saint_Delafield,
 } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/layout/Providers";
@@ -23,15 +23,14 @@ const sub = Montserrat({
 });
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-ar-src",
   display: "swap",
 });
-const serif = Instrument_Serif({
+const script = Mrs_Saint_Delafield({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif-src",
+  variable: "--font-script-src",
   display: "swap",
 });
 
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#efede9" }, { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" }],
   width: "device-width",
   initialScale: 1,
 };
@@ -66,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${sub.variable} ${arabic.variable} ${serif.variable}`}
+      className={`${display.variable} ${sub.variable} ${arabic.variable} ${script.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

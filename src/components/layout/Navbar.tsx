@@ -30,7 +30,22 @@ export function Navbar() {
   }, [ready]);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    let lastY = window.scrollY;
+    let hidden = false;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      const hide = y > 320 && y > lastY + 2;
+      const show = y < lastY - 2 || y < 320;
+      if (bar.current && hide && !hidden) {
+        hidden = true;
+        gsap.to(bar.current, { yPercent: -140, duration: 0.6, ease: "expo.out", overwrite: "auto" });
+      } else if (bar.current && show && hidden) {
+        hidden = false;
+        gsap.to(bar.current, { yPercent: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
+      }
+      lastY = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -91,12 +106,12 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={`pill-nav pointer-events-auto flex items-center gap-1 rounded-full p-1.5 pl-2 transition-shadow duration-500 ${
-            scrolled ? "shadow-[0_12px_40px_-12px_rgba(0,0,0,.6)]" : ""
+            scrolled ? "border-line" : "border-transparent"
           }`}
         >
           <TLink href="/" className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3" data-cursor="HOME" aria-label="Phantoms home">
             <Logo size={32} />
-            <span className="font-display text-[0.95rem] font-extrabold tracking-[-0.03em]">PHANTOMS</span>
+            <span className="font-display slant text-[0.98rem] font-extrabold tracking-[-0.03em]">PHANTOMS</span>
           </TLink>
 
           <div ref={list} className="relative ml-1 hidden items-center lg:flex">
@@ -108,7 +123,9 @@ export function Navbar() {
                 data-href={n.href}
                 className="relative rounded-full px-4 py-2.5 text-[0.8rem] font-semibold tracking-[0.01em] text-fg/80 transition-colors hover:text-fg"
               >
-                {n.label}
+                <span className="roll" data-text={n.label}>
+                  <span>{n.label}</span>
+                </span>
               </TLink>
             ))}
           </div>
@@ -176,6 +193,7 @@ export function Navbar() {
               <ArrowUpRight size={16} />
             </span>
           </TLink>
+          <p className="script text-center text-3xl">Design from the shadow</p>
           <p className="ar text-center text-lg">عندك فكرة؟ خلينا نبنيها.</p>
           <p className="mono text-center text-xs text-muted">{site.email}</p>
         </div>
