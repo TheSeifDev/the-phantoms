@@ -12,9 +12,9 @@ const ideas = [
 ] as const;
 
 const swatches = [
-  ["Phantom Red", "#FF2418", "the spark"],
-  ["Night Ink", "#08080A", "the quiet"],
-  ["Paper White", "#F3F0EA", "the signal"],
+  ["Phantom Red", "#e8173a", "the spark"],
+  ["Night Ink", "#07090d", "the quiet"],
+  ["Paper White", "#eef1f5", "the signal"],
 ];
 
 export function TheMark() {
@@ -70,14 +70,14 @@ export function TheMark() {
 
         <div className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div data-mark-reveal className="relative flex min-h-[24rem] items-center justify-center overflow-hidden rounded-[2rem] border border-line bg-card p-8 sm:min-h-[34rem] sm:p-12">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,36,24,.2),transparent_44%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(232,23,58,.2),transparent_44%)]" />
             <svg aria-hidden viewBox="0 0 200 200" className="absolute h-[94%] w-[94%] text-red/60">
               <path ref={hexPath} d="M100 8 L180 54 L180 146 L100 192 L20 146 L20 54 Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               <path d="M100 22 L166 60 L166 140 L100 178 L34 140 L34 60 Z" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth=".7" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
             <div
               className={`relative transition duration-700 ${active ? "scale-[1.06]" : "scale-100"}`}
-              style={{ filter: active === "red" ? "drop-shadow(0 0 34px rgba(255,36,24,.9))" : active === "mask" ? "drop-shadow(0 0 28px rgba(255,255,255,.3))" : active === "hex" ? "drop-shadow(0 0 42px rgba(255,36,24,.65))" : "drop-shadow(0 0 20px rgba(255,36,24,.36))" }}
+              style={{ filter: active === "red" ? "drop-shadow(0 0 34px rgba(232,23,58,.9))" : active === "mask" ? "drop-shadow(0 0 28px rgba(255,255,255,.3))" : active === "hex" ? "drop-shadow(0 0 42px rgba(232,23,58,.65))" : "drop-shadow(0 0 20px rgba(232,23,58,.36))" }}
             >
               <Logo size={260} className="sm:[&>span>img]:scale-110" />
             </div>
@@ -98,7 +98,7 @@ export function TheMark() {
                   onFocus={() => setActive(idea.id)}
                   onMouseLeave={() => setActive(null)}
                   onBlur={() => setActive(null)}
-                  className={`group relative w-full rounded-[1.4rem] border p-6 text-left transition duration-500 sm:p-8 ${selected ? "border-red bg-red/10 shadow-[0_0_44px_-18px_rgba(255,36,24,.9)]" : "border-line bg-surface/35 hover:border-red/50"}`}
+                  className={`group relative w-full rounded-[1.4rem] border p-6 text-left transition duration-500 sm:p-8 ${selected ? "border-red bg-red/10 shadow-[0_0_44px_-18px_rgba(232,23,58,.9)]" : "border-line bg-surface/35 hover:border-red/50"}`}
                 >
                   <span className={`mono text-[0.68rem] transition ${selected ? "text-red" : "text-muted"}`}>{idea.number}</span>
                   <div className="mt-6 flex items-start justify-between gap-5">
@@ -106,7 +106,7 @@ export function TheMark() {
                     <span className={`mt-1 h-3 w-3 shrink-0 rounded-full transition ${selected ? "glow-dot" : "border border-line-strong"}`} />
                   </div>
                   <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">{idea.line}</p>
-                  <span aria-hidden className={`absolute bottom-0 left-7 h-px bg-red shadow-[0_0_15px_1px_rgba(255,36,24,.9)] transition-all duration-700 ${selected ? "w-[calc(100%-3.5rem)]" : "w-0"}`} />
+                  <span aria-hidden className={`absolute bottom-0 left-7 h-px bg-red shadow-[0_0_15px_1px_rgba(232,23,58,.9)] transition-all duration-700 ${selected ? "w-[calc(100%-3.5rem)]" : "w-0"}`} />
                 </button>
               );
             })}

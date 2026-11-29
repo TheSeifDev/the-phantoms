@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function BrowserFrame({ project, compact = false }: { project: NonNullable<ReturnType<typeof getProject>>; compact?: boolean }) {
   return (
-    <div className={`overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#0b0b0e] p-2 shadow-[0_34px_100px_-48px_rgba(255,36,24,.65)] ${compact ? "" : "ring-1 ring-white/5"}`}>
-      <div className="flex h-9 items-center gap-1.5 rounded-t-[1.1rem] border-b border-white/10 bg-[#17171c] px-4"><span className="h-2 w-2 rounded-full bg-[#ff5a52]" /><span className="h-2 w-2 rounded-full bg-[#f2b84b]" /><span className="h-2 w-2 rounded-full bg-[#2bc96f]" /><span className="mono ml-3 flex-1 truncate rounded-md bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/35">{project.slug}.product</span></div>
+    <div className={`overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#090c11] p-2 shadow-[0_34px_100px_-48px_rgba(232,23,58,.65)] ${compact ? "" : "ring-1 ring-white/5"}`}>
+      <div className="flex h-9 items-center gap-1.5 rounded-t-[1.1rem] border-b border-white/10 bg-[#17171c] px-4"><span className="h-2 w-2 rounded-full bg-[#ff5a75]" /><span className="h-2 w-2 rounded-full bg-[#f2b84b]" /><span className="h-2 w-2 rounded-full bg-[#2bc96f]" /><span className="mono ml-3 flex-1 truncate rounded-md bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/35">{project.slug}.product</span></div>
       <div className={compact ? "h-52 overflow-hidden rounded-b-[1.1rem]" : "h-[min(62vw,39rem)] min-h-[22rem] overflow-hidden rounded-b-[1.1rem]"}><ProjectCover p={project} fit="top" className="object-top" /></div>
     </div>
   );
@@ -35,7 +35,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0b0b0e] pb-14 pt-32 text-white sm:pb-20 sm:pt-40">
+      <section className="relative overflow-hidden bg-[#090c11] pb-14 pt-32 text-white sm:pb-20 sm:pt-40">
         <div className="aura -right-40 top-20 h-[28rem] w-[28rem] opacity-25" />
         <div className="wrap relative">
           <div className="flex flex-wrap items-center justify-between gap-4"><span className="label !text-white/55">Case study / {project.types.join(" · ")}</span><span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-white/45">{project.year}</span></div>

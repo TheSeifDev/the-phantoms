@@ -13,7 +13,7 @@ type FormState = "idle" | "sending" | "ok" | "error";
 
 function Choice({ value, selected, onClick }: { value: string; selected: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={`rounded-full border px-3.5 py-2 text-[0.63rem] font-bold uppercase tracking-[0.1em] transition-all duration-300 ${selected ? "border-red bg-red text-white shadow-[0_0_24px_rgba(255,36,24,.28)]" : "border-line text-muted hover:border-fg hover:text-fg"}`}>
+    <button type="button" aria-pressed={selected} onClick={onClick} className={`rounded-full border px-3.5 py-2 text-[0.63rem] font-bold uppercase tracking-[0.1em] transition-all duration-300 ${selected ? "border-red bg-red text-white shadow-[0_0_24px_rgba(232,23,58,.28)]" : "border-line text-muted hover:border-fg hover:text-fg"}`}>
       {value}
     </button>
   );
@@ -81,7 +81,7 @@ export function ContactForm() {
     return (
       <div className="edge-glow glass grid min-h-[34rem] place-items-center overflow-hidden rounded-[2rem] p-8 text-center sm:p-12">
         <div>
-          <span className="mx-auto grid h-16 w-16 animate-[fadeUp_.6s_ease-out] place-items-center rounded-full bg-red text-white shadow-[0_0_50px_rgba(255,36,24,.6)]"><Check size={29} strokeWidth={2.5} /></span>
+          <span className="mx-auto grid h-16 w-16 animate-[fadeUp_.6s_ease-out] place-items-center rounded-full bg-red text-white shadow-[0_0_50px_rgba(232,23,58,.6)]"><Check size={29} strokeWidth={2.5} /></span>
           <p className="label mt-7 justify-center">Transmission received</p>
           <h3 className="font-display mt-4 text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.06em]">We&apos;re on it.</h3>
           <p className="ar mt-4 text-xl font-semibold">وصلتنا — هنرد عليك قريب.</p>

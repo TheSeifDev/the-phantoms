@@ -62,7 +62,7 @@ export function HomeMemories({ photos }: { photos: string[] }) {
               data-frame
               className="relative w-[64vw] shrink-0 snap-center rounded-[var(--r)] border border-line bg-surface p-2.5 pb-0 sm:w-[16rem] lg:w-[15.4%]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--r)-8px)] bg-[#0b0b0d]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--r)-8px)] bg-[#080a0e]">
                 {photos[i] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={photos[i]} alt={c} loading="lazy" className="h-full w-full object-cover" />

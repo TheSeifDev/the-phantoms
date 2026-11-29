@@ -28,7 +28,7 @@ function Founder({ photo }: { photo?: string }) {
   return (
     <section ref={root} className="relative pb-[clamp(4rem,8vw,7rem)]">
       <div className="wrap">
-        <div data-panel className="ink relative overflow-hidden rounded-[var(--r-lg)] text-[#efede9]">
+        <div data-panel className="ink relative overflow-hidden rounded-[var(--r-lg)] text-[#e8ebf0]">
           <div className="grid lg:grid-cols-12">
             <div className="relative grid min-h-[22rem] place-items-center overflow-hidden p-10 lg:col-span-5 lg:min-h-[36rem]">
               <span aria-hidden className="sun absolute right-[16%] top-[14%] h-14 w-14" />
@@ -85,7 +85,7 @@ function Card({ m, photo }: { m: Member; photo?: string }) {
       data-scramble
       className="group relative flex flex-col overflow-hidden rounded-[var(--r)] border border-line bg-surface p-2 transition-colors duration-500 hover:border-transparent"
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--r)-6px)] bg-[#141417]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--r)-6px)] bg-[#0e1219]">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt={m.name} loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
@@ -209,7 +209,7 @@ function Squads() {
     { scope: root },
   );
   return (
-    <section ref={root} className="ink relative overflow-hidden text-[#efede9]">
+    <section ref={root} className="ink relative overflow-hidden text-[#e8ebf0]">
       <div className="flex min-h-[100svh] flex-col justify-center py-20">
         <div className="wrap flex items-end justify-between gap-6">
           <div>
@@ -241,7 +241,7 @@ function Squads() {
                   <p className="mono mt-2 text-[0.66rem] uppercase tracking-[0.16em] text-white/50">{s.note}</p>
                   <div className="mt-6 flex items-center">
                     {ms.slice(0, 6).map((m, k) => (
-                      <span key={m.id} className="mono -ml-2 grid h-9 w-9 place-items-center rounded-full border-2 border-[#0b0b0d] bg-[#232327] text-[0.56rem] text-white/70 first:ml-0" style={{ zIndex: 10 - k }}>
+                      <span key={m.id} className="mono -ml-2 grid h-9 w-9 place-items-center rounded-full border-2 border-[#080a0e] bg-[#232327] text-[0.56rem] text-white/70 first:ml-0" style={{ zIndex: 10 - k }}>
                         {m.id.slice(3)}
                       </span>
                     ))}
@@ -293,7 +293,7 @@ function MemoriesBand({ photos }: { photos: string[] }) {
           </div>
           <div className="flex shrink-0 items-center justify-center pr-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} data-mf className="-ml-8 aspect-[3/4] w-[clamp(4.6rem,8vw,7rem)] rounded-[14px] border-[5px] border-surface bg-[#141417] first:ml-0 transition-transform duration-500 group-hover:-translate-y-2" style={{ transitionDelay: `${i * 30}ms` }}>
+              <div key={i} data-mf className="-ml-8 aspect-[3/4] w-[clamp(4.6rem,8vw,7rem)] rounded-[14px] border-[5px] border-surface bg-[#0e1219] first:ml-0 transition-transform duration-500 group-hover:-translate-y-2" style={{ transitionDelay: `${i * 30}ms` }}>
                 {photos[i] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={photos[i]} alt="" loading="lazy" className="h-full w-full rounded-[9px] object-cover" />

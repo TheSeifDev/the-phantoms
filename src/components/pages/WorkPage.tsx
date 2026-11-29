@@ -24,7 +24,7 @@ function Card({ p, i }: { p: Project; i: number }) {
           {p.flagship && <span className="mono rounded-full bg-red px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white">Flagship</span>}
           <span className="mono rounded-full bg-black/45 px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">{p.types.join(" / ")}</span>
         </div>
-        <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-[#efede9] text-[#0b0b0d] opacity-0 transition duration-500 [transition-timing-function:var(--ease)] group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-[#e8ebf0] text-[#080a0e] opacity-0 transition duration-500 [transition-timing-function:var(--ease)] group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight size={18} />
         </span>
         <Hud className="opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -147,7 +147,7 @@ export function WorkPage() {
             [String(projects.filter((p) => /live|production/i.test(p.status)).length).padStart(2, "0"), "Live or in production"],
             [String(tech), "Technologies shipped"],
           ].map(([v, l], i) => (
-            <div key={l} data-stat className={`flex aspect-[5/4] flex-col justify-between rounded-[var(--r)] p-6 ${i === 0 ? "ink text-[#efede9]" : "card"}`}>
+            <div key={l} data-stat className={`flex aspect-[5/4] flex-col justify-between rounded-[var(--r)] p-6 ${i === 0 ? "ink text-[#e8ebf0]" : "card"}`}>
               <span className="mono text-[0.6rem] uppercase tracking-[0.18em] opacity-60">{l}</span>
               <span className="num-xl slant text-[clamp(3.4rem,6vw,5.6rem)]">{v}</span>
             </div>

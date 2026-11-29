@@ -6,7 +6,7 @@ import { HomeCapabilities } from "@/components/home/HomeCapabilities";
 import { HomeWork } from "@/components/home/HomeWork";
 import { HomeProcess } from "@/components/home/HomeProcess";
 import { HomeTeam } from "@/components/home/HomeTeam";
-import { HomeMemories } from "@/components/home/HomeMemories";
+import { Memories } from "@/components/sections/Memories";
 import { CTA } from "@/components/sections/CTA";
 import { memoryPhotos, teamPhotos } from "@/lib/media";
 
@@ -26,7 +26,7 @@ export default function Home() {
       <HomeWork />
       <HomeProcess />
       <HomeTeam photos={teamPhotos()} />
-      <HomeMemories photos={memoryPhotos().slice(0, 6)} />
+      <Memories index="07" photos={memoryPhotos().slice(0, 6)} />
       <CTA />
     </>
   );

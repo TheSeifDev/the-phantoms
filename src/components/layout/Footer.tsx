@@ -86,7 +86,7 @@ export function Footer() {
         </div>
 
         <div aria-hidden className="relative mt-16 select-none sm:mt-24">
-          <div className="font-display slant w-full relative z-[1] text-center font-extrabold leading-[0.78] tracking-[-0.07em] text-[#1b1b1f]" style={{ fontSize: "clamp(4rem,17.6vw,22rem)" }}>
+          <div className="font-display slant w-full relative z-[1] text-center font-extrabold leading-[0.78] tracking-[-0.07em] text-[#141922]" style={{ fontSize: "clamp(4rem,17.6vw,22rem)" }}>
             PHANTOMS
           </div>
           <span className="jp vertical absolute right-0 top-2 text-sm text-white/30">幽霊</span>

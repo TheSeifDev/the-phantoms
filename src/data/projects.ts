@@ -60,7 +60,7 @@ export const projects: Project[] = [
     status: "Flagship · In development",
     stack: ["Three.js", "ESP32", "MQTT", "TypeScript", "Python"],
     cover: "/work/omni-swarm.webp",
-    hue: ["#ff2418", "#12060a"],
+    hue: ["#e8173a", "#12060a"],
     flagship: true,
     challenge:
       "Swarm behaviour is hard to explain and harder to debug. We needed a way to see, steer and test collective movement long before hardware exists.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     status: "In production",
     stack: ["React 19", "TypeScript", "Vite", "Tailwind v4", "Supabase", "Zustand", "TanStack Query", "Capacitor"],
     repo: "https://github.com/TheSeifDev/dashboard-phantoms",
-    hue: ["#ff5a3c", "#14080a"],
+    hue: ["#ff4d6a", "#14080a"],
     challenge:
       "A 25-person distributed team needs one place to assign work, review it fairly and see who is available — without spreadsheets and chat threads.",
     solution:
@@ -165,7 +165,7 @@ export const services = [
     line: "Marketing sites, learning platforms, company websites and landing pages that look expensive and load fast.",
     items: ["Company & landing sites", "Learning & community platforms", "Dashboards and admin panels", "SEO, performance, accessibility"],
     stack: ["Next.js", "Tailwind", "GSAP", "Three.js"],
-    hue: ["#ff2418", "#3a0000"],
+    hue: ["#e8173a", "#3a0000"],
   },
   {
     n: "02",
@@ -175,7 +175,7 @@ export const services = [
     line: "Cross-platform mobile and desktop apps — offline-first when it matters, native-feeling always.",
     items: ["iOS & Android with Expo", "Desktop with Electron", "Realtime & offline sync", "Devices and IoT integration"],
     stack: ["React Native", "Expo", "Electron", "MQTT"],
-    hue: ["#ff6a2b", "#2a0a00"],
+    hue: ["#ff4d6a", "#2a0a00"],
   },
   {
     n: "03",
@@ -185,7 +185,7 @@ export const services = [
     line: "Multi-tenant products with auth, billing-ready data models and the operational tooling to run them.",
     items: ["Auth, roles and tenancy", "Admin & analytics layers", "AI features & RAG", "API design and integrations"],
     stack: ["NestJS", "PostgreSQL", "Neon", "Supabase"],
-    hue: ["#d4001a", "#1a0005"],
+    hue: ["#c8102e", "#1a0005"],
   },
 ];
 

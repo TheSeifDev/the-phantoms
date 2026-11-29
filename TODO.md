@@ -22,3 +22,12 @@
 ## Next
 - Real photos: public/team/<slug>.webp, public/memories/* (max 6)
 - Pre-existing lint errors (react-hooks set-state-in-effect in Navbar, Preloader, ContactForm, CommandMenu, ready.ts)
+
+## v4 "Cold Light" (round after v3)
+- Palette moved warm → cool: concrete #e8ebf0 / ink #080a0e, red signal #e8173a (dark #ff2a48), new `--ice` glow accent + `.glow`, `.glass-ice`, `.edge-ice`, `.ice-dot`, `.breathe`.
+- Process images + OMNI cover hue-shifted to ice blue (public/opt), hero/maple art cooled from art-src.
+- How we work rebuilt: left → right signal rail (clickable nodes), 01 centred first, track slides left, snap per step, "You get" deliverables + timing.
+- Home flagships rebuilt as twin expanding console; new /flagship products page (pinned circle-wipe switcher, chapters, compare, client transfer, roadmap). Nav gets "Products".
+- Memories: restored the previous polaroid (draggable + lightbox) section on home. Real photos still missing → drop up to 6 into public/memories.
+- Client UX: QuickContact dock (Start a project + WhatsApp), navbar CTA "Start a project", flagship → /contact?type=saas.
+- AI stand-in memory images exist in art-src/mem-*.jpg (not used on site).

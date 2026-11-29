@@ -9,6 +9,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Cursor } from "@/components/ui/Brand";
 import { Fx } from "@/components/ui/Fx";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { QuickContact } from "@/components/layout/QuickContact";
 
 export function Providers({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export function Providers({ children, footer }: { children: ReactNode; footer?: 
           <main id="main">{children}</main>
           {footer}
           <ScrollProgress />
+          <QuickContact />
           <Fx />
           <Cursor />
         </PageTransition>

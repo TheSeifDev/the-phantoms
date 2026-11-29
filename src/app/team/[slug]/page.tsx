@@ -40,7 +40,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
         <div className="wrap">
           <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
             <Fade>
-              <div className="edge-glow relative overflow-hidden rounded-[2rem] border border-line bg-card p-2 shadow-[0_0_80px_-30px_rgba(255,36,24,.5)]">
+              <div className="edge-glow relative overflow-hidden rounded-[2rem] border border-line bg-card p-2 shadow-[0_0_80px_-30px_rgba(232,23,58,.5)]">
                 <div className="relative aspect-[0.82] overflow-hidden rounded-[1.55rem] bg-surface"><MemberVisual member={member} src={photos[member.slug]} className="absolute inset-0 h-full w-full" /><div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4"><div><span className="mono text-[0.58rem] uppercase tracking-[0.2em] text-white/55">Phantom identity</span><p className="font-display mt-2 text-2xl font-extrabold tracking-[-0.06em] text-white">{member.name}</p></div><span className="hex-flat grid h-14 w-14 shrink-0 place-items-center border border-red/70 bg-red/20 mono text-[0.58rem] font-bold text-red">{member.id}</span></div></div>
               </div>
             </Fade>

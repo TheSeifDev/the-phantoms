@@ -41,7 +41,7 @@ export function ThemeToggle() {
         const next = dark ? "light" : "dark";
         const ok = hexWave({
           origin: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
-          cover: next === "light" ? "#efede9" : "#0b0b0d",
+          cover: next === "light" ? "#e8ebf0" : "#080a0e",
           onCovered: () => setTheme(next),
         });
         if (!ok) return;

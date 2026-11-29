@@ -141,7 +141,7 @@ export function Flagship() {
               </div>
               <CloudFace state={face} className="absolute bottom-[-3%] right-[-7%] z-[2] h-[74%] w-[70%] opacity-95 sm:right-[-2%] sm:w-[59%]" />
 
-              <div ref={omniWorld} className="absolute inset-0 z-[3] overflow-hidden bg-[#07070a] text-white" style={{ clipPath: "circle(5% at 72% 43%)" }}>
+              <div ref={omniWorld} className="absolute inset-0 z-[3] overflow-hidden bg-[#06080c] text-white" style={{ clipPath: "circle(5% at 72% 43%)" }}>
                 <SwarmScene progress={progress} className="opacity-95" />
                 <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
                   <div className="flex items-start justify-between gap-4">
@@ -185,7 +185,7 @@ export function Flagship() {
                 </div>
               </article>
 
-              <article data-mobile-product className="relative min-h-[38rem] overflow-hidden rounded-[2.2rem] border border-white/10 bg-[#07070a] p-5 text-white sm:p-7">
+              <article data-mobile-product className="relative min-h-[38rem] overflow-hidden rounded-[2.2rem] border border-white/10 bg-[#06080c] p-5 text-white sm:p-7">
                 <SwarmScene progress={progress} className="opacity-90" />
                 <div className="relative z-10 flex min-h-[36rem] flex-col justify-between">
                   <div className="flex items-center justify-between gap-3"><span className="mono rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.15em]">02 / 02</span><span className="rounded-full bg-red/20 px-3 py-1.5 text-[0.6rem] font-bold text-red">In development</span></div>

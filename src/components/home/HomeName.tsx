@@ -82,7 +82,7 @@ export function HomeName() {
                 <span className="h-8 w-px bg-red" />
                 <Kanji className="text-lg text-[#1a1a1e]">影</Kanji>
               </div>
-              <span className="mono absolute bottom-5 left-5 rounded-full bg-[#efede9]/80 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#0b0b0d] backdrop-blur">
+              <span className="mono absolute bottom-5 left-5 rounded-full bg-[#e8ebf0]/80 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#080a0e] backdrop-blur">
                 fig. 01 — the shadow
               </span>
             </div>
@@ -128,10 +128,10 @@ export function HomeName() {
             </div>
             <div data-promises className="grid gap-px overflow-hidden rounded-[var(--r)] border border-white/10 bg-white/10 sm:grid-cols-3 lg:col-span-8">
               {promises.map(([n, t, d]) => (
-                <article key={n} data-promise className="group relative bg-[#0b0b0d] p-6 transition-colors duration-500 hover:bg-[#151518] sm:p-7">
+                <article key={n} data-promise className="group relative bg-[#080a0e] p-6 transition-colors duration-500 hover:bg-[#10141b] sm:p-7">
                   <div className="num-xl text-[4.2rem] text-white/[0.14] transition-colors duration-500 group-hover:text-red">{n}</div>
                   <h3 className="font-display mt-10 text-xl font-bold tracking-[-0.03em]">{t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#8f8d93]">{d}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#8a93a1]">{d}</p>
                   <span data-promise-line className="absolute inset-x-6 bottom-0 h-[2px] origin-left bg-red sm:inset-x-7" />
                 </article>
               ))}

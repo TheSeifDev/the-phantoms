@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/memories",
     "/process",
     "/contact",
+    "/flagship",
     "/flagship/rafiq",
     "/flagship/omni",
     ...projects.filter((p) => !p.flagship).map((p) => `/work/${p.slug}`),

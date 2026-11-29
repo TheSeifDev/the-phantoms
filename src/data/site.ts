@@ -15,6 +15,7 @@ export const site = {
 
 export const nav = [
   { href: "/work", label: "Work" },
+  { href: "/flagship", label: "Products" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/team", label: "Team" },
@@ -24,6 +25,7 @@ export const nav = [
 export const moreLinks = [
   { href: "/process", label: "Process" },
   { href: "/memories", label: "Memories" },
+  { href: "/flagship", label: "Flagship products" },
   { href: "/flagship/rafiq", label: "RAFIQ" },
   { href: "/flagship/omni", label: "OMNI" },
 ];
@@ -59,6 +61,7 @@ export const processSteps = [
     n: "01",
     image: "/process/discover.jpg",
     title: "Discover",
+    time: "Week 0–1",
     ar: "نفهم الفكرة",
     line: "We sit with the problem, the people and the constraints before touching code.",
     out: ["Problem statement", "Scope & risks", "Success criteria"],
@@ -67,6 +70,7 @@ export const processSteps = [
     n: "02",
     image: "/process/design.jpg",
     title: "Design",
+    time: "Week 1–2",
     ar: "نرسم الشكل",
     line: "Architecture and interface shaped together — data model, API, motion and brand.",
     out: ["Data model", "UI direction", "Clickable prototype"],
@@ -75,6 +79,7 @@ export const processSteps = [
     n: "03",
     image: "/process/build.jpg",
     title: "Build",
+    time: "Weeks 2–8",
     ar: "نبني بإتقان",
     line: "Small, reviewed, typed increments. You see real progress every week, not slides.",
     out: ["Weekly builds", "Typed contracts", "Reusable components"],
@@ -83,6 +88,7 @@ export const processSteps = [
     n: "04",
     image: "/process/ship.jpg",
     title: "Ship",
+    time: "Launch +",
     ar: "نسلّم ونكمل",
     line: "Deploy, measure, iterate. We stay close after launch so it keeps working.",
     out: ["Production deploy", "Monitoring", "Iteration plan"],

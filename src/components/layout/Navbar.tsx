@@ -146,7 +146,7 @@ export function Navbar() {
               data-cursor="TALK"
               className="group flex h-10 items-center gap-2 rounded-full bg-fg pl-5 pr-1.5 text-[0.8rem] font-bold text-bg transition-colors hover:bg-red hover:text-white"
             >
-              Let&apos;s talk
+              Start a project
               <span className="grid h-7 w-7 place-items-center rounded-full bg-red text-white transition-colors group-hover:bg-white group-hover:text-red">
                 <ArrowUpRight size={14} strokeWidth={2.6} />
               </span>

@@ -68,7 +68,7 @@ export function MemberVisual({
           {logo && <Logo size={88} className="absolute bottom-5 right-5 opacity-[0.16] grayscale brightness-200" />}
         </>
       )}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070709]/75 via-transparent to-[#070709]/10" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06080b]/75 via-transparent to-[#06080b]/10" />
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function MemberTile({
       data-wall-card
       data-roster-tile={roster ? "true" : undefined}
       aria-label={`Open Phantom ID for ${member.name}`}
-      className={`group relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/[0.10] bg-card text-left transition-[border-color,box-shadow,transform,filter] duration-700 hover:z-10 hover:-translate-y-1 hover:border-red/80 hover:shadow-[0_0_0_1px_rgba(255,36,24,.45),0_0_42px_-8px_rgba(255,36,24,.72)] ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
+      className={`group relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/[0.10] bg-card text-left transition-[border-color,box-shadow,transform,filter] duration-700 hover:z-10 hover:-translate-y-1 hover:border-red/80 hover:shadow-[0_0_0_1px_rgba(232,23,58,.45),0_0_42px_-8px_rgba(232,23,58,.72)] ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
     >
       <MemberVisual member={member} src={photo} className="absolute inset-0 h-full w-full brightness-[0.68] transition duration-700 group-hover:brightness-100" />
       <span aria-hidden className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08] transition group-hover:ring-red/50" />
@@ -141,7 +141,7 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
       aria-label={`${member.name} Phantom ID`}
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
-      <article className="edge-glow relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#0e0e12] text-white shadow-[0_30px_120px_-30px_rgba(255,36,24,.65)]">
+      <article className="edge-glow relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#0e0e12] text-white shadow-[0_30px_120px_-30px_rgba(232,23,58,.65)]">
         <div aria-hidden className="aura -left-24 -top-24 h-72 w-72 opacity-50" />
         <button type="button" onClick={onClose} aria-label="Close Phantom ID" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/25 text-white transition hover:border-red hover:bg-red">
           <X size={17} />

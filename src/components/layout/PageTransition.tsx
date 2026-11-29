@@ -41,7 +41,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         router.push(href);
         return;
       }
-      const bg = getComputedStyle(document.body).backgroundColor || "#efede9";
+      const bg = getComputedStyle(document.body).backgroundColor || "#e8ebf0";
       hexWave({
         origin: { x: window.innerWidth / 2, y: 0 },
         cover: bg,

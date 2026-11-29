@@ -24,9 +24,9 @@ const notes = [
   ["C", "A structure that holds", "The hexagon is a frame for many tracks working as one: sturdy, repeatable and made to connect."],
 ];
 const colors = [
-  ["#E3161D", "Signal", "A mark that moves."],
-  ["#0B0B0D", "Ink", "A place for focused work."],
-  ["#EFEDE9", "Concrete", "A signal you can read."],
+  ["#e8173a", "Signal", "A mark that moves."],
+  ["#080a0e", "Ink", "A place for focused work."],
+  ["#e8ebf0", "Concrete", "A signal you can read."],
 ];
 const reasons = [
   ["01", "You get the actual team", "No sales layer between the brief and the people shaping the product. You talk to the builders, see the work and make decisions together."],
@@ -79,7 +79,7 @@ function PhantomCode() {
     { scope: root },
   );
   return (
-    <section ref={root} className="ink relative text-[#efede9]">
+    <section ref={root} className="ink relative text-[#e8ebf0]">
       <div className="wrap grid gap-10 py-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -195,12 +195,12 @@ function MarkBook() {
         <SectionHead index="04" label="Mark book" title={<>Why it <span className="slant text-red">looks</span> like this.</>} />
         <div className="mt-14 grid gap-3 lg:grid-cols-12">
           <div className="frame art art-maple relative grid min-h-[24rem] place-items-center lg:col-span-5 lg:row-span-3">
-            <div data-mark className="aspect-square w-[min(64%,20rem)] text-[#0b0b0d]">
+            <div data-mark className="aspect-square w-[min(64%,20rem)] text-[#080a0e]">
               <Orbit className="h-full w-full" inset="18%">
                 <Logo size={220} className="!h-full !w-full" />
               </Orbit>
             </div>
-            <Kanji className="absolute right-6 top-6 text-[1.4rem] text-[#0b0b0d]/40">幽霊</Kanji>
+            <Kanji className="absolute right-6 top-6 text-[1.4rem] text-[#080a0e]/40">幽霊</Kanji>
             <Hud />
           </div>
           {notes.map(([k, t, d]) => (
@@ -215,7 +215,7 @@ function MarkBook() {
         </div>
         <div data-sws className="mt-3 grid gap-3 sm:grid-cols-3">
           {colors.map(([c, t, l]) => (
-            <div key={c} data-sw className="relative flex aspect-[16/9] flex-col justify-between rounded-[var(--r)] border border-line p-6" style={{ background: c, color: c === "#EFEDE9" ? "#0b0b0d" : "#efede9" }}>
+            <div key={c} data-sw className="relative flex aspect-[16/9] flex-col justify-between rounded-[var(--r)] border border-line p-6" style={{ background: c, color: c === "#e8ebf0" ? "#080a0e" : "#e8ebf0" }}>
               <span className="mono text-[0.66rem] uppercase tracking-[0.18em] opacity-70">{c}</span>
               <div>
                 <div className="font-display text-[1.8rem] font-extrabold tracking-[-0.04em]">{t}</div>

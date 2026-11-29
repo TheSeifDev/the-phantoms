@@ -110,7 +110,7 @@ function Lanes() {
           {services.map((s, i) => {
             const d = details[i];
             return (
-              <article key={s.key} id={`lane-${i}`} data-lane className={`relative scroll-mt-24 overflow-hidden rounded-[var(--r-lg)] p-7 sm:p-10 lg:min-h-[78vh] ${i === 0 ? "ink text-[#efede9]" : "card"}`}>
+              <article key={s.key} id={`lane-${i}`} data-lane className={`relative scroll-mt-24 overflow-hidden rounded-[var(--r-lg)] p-7 sm:p-10 lg:min-h-[78vh] ${i === 0 ? "ink text-[#e8ebf0]" : "card"}`}>
                 <div className="flex items-start justify-between gap-6">
                   <span className="mono text-[0.66rem] text-red">{s.n} / Lane</span>
                   <Kanji className={`text-[2rem] ${i === 0 ? "text-white/20" : "text-fg/20"}`}>{d.jp}</Kanji>
@@ -222,7 +222,7 @@ function Rhythm() {
     { scope: root },
   );
   return (
-    <section ref={root} className="ink relative overflow-hidden text-[#efede9]">
+    <section ref={root} className="ink relative overflow-hidden text-[#e8ebf0]">
       <div className="wrap py-[clamp(5rem,10vw,9rem)]">
         <div className="flex items-center gap-4">
           <span className="mono text-[0.7rem] text-red">03</span>
@@ -280,7 +280,7 @@ function Compare() {
             <span data-col aria-hidden className="ink absolute bottom-0 top-0 left-[46%] w-[18%] origin-top rounded-[var(--r)]" />
             <div className="relative grid grid-cols-[46%_18%_18%_18%] items-center pb-5 pt-6">
               <span className="mono pl-2 text-[0.62rem] uppercase tracking-[0.18em] text-muted">Capability</span>
-              <span className="font-display slant text-center text-lg font-extrabold text-[#efede9]">Phantoms</span>
+              <span className="font-display slant text-center text-lg font-extrabold text-[#e8ebf0]">Phantoms</span>
               <span className="mono text-center text-[0.62rem] uppercase tracking-[0.18em] text-muted">Freelancer</span>
               <span className="mono text-center text-[0.62rem] uppercase tracking-[0.18em] text-muted">Agency</span>
             </div>
