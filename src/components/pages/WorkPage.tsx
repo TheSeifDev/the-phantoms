@@ -248,7 +248,7 @@ export function WorkPage() {
   return (
     <section ref={root} className="relative pb-[clamp(4rem,8vw,7rem)]">
       <div className="wrap">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-6 border-y border-line py-5 sm:mb-9 sm:py-6">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-6 border-b border-line py-5 sm:mb-9 sm:py-6">
           <div>
             <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
               Browse the archive
