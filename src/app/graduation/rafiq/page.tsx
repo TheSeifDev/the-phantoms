@@ -352,12 +352,13 @@ export default function RafiqPage() {
                     <ArrowUpRight size={16} />
                   </span>
                 </a>
-                <TLink href="/graduation/omni" className="btn btn-ghost">
-                  <span>Next: OMNI</span>
-                  <span className="btn-icon">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </TLink>
+                <span
+                  aria-disabled="true"
+                  className="inline-flex h-[3.1rem] cursor-not-allowed items-center gap-2.5 rounded-full border border-line bg-surface px-5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted"
+                >
+                  <LockKeyhole size={14} className="text-red" />
+                  <span>OMNI · Under Construction</span>
+                </span>
               </div>
             </div>
           </div>

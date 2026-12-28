@@ -15,6 +15,7 @@ export interface Project {
   cover?: string; // public path, optional
   hue: [string, string]; // gradient fallback
   flagship?: boolean;
+  locked?: boolean;
   challenge: string;
   solution: string;
   highlights: string[];
@@ -57,11 +58,12 @@ export const projects: Project[] = [
     summary:
       "A compact 25 cm open-source biped robot trained with reinforcement learning (sim2real) — playable in a live browser digital twin and deployed straight to physical servos, IMU, camera and onboard compute.",
     role: "Robotics, RL simulation, embedded, CAD, 3D",
-    status: "Graduation · In development",
+    status: "Under Construction",
     stack: ["MuJoCo", "PyTorch RL", "ONNX", "Three.js", "ESP32", "Python", "C++", "MQTT"],
     cover: "/work/omni-swarm.webp",
     hue: ["#7A0606", "#050505"],
     flagship: true,
+    locked: true,
     challenge:
       "Real-world legged robotics is usually locked behind expensive closed hardware. We wanted an open, desk-sized biped you can train in physics simulation and deploy straight onto real motors.",
     solution:

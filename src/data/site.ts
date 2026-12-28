@@ -28,7 +28,6 @@ export const moreLinks = [
   { href: "/about#team", label: "Team" },
   { href: "/about#memories", label: "Memories" },
   { href: "/graduation/rafiq", label: "RAFIQ" },
-  { href: "/graduation/omni", label: "OMNI" },
 ];
 
 export const stats = [
