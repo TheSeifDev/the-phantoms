@@ -105,7 +105,7 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
         />
 
         <div data-founder className="mt-14 grid gap-3 sm:mt-20 lg:grid-cols-12">
-          <div data-f className="frame relative grid aspect-[4/3] place-items-center rounded-[24px] bg-[#F4F4F6] lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
+          <div data-f className="frame relative grid aspect-[4/3] place-items-center !rounded-[24px] !bg-[#F4F4F6] lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
             <span aria-hidden className="sun absolute right-[18%] top-[16%] h-12 w-12" />
             <Orbit className="h-[62%] w-auto aspect-square text-[#050505]" inset="18%">
               {photos[founder.slug] ? (
@@ -118,7 +118,7 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
             <Hud />
             <span className="mono absolute bottom-5 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-[#57575f]">{founder.id} · founder</span>
           </div>
-          <div data-f className="card flex flex-col justify-between gap-10 rounded-[24px] p-6 sm:p-9 lg:col-span-7">
+          <div data-f className="card flex flex-col justify-between gap-10 !rounded-[24px] p-6 sm:p-9 lg:col-span-7">
             <div className="flex items-start justify-between gap-6">
               <Caption lines={["Founder", "Technical lead"]} />
               <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">{founder.handle}</span>
