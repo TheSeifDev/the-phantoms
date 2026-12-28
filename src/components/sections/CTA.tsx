@@ -148,10 +148,10 @@ export function CTA() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="group mt-6 flex w-full items-center justify-between gap-4 text-left"
+                    className="group mt-6 flex w-full flex-wrap items-center justify-between gap-3 text-left"
                     aria-label={`Copy ${site.email}`}
                   >
-                    <span className="min-w-0 truncate font-display text-[clamp(1rem,1.7vw,1.6rem)] font-extrabold tracking-[-0.045em] text-[#F4F4F6]">
+                    <span className="min-w-0 break-all font-display text-[1.02rem] font-extrabold tracking-[-0.045em] text-[#F4F4F6] sm:text-[clamp(1.2rem,1.7vw,1.6rem)]">
                       {copied ? "Copied to clipboard" : site.email}
                     </span>
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-red text-white transition duration-500 group-hover:rotate-[18deg]">
