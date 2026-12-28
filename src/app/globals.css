@@ -324,19 +324,6 @@ body {
 .orbit line {
   vector-effect: non-scaling-stroke;
 }
-.hud-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--red);
-  border-style: solid;
-  border-width: 0;
-  pointer-events: none;
-}
-.hud-corner.tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; border-top-left-radius: 6px; }
-.hud-corner.tr { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; border-top-right-radius: 6px; }
-.hud-corner.bl { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; border-bottom-left-radius: 6px; }
-.hud-corner.br { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; border-bottom-right-radius: 6px; }
 
 .tick-rule {
   height: 10px;

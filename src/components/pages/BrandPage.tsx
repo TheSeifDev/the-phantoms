@@ -183,10 +183,6 @@ export function BrandPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="relative grid min-h-[360px] place-items-center border border-line bg-[#050505] p-8 sm:min-h-[460px] sm:p-12 lg:col-span-7">
-            <span className="hud-corner tl" />
-            <span className="hud-corner tr" />
-            <span className="hud-corner bl" />
-            <span className="hud-corner br" />
             <PhantomMark
               hiddenLayers={hidden}
               highlightLayer={highlight}

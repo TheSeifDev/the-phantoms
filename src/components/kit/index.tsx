@@ -169,13 +169,8 @@ export function Cover({ p, className = "", eager }: { p: Project; className?: st
 }
 
 /* HUD frame corners */
-export function Hud({ className = "" }: { className?: string }) {
-  return (
-    <span aria-hidden className={`pointer-events-none absolute inset-3 ${className}`}>
-      <span className="hud-corner tl" />
-      <span className="hud-corner tr" />
-      <span className="hud-corner bl" />
-      <span className="hud-corner br" />
-    </span>
-  );
+/** HUD corner brackets were removed from the brand — kept as a no-op for existing call sites. */
+export function Hud(_props: { className?: string }) {
+  void _props;
+  return null;
 }

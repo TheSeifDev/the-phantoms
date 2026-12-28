@@ -79,10 +79,6 @@ export function Preloader() {
       <div data-stage className="absolute inset-0 grid place-items-center">
         <div className="flex flex-col items-center">
           <div className="relative grid h-36 w-36 place-items-center border border-white/15 bg-[#0a0a0c] p-5 sm:h-44 sm:w-44">
-            <span className="hud-corner tl" />
-            <span className="hud-corner tr" />
-            <span className="hud-corner bl" />
-            <span className="hud-corner br" />
             <PhantomMark decorative className="h-full w-full" />
           </div>
           <div className="font-display mt-6 flex overflow-hidden text-[clamp(2.4rem,8vw,4.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
