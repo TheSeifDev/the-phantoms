@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { PhantomMark } from "@/components/ui/PhantomMark";
+import { mountGaze } from "@/lib/gaze";
 import type { MoonState } from "@/lib/visuals/phantom-moon-config";
 import type { PhantomMoonHandle } from "@/lib/visuals/phantom-moon-scene";
 import { BloodMoon3D } from "./BloodMoon3D";
@@ -208,6 +209,14 @@ export function HomePoint() {
   const selectDomain = useCallback((idx: number) => {
     userLockedRef.current = true;
     setActiveIdx(idx);
+  }, []);
+
+  // Same cursor-tracking PhantomMark gaze as the hero
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const gaze = mountGaze(el);
+    return () => gaze.dispose();
   }, []);
 
   // Crisp micro-motion whenever active engineering domain switches
@@ -624,12 +633,17 @@ export function HomePoint() {
             >
               <div
                 data-mark-wrap
-                className="flex h-[clamp(5.4rem,13vh,8.4rem)] w-[clamp(5.4rem,13vh,8.4rem)] items-center justify-center will-change-transform"
+                className="flex h-[clamp(8rem,21vh,13.5rem)] w-[clamp(8rem,21vh,13.5rem)] items-center justify-center will-change-transform [perspective:900px]"
               >
-                <PhantomMark
-                  className="h-full w-full drop-shadow-[0_0_28px_rgba(225,13,13,0.34)]"
-                  label="Phantoms studio mark"
-                />
+                <div
+                  data-gaze-tilt
+                  className="h-full w-full will-change-transform [transform-style:preserve-3d]"
+                >
+                  <PhantomMark
+                    className="h-full w-full drop-shadow-[0_0_32px_rgba(225,13,13,0.4)]"
+                    label="Phantoms studio mark"
+                  />
+                </div>
               </div>
             </div>
           </div>
