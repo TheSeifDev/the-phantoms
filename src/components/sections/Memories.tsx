@@ -1,37 +1,34 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Draggable } from "gsap/Draggable";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Fade, Label, Reveal } from "@/components/ui";
 import { Logo } from "@/components/ui/Brand";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useLenis } from "@/lib/lenis";
 
-const CAPTIONS = ["Night shift", "First demo", "RAFIQ v0.1", "Hackathon", "Team photo", "Alexandria"];
-const ROTATIONS = [-6, 3.5, -2.5, 6, -3, 2.5];
+if (typeof window !== "undefined") gsap.registerPlugin(Draggable);
 
-/** Desktop pinboard slots: left %, top %, width */
-const SLOT_CLS = [
-  "lg:left-[0%] lg:top-[9%] lg:w-[15.5rem]",
-  "lg:left-[34%] lg:top-[0%] lg:w-[16.5rem]",
-  "lg:left-[67%] lg:top-[7%] lg:w-[15rem]",
-  "lg:left-[17%] lg:top-[53%] lg:w-[15rem]",
-  "lg:left-[50%] lg:top-[48%] lg:w-[16rem]",
-  "lg:left-[80%] lg:top-[56%] lg:w-[15rem]",
+const CAPTIONS = ["Night shift", "First demo", "RAFIQ v0.1", "Hackathon", "Team photo", "Alexandria"];
+const ROTATIONS = [-5, 3.5, -2.5, 5, -3, 2];
+const POSITIONS = [
+  "sm:left-[4%] sm:top-[12%]",
+  "sm:left-[31%] sm:top-[3%]",
+  "sm:left-[58%] sm:top-[18%]",
+  "sm:left-[17%] sm:top-[52%]",
+  "sm:left-[42%] sm:top-[48%]",
+  "sm:left-[73%] sm:top-[58%]",
 ];
+const WIDTHS = ["sm:w-[17rem]", "sm:w-[16rem]", "sm:w-[18rem]", "sm:w-[15rem]", "sm:w-[17rem]", "sm:w-[15.5rem]"];
 
 type Frame = { src?: string; index: number };
 
-function Placeholder({ index }: { index: number }) {
+function Placeholder() {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(120%_100%_at_30%_10%,#1d0a0b,#050505_60%)]">
-      <div className="absolute inset-0 grid place-items-center">
-        <Logo size={64} decorative className="opacity-35 grayscale brightness-200" />
-      </div>
-      <span className="mono absolute left-3 top-3 text-[0.5rem] tracking-[0.16em] text-[#F4F4F6]/40">
-        FR {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="absolute bottom-3 right-3 h-2 w-2 rounded-full bg-red" />
+    <div className="relative h-full w-full overflow-hidden bg-[linear-gradient(145deg,#16161b,#050505)]">
+      <div className="absolute inset-0 grid place-items-center"><Logo size={64} className="opacity-40 grayscale brightness-200" /></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
     </div>
   );
 }
@@ -51,38 +48,46 @@ function Lightbox({ open, photos, onClose, onChange }: { open: number | null; ph
   );
 }
 
-function Polaroid({ frame, onOpen }: { frame: Frame; onOpen: (index: number) => void }) {
+function MemoryFrame({ frame, onOpen, frameRef }: { frame: Frame; onOpen: (index: number) => void; frameRef: (node: HTMLElement | null) => void }) {
   return (
-    <button
-      type="button"
-      disabled={!frame.src}
-      onClick={() => frame.src && onOpen(frame.index)}
-      aria-label={frame.src ? `Open ${CAPTIONS[frame.index]} memory` : `${CAPTIONS[frame.index]} memory placeholder`}
-      className="group relative block w-full select-none rounded-[0.5rem] bg-[#F4F4F6] p-2 pb-9 text-left text-[#050505] shadow-[0_30px_60px_-24px_rgba(0,0,0,.85)] transition-shadow duration-500 enabled:hover:shadow-[0_40px_80px_-28px_rgba(225,13,13,.5)]"
+    <article
+      ref={frameRef}
+      data-memory-frame
+      className={`group relative w-full shrink-0 cursor-grab select-none rounded-[0.35rem] bg-[#F4F4F6] p-2 pb-9 text-[#050505] shadow-[0_22px_50px_-20px_rgba(0,0,0,.75)] transition-shadow duration-500 hover:z-30 active:cursor-grabbing sm:absolute ${POSITIONS[frame.index]} ${WIDTHS[frame.index]}`}
     >
-      <span aria-hidden className="absolute left-[16%] top-0 h-5 w-20 -translate-y-1/2 rotate-[-4deg] bg-red/80" />
-      <div className="relative aspect-[1.12] overflow-hidden rounded-[0.25rem] bg-[#050505]">
-        {frame.src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={frame.src} alt={CAPTIONS[frame.index]} draggable={false} loading="lazy" className="h-full w-full object-cover grayscale-[0.1] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-        ) : (
-          <Placeholder index={frame.index} />
-        )}
+      <div data-par className="relative">
+        <span aria-hidden className="absolute -top-3 left-[16%] z-10 h-5 w-20 rotate-[-5deg] bg-red/80" />
+        <button
+          type="button"
+          disabled={!frame.src}
+          onClick={(event) => {
+            const node = event.currentTarget.closest<HTMLElement>("[data-memory-frame]");
+            if (frame.src && !node?.dataset.dragged) onOpen(frame.index);
+          }}
+          className="relative block aspect-[1.12] w-full overflow-hidden rounded-[0.18rem] bg-[#050505] text-left"
+          aria-label={frame.src ? "Open memory photo" : "Memory placeholder"}
+        >
+          {frame.src ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={frame.src} alt="Phantoms memory" draggable={false} loading="lazy" className="h-full w-full object-cover grayscale-[0.08] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+          ) : (
+            <Placeholder />
+          )}
+        </button>
+        <div className="mt-2 flex items-center justify-between gap-2 px-1">
+          <span className="serif-i whitespace-nowrap text-[1.15rem] leading-none">{CAPTIONS[frame.index]}</span>
+          <span className="mono text-[0.48rem] uppercase tracking-[0.15em] text-ink/45">PH / 0{frame.index + 1}</span>
+        </div>
+        {frame.index === 2 && <span className="absolute -right-4 top-[28%] rotate-12 rounded-full bg-red px-2.5 py-1 text-[0.53rem] font-bold uppercase tracking-[0.16em] text-white shadow-lg">keep this</span>}
       </div>
-      <div className="mt-2 flex items-center justify-between gap-2 px-1">
-        <span className="serif-i whitespace-nowrap text-[0.88rem] leading-none sm:text-[1.15rem]">{CAPTIONS[frame.index]}</span>
-        <span className="mono text-[0.48rem] uppercase tracking-[0.15em] text-[#050505]/45">PH / 0{frame.index + 1}</span>
-      </div>
-      {frame.index === 2 && (
-        <span className="absolute -right-3 top-[28%] rotate-12 rounded-full bg-red px-2.5 py-1 text-[0.53rem] font-bold uppercase tracking-[0.16em] text-white shadow-lg">keep this</span>
-      )}
-    </button>
+    </article>
   );
 }
 
 export function Memories({ photos = [], heading = true, index = "08" }: { photos?: string[]; full?: boolean; heading?: boolean; index?: string }) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const frameRefs = useRef<HTMLElement[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const lenis = useLenis();
   const frames = useMemo<Frame[]>(() => Array.from({ length: 6 }, (_, i) => ({ src: photos[i], index: i })), [photos]);
@@ -100,43 +105,50 @@ export function Memories({ photos = [], heading = true, index = "08" }: { photos
     return () => { window.removeEventListener("keydown", onKey); lenis.get()?.start(); };
   }, [open, realPhotos.length, lenis]);
 
+  /* Draggable only on desktop, where frames are free-floating */
+  useEffect(() => {
+    if (!stage.current || !window.matchMedia("(min-width: 640px)").matches) return;
+    const instances = frameRefs.current.filter(Boolean).flatMap((frame) =>
+      Draggable.create(frame, {
+        type: "x,y",
+        bounds: stage.current!,
+        edgeResistance: 0.78,
+        onDragStart: () => { frame.dataset.dragged = "true"; },
+        onDragEnd: () => window.setTimeout(() => { delete frame.dataset.dragged; }, 60),
+      }),
+    );
+    return () => instances.forEach((instance) => instance.kill());
+  }, [frames]);
+
   useGSAP(() => {
     const el = root.current;
     const st = stage.current;
     if (!el || !st) return;
     const nodes = gsap.utils.toArray<HTMLElement>("[data-memory-frame]", el);
     if (prefersReducedMotion()) { gsap.set(nodes, { opacity: 1 }); return; }
-    const mm = gsap.matchMedia();
 
-    /* Mobile / tablet: gentle rise on enter */
-    mm.add("(max-width: 1023px)", () => {
-      gsap.fromTo(nodes, { y: 60, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08,
-        scrollTrigger: { trigger: st, start: "top 85%", once: true },
-      });
+    /* Entrance: soft drop with a gentle settle — no bounce, once */
+    nodes.forEach((node, i) => {
+      const par = node.querySelector("[data-par]");
+      gsap.set(node, { opacity: 0 });
+      gsap.set(par, { y: -70, rotation: ROTATIONS[i] - 7 });
+      gsap.to(node, { opacity: 1, duration: 0.5, ease: "power2.out", delay: i * 0.07,
+        scrollTrigger: { trigger: st, start: "top 82%", once: true } });
+      gsap.to(par, { y: 0, rotation: ROTATIONS[i], duration: 1.05, ease: "expo.out", delay: i * 0.07,
+        scrollTrigger: { trigger: st, start: "top 82%", once: true } });
     });
 
-    /* Desktop: frames fan out from a centre stack, then drift at different speeds */
-    mm.add("(min-width: 1024px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: st, start: "top 95%", end: "bottom 40%", scrub: 0.8, invalidateOnRefresh: true },
-      });
-      nodes.forEach((f, i) => {
-        const dx = st.clientWidth / 2 - (f.offsetLeft + f.clientWidth / 2);
-        const dy = st.clientHeight / 2 - (f.offsetTop + f.clientHeight / 2);
-        tl.fromTo(f, { x: dx, y: dy + 60, rotation: 0, scale: 0.78, opacity: 0.4 },
-          { x: 0, y: 0, scale: 1, opacity: 1, ease: "power3.out", duration: 0.72 }, i * 0.05);
-        tl.fromTo(f, { rotation: 0 }, { rotation: ROTATIONS[i], ease: "back.out(2)", duration: 0.28 }, 0.7 + i * 0.05);
-      });
-      nodes.forEach((f, i) => {
-        gsap.to(f.querySelector("[data-par]"), {
-          yPercent: [-6, -12, -20][i % 3],
+    /* Depth parallax on the inner wrapper only, so it never fights the drag */
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 640px)", () => {
+      nodes.forEach((node, i) => {
+        gsap.to(node.querySelector("[data-par]"), {
+          yPercent: [-6, -10, -14][i % 3],
           ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
         });
       });
     });
-
     return () => mm.revert();
   }, { scope: root });
 
@@ -150,26 +162,18 @@ export function Memories({ photos = [], heading = true, index = "08" }: { photos
               <Reveal as="h2" className="font-display tight mt-6 text-[clamp(2.8rem,6vw,6rem)] font-extrabold">Moments we <span className="serif-i text-red">made</span> together.</Reveal>
               <p className="ar mt-3 text-xl font-semibold">ذكريات الفريق.</p>
             </div>
-            <Fade className="max-w-sm text-sm leading-relaxed text-muted">The people and nights that got Phantoms here.</Fade>
+            <Fade className="max-w-sm text-sm leading-relaxed text-muted">The people and nights that got Phantoms here. Drag a frame to rearrange, tap a real photo.</Fade>
           </div>
         </div>
       )}
 
-      <div ref={stage} className="wrap relative">
-        <div className="relative grid grid-cols-2 gap-x-4 gap-y-10 pb-10 pt-6 sm:gap-x-6 lg:block lg:h-[44rem] lg:pb-0">
-          {frames.map((frame) => (
-            <div
-              key={frame.index}
-              data-memory-frame
-              className={`relative ${SLOT_CLS[frame.index]} lg:absolute`}
-              style={{ zIndex: frame.index + 1 }}
-            >
-              <div data-par className="[transform-style:preserve-3d]">
-                <Polaroid frame={frame} onOpen={setOpen} />
-              </div>
-            </div>
-          ))}
-        </div>
+      <div
+        ref={stage}
+        className="relative mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-3 gap-y-8 px-4 pb-6 pt-10 sm:block sm:h-[42rem] sm:min-h-0 sm:px-10 sm:py-0"
+      >
+        {frames.map((frame) => (
+          <MemoryFrame key={frame.index} frame={frame} onOpen={setOpen} frameRef={(node) => { if (node) frameRefs.current[frame.index] = node; }} />
+        ))}
       </div>
 
       <Lightbox open={open} photos={realPhotos} onClose={() => setOpen(null)} onChange={setOpen} />
