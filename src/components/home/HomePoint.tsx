@@ -624,11 +624,11 @@ export function HomePoint() {
             >
               <div
                 data-mark-wrap
-                className="h-[58%] w-[58%] translate-y-1 will-change-transform"
+                className="flex h-[clamp(5.4rem,13vh,8.4rem)] w-[clamp(5.4rem,13vh,8.4rem)] items-center justify-center will-change-transform"
               >
                 <PhantomMark
-                  decorative
-                  className="h-full w-full drop-shadow-[0_24px_48px_rgba(5,5,5,0.92)]"
+                  className="h-full w-full drop-shadow-[0_0_28px_rgba(225,13,13,0.34)]"
+                  label="Phantoms studio mark"
                 />
               </div>
             </div>
