@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Fade, Label, Reveal } from "@/components/ui";
 import { faqs } from "@/data/site";
 

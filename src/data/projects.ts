@@ -1,4 +1,4 @@
-export type WorkType = "Web" | "App" | "SaaS";
+export type WorkType = "Web" | "App" | "SaaS" | "Product";
 
 export interface Project {
   slug: string;
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     summary:
       "An assistive companion for people living with memory loss — natural Arabic conversation, medication and appointment reminders, a caregiver app and a web dashboard. Conversation, memory and reminders keep working offline.",
     role: "Product, AI, full-stack, mobile, brand",
-    status: "Flagship · Live prototype",
+    status: "Graduation · Live prototype",
     stack: ["Electron", "React", "TypeScript", "Fastify", "SQLite", "MQTT", "RAG", "Expo"],
     url: "https://rafiq-tech.vercel.app",
     repo: "https://github.com/TheSeifDev/rafiq-system",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     summary:
       "A graduation-grade robotics concept inspired by the microbots of Big Hero 6 — thousands of small units coordinating through a shared control layer, visualised and simulated in the browser with Three.js.",
     role: "Concept, simulation, embedded, 3D",
-    status: "Flagship · In development",
+    status: "Graduation · In development",
     stack: ["Three.js", "ESP32", "MQTT", "TypeScript", "Python"],
     cover: "/work/omni-swarm.webp",
     hue: ["#7A0606", "#050505"],
@@ -82,7 +82,16 @@ export const projects: Project[] = [
       "Task assignment, member evaluations, performance ranking, push and WhatsApp notifications and an AI operations copilot — web, PWA and Android.",
     role: "Architecture, full-stack, UX",
     status: "In production",
-    stack: ["React 19", "TypeScript", "Vite", "Tailwind v4", "Supabase", "Zustand", "TanStack Query", "Capacitor"],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind v4",
+      "Supabase",
+      "Zustand",
+      "TanStack Query",
+      "Capacitor",
+    ],
     repo: "https://github.com/TheSeifDev/dashboard-phantoms",
     hue: ["#E10D0D", "#121216"],
     challenge:
@@ -131,9 +140,15 @@ export const projects: Project[] = [
     repo: "https://github.com/TheSeifDev/traking",
     cover: "/work/trackup.webp",
     hue: ["#8B8B93", "#050505"],
-    challenge: "Teams publish video but can't see how it's actually watched, or share that evidence safely.",
-    solution: "Playback sessions are captured, scoped per team and presented as clear, provider-aware insight.",
-    highlights: ["Real viewing sessions", "Scoped team access", "Provider-aware evidence"],
+    challenge:
+      "Teams publish video but can't see how it's actually watched, or share that evidence safely.",
+    solution:
+      "Playback sessions are captured, scoped per team and presented as clear, provider-aware insight.",
+    highlights: [
+      "Real viewing sessions",
+      "Scoped team access",
+      "Provider-aware evidence",
+    ],
   },
   {
     slug: "nabd-masr",
@@ -148,7 +163,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Prisma", "MySQL"],
     cover: "/work/nabd-masr.jpg",
     hue: ["#E10D0D", "#140505"],
-    challenge: "Urgent blood requests travel through social posts — slowly and without verification.",
+    challenge:
+      "Urgent blood requests travel through social posts — slowly and without verification.",
     solution: "Structured requests, real-time matching and a clear donor journey.",
     highlights: ["Real-time matching", "Donor and recipient flows", "Prisma + MySQL data model"],
   },
@@ -156,35 +172,121 @@ export const projects: Project[] = [
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export const services = [
+export interface ServiceLane {
+  n: string;
+  key: WorkType;
+  id: string;
+  title: string;
+  ar: string;
+  promise: string;
+  line: string;
+  deliverables: string[];
+  timeline: string;
+  fit: string;
+  stack: string[];
+  jp: string;
+  hue: [string, string];
+}
+
+export const services: ServiceLane[] = [
   {
     n: "01",
-    key: "Web" as WorkType,
-    title: "Web",
-    ar: "مواقع ومنصات",
-    line: "Marketing sites, learning platforms, company websites and landing pages that look expensive and load fast.",
-    items: ["Company & landing sites", "Learning & community platforms", "Dashboards and admin panels", "SEO, performance, accessibility"],
-    stack: ["Next.js", "Tailwind", "GSAP", "Three.js"],
+    id: "software-web",
+    key: "Web",
+    title: "Software & Web",
+    ar: "برمجيات ومواقع ومنصات",
+    promise: "Make the first click feel inevitable.",
+    line: "Production web platforms, typed backend services, interactive 3D/WebGL sites, and admin consoles built to load fast and scale cleanly.",
+    deliverables: [
+      "Typed full-stack architecture & API contracts",
+      "Responsive UI system with GSAP & WebGL motion",
+      "PostgreSQL / Prisma data models & auth",
+      "SEO, accessibility and Core Web Vitals pass",
+    ],
+    timeline: "4–8 weeks",
+    fit: "Teams launching a production platform, SaaS web surface, or high-craft brand experience.",
+    stack: ["Next.js", "TypeScript", "NestJS", "GSAP", "Three.js", "PostgreSQL"],
+    jp: "網",
     hue: ["#E10D0D", "#050505"],
   },
   {
     n: "02",
-    key: "App" as WorkType,
-    title: "Apps",
-    ar: "تطبيقات موبايل وويب",
-    line: "Cross-platform mobile and desktop apps — offline-first when it matters, native-feeling always.",
-    items: ["iOS & Android with Expo", "Desktop with Electron", "Realtime & offline sync", "Devices and IoT integration"],
-    stack: ["React Native", "Expo", "Electron", "MQTT"],
+    id: "apps",
+    key: "App",
+    title: "Mobile & Desktop Apps",
+    ar: "تطبيقات موبايل وديسكتوب",
+    promise: "Put the product in people’s hands.",
+    line: "Cross-platform mobile and desktop applications — offline-first when connectivity drops, native-feeling on every interaction.",
+    deliverables: [
+      "User flows and interactive prototypes",
+      "iOS & Android via React Native / Expo",
+      "Desktop apps with Electron & local SQLite sync",
+      "Store-ready QA, push notifications & release pipeline",
+    ],
+    timeline: "8–14 weeks",
+    fit: "Founders and operators who need mobile or desktop workflows that survive real-world conditions.",
+    stack: ["React Native", "Expo", "Electron", "SQLite", "Capacitor"],
+    jp: "器",
     hue: ["#7A0606", "#050505"],
   },
   {
     n: "03",
-    key: "SaaS" as WorkType,
-    title: "SaaS",
-    ar: "أنظمة بتتباع كخدمة",
-    line: "Multi-tenant products with auth, billing-ready data models and the operational tooling to run them.",
-    items: ["Auth, roles and tenancy", "Admin & analytics layers", "AI features & RAG", "API design and integrations"],
-    stack: ["NestJS", "PostgreSQL", "Neon", "Supabase"],
+    id: "ai-systems",
+    key: "SaaS",
+    title: "AI Systems & Agents",
+    ar: "ذكاء اصطناعي ووكلاء أذكياء",
+    promise: "Intelligence grounded in your data, not hype.",
+    line: "Local-first and cloud AI pipelines, Arabic/English voice interfaces, tool-calling agents, and grounded RAG workflows with honest guardrails.",
+    deliverables: [
+      "Grounded RAG & private document retrieval",
+      "Tool-calling agents with typed output schemas",
+      "Arabic & English voice pipelines (local or cloud)",
+      "Evaluation harness, latency & cost guardrails",
+    ],
+    timeline: "6–12 weeks",
+    fit: "Products adding dependable AI assistants, private knowledge retrieval, or edge inference.",
+    stack: ["Python", "FastAPI", "RAG", "Local LLMs", "ONNX", "Voice"],
+    jp: "智",
+    hue: ["#E10D0D", "#050505"],
+  },
+  {
+    n: "04",
+    id: "iot-hardware",
+    key: "App",
+    title: "IoT & Hardware",
+    ar: "هاردوير وإنترنت الأشياء",
+    promise: "Where clean code meets the physical room.",
+    line: "Embedded firmware, ESP32/STM32 sensor nodes, custom PCB prototyping, and browser digital twins talking over one observable protocol.",
+    deliverables: [
+      "ESP32 / STM32 embedded C/C++ firmware",
+      "Encrypted MQTT & BLE telemetry backbones",
+      "Signed OTA updates & fleet control dashboards",
+      "Browser 3D simulation & digital twin labs",
+    ],
+    timeline: "8–16 weeks",
+    fit: "Hardware, robotics, and smart-environment builds uniting firmware and cloud control.",
+    stack: ["ESP32", "STM32", "C/C++", "MQTT TLS", "Custom PCB", "Three.js"],
+    jp: "機",
+    hue: ["#7A0606", "#050505"],
+  },
+  {
+    n: "05",
+    id: "systems-security-tools",
+    key: "SaaS",
+    title: "Systems, Security & Tools",
+    ar: "أنظمة، أمن سيبراني، وأدوات",
+    promise: "Hardened foundations and custom tools built to last.",
+    line: "Multi-tenant SaaS infrastructure, zero-trust auth and row-level security, hardened Linux deploys, and bespoke internal consoles & CLIs.",
+    deliverables: [
+      "Zero-trust RBAC, RLS & security hardening pass",
+      "Hardened Linux, Docker & observable CI/CD",
+      "Custom internal ops portals & developer CLIs",
+      "SDKs, automation webhooks & audit trails",
+    ],
+    timeline: "4–12 weeks",
+    fit: "Growing teams that need secure multi-tenant architecture or custom operational tooling.",
+    stack: ["Rust", "Linux", "Docker", "Supabase RLS", "Neon", "Custom CLIs"],
+    jp: "基",
     hue: ["#8B8B93", "#050505"],
   },
 ];
@@ -213,9 +315,9 @@ export const members: Member[] = [
     role: "Founder & Technical Lead",
     squad: "Platform",
     handle: "@theseif",
-    bio: "Defines architecture, API conventions and standards across web, desktop, AI and IoT work. Full-stack from schema to interface.",
-    link: "https://theseif.vercel.app",
-    linkLabel: "theseif.vercel.app",
+    bio: "Defines architecture, API conventions and standards across web, desktop, AI, security and IoT work. Full-stack from schema to interface.",
+    link: "https://theseif.com",
+    linkLabel: "theseif.com",
     lead: true,
   },
   { id: "PH-002", slug: "phantom-02", name: "Phantom 02", role: "Frontend & Motion", squad: "Web", handle: "@phantom_02", bio: "Interfaces, motion systems and design engineering.", placeholder: true },

@@ -13,28 +13,49 @@ export const site = {
   rafiqUrl: "https://rafiq-tech.vercel.app",
 };
 
+/** Primary top navigation (paired with the "Start a project" CTA button in Navbar). */
 export const nav = [
   { href: "/work", label: "Work" },
-  { href: "/flagship", label: "Products" },
   { href: "/services", label: "Services" },
+  { href: "/graduation", label: "Graduation Projects" },
   { href: "/about", label: "About" },
-  { href: "/team", label: "Team" },
-  { href: "/contact", label: "Contact" },
 ];
-/** extra pages reachable from footer / command menu */
+
+/** Secondary routes reachable from footer and command menu. */
 export const moreLinks = [
-  { href: "/process", label: "Process" },
-  { href: "/memories", label: "Memories" },
-  { href: "/flagship", label: "Flagship products" },
-  { href: "/flagship/rafiq", label: "RAFIQ" },
-  { href: "/flagship/omni", label: "OMNI" },
+  { href: "/brand", label: "Brand & Mark" },
+  { href: "/services#process", label: "How we work" },
+  { href: "/about#team", label: "Team" },
+  { href: "/about#memories", label: "Memories" },
+  { href: "/graduation/rafiq", label: "RAFIQ" },
+  { href: "/graduation/omni", label: "OMNI" },
 ];
 
 export const stats = [
-  { value: 35, suffix: "", label: "Members", note: "Engineers, designers and researchers working in focused tracks." },
-  { value: 6, suffix: "", label: "Tracks", note: "Web, apps, AI, hardware, design and platform." },
-  { value: 1, suffix: "", label: "Founder", note: "One standard shared across every build." },
-  { value: 12, suffix: "+", label: "Projects", note: "From landing pages to AI companions and ops platforms." },
+  {
+    value: 35,
+    suffix: "",
+    label: "Members",
+    note: "Engineers, designers and researchers working in focused tracks.",
+  },
+  {
+    value: 6,
+    suffix: "",
+    label: "Tracks",
+    note: "Software & web, apps, AI, hardware, security & platform, and design.",
+  },
+  {
+    value: 1,
+    suffix: "",
+    label: "Founder",
+    note: "One standard shared across every build.",
+  },
+  {
+    value: 12,
+    suffix: "+",
+    label: "Projects",
+    note: "From production platforms and AI companions to embedded hardware and ops tools.",
+  },
 ];
 
 export const marqueeTech = [
@@ -42,6 +63,7 @@ export const marqueeTech = [
   "React Native",
   "NestJS",
   "TypeScript",
+  "Rust",
   "PostgreSQL",
   "Neon",
   "Supabase",
@@ -98,7 +120,7 @@ export const processSteps = [
 export const faqs = [
   {
     q: "What does a typical project look like?",
-    a: "A short discovery call, a fixed scope and timeline, then weekly builds you can click. We usually start with a one-week design sprint, then move into build and launch.",
+    a: "A short discovery call, a fixed scope and timeline, then weekly builds you can click. We usually start with a one-week architecture and design sprint, then move into build and launch.",
   },
   {
     q: "هل بتشتغلوا بالعربي والإنجليزي؟",
@@ -109,15 +131,15 @@ export const faqs = [
     a: "The same people you talk to. Phantoms is a team of builders, not a sales layer — you get direct access to the engineers and designers on your project.",
   },
   {
+    q: "Do you handle hardware, AI, and security alongside web and apps?",
+    a: "Yes. Our tracks span full-stack web and mobile software, local and cloud AI systems, ESP32/MQTT embedded hardware, hardened Linux/security architecture, and internal developer tools.",
+  },
+  {
     q: "Can you take an existing product forward?",
     a: "Yes. We audit what's there, agree on what to keep, and either refactor in place or rebuild the parts that hold you back — usually both.",
   },
   {
     q: "What happens after launch?",
     a: "You own the code and the infrastructure. We can stay on a monthly retainer for improvements and support, or hand over with documentation and a walkthrough.",
-  },
-  {
-    q: "Do you build AI features?",
-    a: "It's one of our strengths — RAFIQ runs local LLMs, speech and retrieval. We build assistants, RAG over your documents and voice interfaces, with honest limits.",
   },
 ];

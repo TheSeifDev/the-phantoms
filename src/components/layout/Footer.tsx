@@ -6,14 +6,22 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { FooterClock, FooterForm } from "@/components/layout/FooterBits";
 
 const cols = [
-  { title: "Explore", links: [{ href: "/", label: "Home" }, ...nav] },
+  {
+    title: "Explore",
+    links: [
+      { href: "/", label: "Home" },
+      ...nav,
+      { href: "/contact", label: "Contact" },
+    ],
+  },
   {
     title: "Studio",
     links: [
       { href: "/brand", label: "Brand & Mark" },
-      { href: "/process", label: "How we work" },
-      { href: "/flagship/rafiq", label: "RAFIQ" },
-      { href: "/flagship/omni", label: "OMNI" },
+      { href: "/services#process", label: "How we work" },
+      { href: "/about#team", label: "Team" },
+      { href: "/graduation/rafiq", label: "RAFIQ" },
+      { href: "/graduation/omni", label: "OMNI" },
     ],
   },
   {
@@ -103,7 +111,10 @@ export function Footer() {
                 <FooterClock />
               </div>
               <div className="mono flex flex-wrap justify-between gap-3 text-[0.64rem] uppercase tracking-[0.16em] text-[#8B8B93]">
-                <a href={`mailto:${site.email}`} className="link-u normal-case tracking-[0.04em] text-[#F4F4F6]">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="link-u normal-case tracking-[0.04em] text-[#F4F4F6]"
+                >
                   {site.email}
                 </a>
                 <span>
@@ -121,11 +132,15 @@ export function Footer() {
           >
             PHANTOMS
           </div>
-          <span className="jp vertical absolute right-0 top-2 text-sm text-[#8B8B93]/40">幽霊</span>
+          <span className="jp vertical absolute right-0 top-2 text-sm text-[#8B8B93]/40">
+            幽霊
+          </span>
         </div>
         <div className="mono flex flex-col items-center justify-between gap-3 border-t border-white/12 py-5 text-[0.64rem] uppercase tracking-[0.16em] text-[#8B8B93] sm:flex-row">
           <span>© {new Date().getFullYear()} Phantoms · All rights reserved</span>
-          <span className="normal-case tracking-[0.04em]">Design from the shadow · Built in Alexandria</span>
+          <span className="normal-case tracking-[0.04em]">
+            Design from the shadow · Built in Alexandria
+          </span>
           <BackToTop />
         </div>
       </div>

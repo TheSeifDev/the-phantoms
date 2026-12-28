@@ -5,7 +5,8 @@ import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Web, mobile apps and SaaS — designed, engineered and launched by one team.",
+  description:
+    "Software & web, mobile & desktop apps, AI systems, IoT hardware, security, and custom tools — designed and engineered by one team.",
 };
 
 export default function Page() {
@@ -15,21 +16,21 @@ export default function Page() {
         index="P/02"
         label="Services"
         kanji="道"
-        caption={["Three", "lanes"]}
+        caption={["Five", "tracks"]}
         title={
           <>
-            Build the <span className="slant text-red">next</span> thing.
+            Build the <span className="slant text-red">next</span> system.
           </>
         }
-        ar="مواقع، تطبيقات، وأنظمة SaaS."
+        ar="برمجيات، ذكاء اصطناعي، هاردوير، وأمن أنظمة."
         meta={[
-          ["Lanes", "Web · Apps · SaaS"],
-          ["First week", "Design sprint"],
+          ["Tracks", "Software · AI · IoT · Sec"],
+          ["First week", "Architecture sprint"],
           ["Builds", "Weekly"],
           ["After launch", "We stay"],
         ]}
       >
-        A focused product team for the moment when a good idea needs a sharp shape, a dependable build and a way to move into the world.
+        One multidisciplinary engineering studio for the moment a serious idea needs clean architecture, sharp interface craft, and dependable delivery from hardware to cloud.
       </PageHero>
       <ServicesPage />
       <CTA />
