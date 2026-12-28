@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { ArrowUpRight, Cpu, Layers, ShieldCheck, Wrench } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { Counter, Reveal, WordScrub } from "@/components/ui";
+import { Counter, WordScrub } from "@/components/ui";
 import { TLink } from "@/components/layout/PageTransition";
 
 const facts = [
@@ -46,47 +46,72 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
       if (!el || prefersReducedMotion()) return;
       const q = gsap.utils.selector(el);
 
-      // Landscape group photo opens cleanly on scroll
-      gsap.fromTo(
-        q("[data-plate]"),
-        { clipPath: "inset(8% 4% 8% 4% round 32px)" },
-        {
-          clipPath: "inset(0% 0% 0% 0% round 32px)",
-          ease: "none",
+      // Connected scrubbed heading unmask + team photo iris aperture & zoom pullback (`theseif.com` about feel)
+      gsap
+        .timeline({
           scrollTrigger: {
-            trigger: q("[data-plate]")[0],
+            id: "name-aperture",
+            trigger: q("[data-name-row]")[0],
+            start: "top 86%",
+            end: "top 18%",
+            scrub: 0.55,
+          },
+        })
+        .fromTo(
+          q("[data-name-line]"),
+          { yPercent: 112 },
+          { yPercent: 0, stagger: 0.14, ease: "power2.out" },
+          0,
+        )
+        .fromTo(
+          q("[data-plate]"),
+          { clipPath: "inset(18% 12% 18% 0% round 32px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 32px)", ease: "power2.out" },
+          0,
+        )
+        .fromTo(
+          q("[data-plate-img]"),
+          { scale: 1.22 },
+          { scale: 1, ease: "power2.out" },
+          0,
+        );
+
+      // 3D scrubbed cascade for the 4 capability cards
+      gsap.fromTo(
+        q("[data-pillar]"),
+        { y: 62, rotateX: -12, opacity: 0 },
+        {
+          y: 0,
+          rotateX: 0,
+          opacity: 1,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            id: "name-pillars",
+            trigger: q("[data-pillars]")[0],
             start: "top 92%",
-            end: "center 58%",
-            scrub: 0.6,
+            end: "top 52%",
+            scrub: 0.5,
           },
         },
       );
 
-      // 4 capability cards reveal smoothly
-      gsap.fromTo(
-        q("[data-pillar]"),
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: "expo.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: q("[data-pillars]")[0], start: "top 86%", once: true },
-        },
-      );
-
-      // Facts strip reveal
+      // Clean scrubbed facts rise
       gsap.fromTo(
         q("[data-fact]"),
-        { y: 32, opacity: 0 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.9,
-          ease: "expo.out",
-          stagger: 0.07,
-          scrollTrigger: { trigger: q("[data-facts]")[0], start: "top 88%", once: true },
+          stagger: 0.09,
+          ease: "power2.out",
+          scrollTrigger: {
+            id: "name-facts",
+            trigger: q("[data-facts]")[0],
+            start: "top 92%",
+            end: "top 58%",
+            scrub: 0.45,
+          },
         },
       );
     },
@@ -96,11 +121,14 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
   const photoSrc = groupPhoto ?? "/team/group.jpg";
 
   return (
-    <section ref={root} id="the-name" data-section="The name" className="relative">
+    <section ref={root} id="the-name" data-section="The name" className="relative bg-bg">
       {/* 01 — THE NAME (Balanced editorial row + wide 16:9 team group photo) */}
       <div className="wrap sec-pad">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left: Heading & Narrative */}
+        <div
+          data-name-row
+          className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12"
+        >
+          {/* Left: Masked Kinetic Heading & Narrative */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-red" />
@@ -109,12 +137,18 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
               </span>
             </div>
 
-            <Reveal
-              as="h2"
-              className="font-display tight mt-6 text-[clamp(2.9rem,6.8vw,6.2rem)] font-extrabold"
-            >
-              Built in the <span className="slant text-red">shadows.</span>
-            </Reveal>
+            <h2 className="font-display tight mt-6 text-[clamp(2.9rem,6.8vw,6.2rem)] font-extrabold">
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-name-line className="block will-change-transform">
+                  Built in the
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-name-line className="slant block text-red will-change-transform">
+                  shadows.
+                </span>
+              </span>
+            </h2>
 
             <WordScrub className="mt-7 max-w-[38rem] text-[clamp(1.08rem,1.65vw,1.35rem)] font-medium leading-[1.5] tracking-[-0.01em] text-fg/90">
               Phantoms is a 35-person engineering team from Alexandria working quietly close to the
@@ -135,18 +169,19 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
             </div>
           </div>
 
-          {/* Right: Wide Landscape 16:9 Team Group Photo */}
+          {/* Right: Wide Landscape 16:9 Team Group Photo with scrubbed iris pullback */}
           <div className="lg:col-span-6">
             <div
               data-plate
-              className="frame relative aspect-[16/9] w-full overflow-hidden border border-line bg-surface"
+              className="frame relative aspect-[16/9] w-full overflow-hidden border border-line bg-surface will-change-transform"
               style={{ borderRadius: "var(--r-lg)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-plate-img
                 src={photoSrc}
                 alt="Phantoms engineering team group photo in Alexandria"
-                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                className="h-full w-full object-cover object-center will-change-transform"
               />
               <div
                 aria-hidden="true"
@@ -165,14 +200,17 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
         </div>
 
         {/* 4 Capability Cards across full container width */}
-        <div data-pillars className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          data-pillars
+          className="mt-12 grid gap-3 [perspective:950px] sm:grid-cols-2 lg:grid-cols-4"
+        >
           {pillars.map((item) => {
             const Icon = item.icon;
             return (
               <article
                 key={item.title}
                 data-pillar
-                className="card group flex flex-col gap-3 p-5 transition-colors hover:border-red/60"
+                className="card group flex flex-col gap-3 p-5 transition-colors will-change-transform hover:border-red/60"
               >
                 <div className="flex items-center gap-3">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-bg text-red transition-colors group-hover:border-red group-hover:bg-red group-hover:text-white">
@@ -192,7 +230,11 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
         <div data-facts className="mt-14 border-t border-line pt-10 sm:mt-20">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
             {facts.map((f, i) => (
-              <div key={f.k} data-fact className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
+              <div
+                key={f.k}
+                data-fact
+                className={i === 4 ? "col-span-2 sm:col-span-1" : ""}
+              >
                 <div className="mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">
                   <span className="text-fg">0{i + 1}</span> · {f.k}
                 </div>

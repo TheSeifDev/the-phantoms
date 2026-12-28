@@ -14,18 +14,55 @@ export function CTA() {
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
+      const q = gsap.utils.selector(el);
+
+      // Scrubbed ambient glow parallax (`theseif.com` connect feel)
       gsap.fromTo(
-        "[data-connect]",
-        { y: 28, opacity: 0 },
+        q("[data-connect-glow]"),
+        { yPercent: -14, scale: 0.94 },
         {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: "expo.out",
-          stagger: 0.07,
-          scrollTrigger: { trigger: el, start: "top 80%", once: true },
+          yPercent: 14,
+          scale: 1.06,
+          ease: "none",
+          scrollTrigger: {
+            id: "connect-glow",
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
         },
       );
+
+      // Masked headline lines + staggered info reveal scrubbed smoothly to scroll
+      gsap
+        .timeline({
+          scrollTrigger: {
+            id: "connect-reveal",
+            trigger: el,
+            start: "top 84%",
+            end: "top 30%",
+            scrub: 0.5,
+          },
+        })
+        .fromTo(
+          q("[data-connect-line]"),
+          { yPercent: 112 },
+          { yPercent: 0, stagger: 0.12, ease: "power2.out" },
+          0,
+        )
+        .fromTo(
+          q("[data-connect]"),
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.08, ease: "power2.out" },
+          0.1,
+        )
+        .fromTo(
+          q("[data-connect-card]"),
+          { y: 48, rotateY: -8, opacity: 0 },
+          { y: 0, rotateY: 0, opacity: 1, ease: "power2.out" },
+          0.16,
+        );
     },
     { scope: root },
   );
@@ -51,16 +88,17 @@ export function CTA() {
         <div className="ink relative overflow-hidden rounded-[var(--r-lg)] border border-white/12 px-6 py-[clamp(4rem,8vw,6.5rem)] sm:px-12 lg:px-16">
           {/* Subtle crimson ambient glow only (dots stay exclusive to Hero) */}
           <div
+            data-connect-glow
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute -inset-12 will-change-transform"
             style={{
               background:
-                "radial-gradient(52% 60% at 78% 45%, rgba(225,13,13,0.2) 0%, transparent 72%)",
+                "radial-gradient(52% 60% at 78% 45%, rgba(225,13,13,0.22) 0%, transparent 72%)",
             }}
           />
 
-          <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:items-end">
-            {/* Left: Clean cinematic heading & CTAs (theseif.com Let's connect style) */}
+          <div className="relative z-10 grid gap-12 [perspective:1100px] lg:grid-cols-12 lg:items-end">
+            {/* Left: Clean cinematic masked heading & CTAs */}
             <div className="lg:col-span-7">
               <div data-connect className="flex items-center gap-3">
                 <span className="h-2 w-2 rounded-full bg-red" />
@@ -69,12 +107,17 @@ export function CTA() {
                 </span>
               </div>
 
-              <h2
-                data-connect
-                className="font-display tight mt-6 text-[clamp(2.8rem,6.4vw,5.6rem)] font-extrabold text-[#F4F4F6]"
-              >
-                Let&apos;s build something that{" "}
-                <span className="slant text-red">matters.</span>
+              <h2 className="font-display tight mt-6 text-[clamp(2.8rem,6.4vw,5.6rem)] font-extrabold text-[#F4F4F6]">
+                <span className="block overflow-hidden pb-[0.06em]">
+                  <span data-connect-line className="block will-change-transform">
+                    Let&apos;s build something
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-[0.06em]">
+                  <span data-connect-line className="block will-change-transform">
+                    that <span className="slant text-red">matters.</span>
+                  </span>
+                </span>
               </h2>
 
               <p
@@ -117,8 +160,8 @@ export function CTA() {
               </div>
             </div>
 
-            {/* Right: Sleek 3-row floating info card (theseif.com style) */}
-            <div data-connect className="lg:col-span-5">
+            {/* Right: Sleek 3-row floating info card */}
+            <div data-connect-card className="will-change-transform lg:col-span-5">
               <div className="divide-y divide-white/10 overflow-hidden rounded-[var(--r)] border border-white/12 bg-[#0b0b0f]/85 backdrop-blur-md">
                 <button
                   type="button"

@@ -1,9 +1,20 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { ArrowDown, Cpu, Globe, Layers, ShieldCheck, Smartphone, Sparkles, Terminal } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  Cpu,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { PhantomMark } from "@/components/ui/PhantomMark";
+import type { MoonState } from "@/lib/visuals/phantom-moon-config";
+import type { PhantomMoonHandle } from "@/lib/visuals/phantom-moon-scene";
 import { BloodMoon3D } from "./BloodMoon3D";
 
 type Domain = {
@@ -25,7 +36,8 @@ const DOMAINS: Domain[] = [
     label: "Software",
     short: "SW",
     icon: Layers,
-    summary: "End-to-end typed services, APIs, and distributed backends built to stay clean at scale.",
+    summary:
+      "End-to-end typed services, APIs, and distributed backends built to stay clean at scale.",
     layers: [
       { role: "Core Services", tech: "TypeScript · Rust · Go · Typed RPC" },
       { role: "Data & Queues", tech: "PostgreSQL · Redis · Event Streams" },
@@ -47,7 +59,8 @@ const DOMAINS: Domain[] = [
     label: "AI",
     short: "AI",
     icon: Sparkles,
-    summary: "Production AI agents, computer vision, and grounded inference pipelines — not fragile demos.",
+    summary:
+      "Production AI agents, computer vision, and grounded inference pipelines — not fragile demos.",
     layers: [
       { role: "Models & Vision", tech: "LLMs · ONNX · Edge Vision · Embeddings" },
       { role: "Orchestration", tech: "Tool-Calling Agents · Grounded RAG" },
@@ -69,7 +82,8 @@ const DOMAINS: Domain[] = [
     label: "IoT & Hardware",
     short: "IOT",
     icon: Cpu,
-    summary: "Custom PCBs, embedded firmware, and encrypted sensor fleets talking cleanly to the cloud.",
+    summary:
+      "Custom PCBs, embedded firmware, and encrypted sensor fleets talking cleanly to the cloud.",
     layers: [
       { role: "Embedded", tech: "ESP32 · STM32 · C/C++ · FreeRTOS" },
       { role: "Hardware", tech: "Custom PCB · Sensors · Power Stages" },
@@ -80,7 +94,7 @@ const DOMAINS: Domain[] = [
     snippet: [
       "frame_t f = adc_sample_kalman();",
       "if (wifi_tls_ready()) {",
-      "  mqtt_pub(\"fleet/edge/tx\", &f, QOS_1);",
+      '  mqtt_pub("fleet/edge/tx", &f, QOS_1);',
       "  ota_verify_ed25519(BOOT_PUBKEY);",
       "}",
     ],
@@ -91,7 +105,8 @@ const DOMAINS: Domain[] = [
     label: "Web",
     short: "WEB",
     icon: Globe,
-    summary: "High-craft web platforms, dashboards, and interactive 3D/WebGL experiences engineered for speed.",
+    summary:
+      "High-craft web platforms, dashboards, and interactive 3D/WebGL experiences engineered for speed.",
     layers: [
       { role: "Architecture", tech: "Next.js · React · TypeScript · SSR" },
       { role: "Motion & 3D", tech: "GSAP ScrollTrigger · Three.js · Shaders" },
@@ -113,7 +128,8 @@ const DOMAINS: Domain[] = [
     label: "Apps",
     short: "APP",
     icon: Smartphone,
-    summary: "Offline-first mobile and desktop applications with native feel and encrypted local sync.",
+    summary:
+      "Offline-first mobile and desktop applications with native feel and encrypted local sync.",
     layers: [
       { role: "Clients", tech: "iOS · Android · Cross-Platform · Desktop" },
       { role: "Local Engine", tech: "SQLite Sync · Offline Queue · Biometrics" },
@@ -135,7 +151,8 @@ const DOMAINS: Domain[] = [
     label: "Systems & Security",
     short: "SEC",
     icon: ShieldCheck,
-    summary: "Hardened Linux infrastructure, zero-trust boundaries, and security audits built into every layer.",
+    summary:
+      "Hardened Linux infrastructure, zero-trust boundaries, and security audits built into every layer.",
     layers: [
       { role: "Access", tech: "Zero-Trust RBAC · Signed Tokens · MFA" },
       { role: "Infra", tech: "Linux · Docker · Isolated Sandboxes" },
@@ -156,7 +173,8 @@ const DOMAINS: Domain[] = [
     label: "Tools",
     short: "CLI",
     icon: Terminal,
-    summary: "Custom internal consoles, automation CLIs, and developer tools that remove real bottlenecks.",
+    summary:
+      "Custom internal consoles, automation CLIs, and developer tools that remove real bottlenecks.",
     layers: [
       { role: "Operations", tech: "Admin Consoles · Fleet & Ops Portals" },
       { role: "Dev Tooling", tech: "Custom CLIs · Codegen · SDKs" },
@@ -178,7 +196,11 @@ const DOMAINS: Domain[] = [
 export function HomePoint() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const scrollProgressRef = useRef(0);
+  const stackCardRef = useRef<HTMLDivElement>(null);
+  const codeCardRef = useRef<HTMLDivElement>(null);
+
+  const moonStateRef = useRef<MoonState>({ rise: 1, exit: 0 });
+  const moonHandleRef = useRef<PhantomMoonHandle | null>(null);
   const userLockedRef = useRef(false);
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -186,6 +208,18 @@ export function HomePoint() {
     userLockedRef.current = true;
     setActiveIdx(idx);
   }, []);
+
+  // Crisp micro-motion whenever active engineering domain switches
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = [stackCardRef.current, codeCardRef.current].filter(Boolean);
+    if (!targets.length) return;
+    gsap.fromTo(
+      targets,
+      { y: 10, opacity: 0.55 },
+      { y: 0, opacity: 1, duration: 0.36, ease: "power3.out", stagger: 0.04, overwrite: "auto" },
+    );
+  }, [activeIdx]);
 
   useGSAP(
     () => {
@@ -195,60 +229,70 @@ export function HomePoint() {
 
       const mm = gsap.matchMedia();
 
+      // Desktop pinned 10-unit scrubbed master timeline (exact `theseif.com` rhythm)
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const q = gsap.utils.selector(pinEl);
+          const kicker = q("[data-kicker]");
+          const lines = q("[data-line-inner]");
+          const halfA = q("[data-top-head]");
+          const halfB = q("[data-bot-head]");
+          const slit = q("[data-slit]");
+          const markWrap = q("[data-mark-wrap]");
+          const moonWrap = q("[data-moon-wrap]");
+          const leftCol = q("[data-left-col]");
+          const rightCol = q("[data-right-col]");
+          const caps = q("[data-caps]");
+          const nextCue = q("[data-next-cue]");
+          const progressBar = q("[data-seq-progress]");
 
-          // Initial dramatic theatrical frame (Phase 1)
-          gsap.set(q("[data-top-head]"), {
-            scale: 1,
-            y: 0,
-            x: 0,
-            transformOrigin: "left top",
-          });
-          gsap.set(q("[data-bot-head]"), {
-            scale: 1,
-            yPercent: 55,
-            opacity: 0.4,
-            transformOrigin: "right bottom",
-          });
-          gsap.set(q("[data-slit]"), {
-            clipPath: "inset(0% 50% 0% 50%)",
-            scale: 0.9,
-            opacity: 0,
-          });
-          gsap.set(q("[data-moon-bloom]"), { scale: 0.55, opacity: 0 });
-          gsap.set(q("[data-moon-wrap]"), { scale: 0.78, opacity: 0 });
-          gsap.set(q("[data-mark-wrap]"), { scale: 0.88, y: 24 });
-          gsap.set(q("[data-left-col]"), { x: -44, opacity: 0 });
-          gsap.set(q("[data-right-col]"), { x: 44, opacity: 0 });
-          gsap.set(q("[data-caps]"), { y: 18, opacity: 0 });
-          gsap.set(q("[data-next-cue]"), { y: 20, opacity: 0 });
-
-          // Phantom Mark inner layer choreography
           const plume = q("[data-layer='ribbon-plume']");
           const mid = q("[data-layer='ribbon-mid']");
           const low = q("[data-layer='ribbon-low']");
           const eyes = q("[data-eye]");
-          if (plume.length) gsap.set(plume, { x: -34, opacity: 0.25 });
-          if (mid.length) gsap.set(mid, { x: -44, opacity: 0.25 });
-          if (low.length) gsap.set(low, { x: -34, opacity: 0.25 });
-          if (eyes.length) gsap.set(eyes, { scaleY: 0.15, transformOrigin: "50% 50%" });
+
+          const closed = "inset(0% 50% 0% 50%)";
+          const open = "inset(0% 0% 0% 0%)";
+          const lift = () => -Math.round(window.innerHeight * 0.075);
+
+          // Reset moon to pre-rise eclipse before timeline starts
+          const moon: MoonState = { rise: 0, exit: 0 };
+          let lastKey = "";
+          const publishMoon = () => {
+            const key = `${moon.rise.toFixed(4)}|${moon.exit.toFixed(4)}`;
+            if (key === lastKey) return;
+            lastKey = key;
+            moonStateRef.current = { rise: moon.rise, exit: moon.exit };
+            el.dataset.moonRise = moon.rise.toFixed(4);
+            el.dataset.moonExit = moon.exit.toFixed(4);
+            moonHandleRef.current?.setState(moonStateRef.current);
+          };
+          publishMoon();
+
+          // Explicit initial staging
+          gsap.set(halfA, { transformOrigin: "left top" });
+          gsap.set(halfB, { transformOrigin: "right bottom" });
+          if (plume.length) gsap.set(plume, { x: -38, opacity: 0.2 });
+          if (mid.length) gsap.set(mid, { x: -48, opacity: 0.2 });
+          if (low.length) gsap.set(low, { x: -38, opacity: 0.2 });
+          if (eyes.length) gsap.set(eyes, { scaleY: 0.12, transformOrigin: "50% 50%" });
 
           const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            onUpdate: publishMoon,
             scrollTrigger: {
+              id: "point-sequence",
               trigger: pinEl,
-              start: "top top",
-              end: "+=320%",
               pin: true,
-              scrub: 0.75,
+              start: "top top",
+              end: () => `+=${Math.round(window.innerHeight * 3.4)}`,
+              scrub: 0.55,
               anticipatePin: 1,
+              invalidateOnRefresh: true,
               onUpdate: (self) => {
-                scrollProgressRef.current = self.progress;
-                // Automatically cycle domains during Phase 3 unless user clicked one
-                if (!userLockedRef.current && self.progress >= 0.48 && self.progress <= 0.85) {
-                  const norm = (self.progress - 0.48) / (0.85 - 0.48);
+                if (!userLockedRef.current && self.progress >= 0.44 && self.progress <= 0.8) {
+                  const norm = (self.progress - 0.44) / (0.8 - 0.44);
                   const nextIdx = Math.min(
                     DOMAINS.length - 1,
                     Math.max(0, Math.floor(norm * DOMAINS.length)),
@@ -259,132 +303,182 @@ export function HomePoint() {
             },
           });
 
-          // ── PHASE 1 (0 → 0.22): Bottom-right headline rises into frame ──
-          tl.to(
-            q("[data-bot-head]"),
-            { yPercent: 0, opacity: 1, duration: 0.2, ease: "power2.out" },
-            0,
-          );
+          // ── BEAT 1 (0 → 2.45): Masked kinetic headline lines slice into frame ──
+          tl.fromTo(kicker, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8 }, 0)
+            .fromTo(
+              lines,
+              { yPercent: 114 },
+              { yPercent: 0, duration: 1.15, stagger: 0.36, ease: "power3.out" },
+              0,
+            )
+            .fromTo([halfA, halfB], { y: 42 }, { y: 0, duration: 2.4 }, 0);
 
-          // ── PHASE 2 (0.16 → 0.50): Headlines scale to corners & center shutter reveals 3D Moon + Phantom Mark ──
-          tl.to(
-            q("[data-top-head]"),
-            { scale: 0.5, y: -6, duration: 0.32, ease: "power2.inOut" },
-            0.16,
-          )
-            .to(
-              q("[data-bot-head]"),
-              { scale: 0.5, y: 6, duration: 0.32, ease: "power2.inOut" },
-              0.16,
-            )
-            .to(
-              q("[data-slit]"),
-              {
-                clipPath: "inset(0% 38% 0% 38%)",
-                opacity: 1,
-                scale: 0.95,
-                duration: 0.16,
-                ease: "power2.out",
-              },
-              0.18,
-            )
-            .to(
-              q("[data-slit]"),
-              {
-                clipPath: "inset(-26% -26% -26% -26%)",
-                scale: 1,
-                duration: 0.24,
-                ease: "power3.inOut",
-              },
-              0.32,
-            )
-            .to(
-              q("[data-mark-wrap]"),
-              { scale: 1, y: 0, duration: 0.3, ease: "power2.out" },
-              0.24,
-            );
-
-          if (plume.length) tl.to(plume, { x: 0, opacity: 1, duration: 0.22, ease: "power2.out" }, 0.32);
-          if (mid.length) tl.to(mid, { x: 0, opacity: 1, duration: 0.22, ease: "power2.out" }, 0.35);
-          if (low.length) tl.to(low, { x: 0, opacity: 1, duration: 0.22, ease: "power2.out" }, 0.38);
-          if (eyes.length) tl.to(eyes, { scaleY: 1, duration: 0.16, ease: "back.out(2)" }, 0.42);
-
-          // ── PHASE 3 (0.42 → 0.84): 3D Blood Moon blooms behind mark + Live Multi-Domain Stack & Code Proof enter ──
-          tl.to(
-            q("[data-moon-wrap]"),
-            { scale: 1, opacity: 1, duration: 0.26, ease: "power2.out" },
-            0.4,
-          )
-            .to(
-              q("[data-moon-bloom]"),
-              { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" },
-              0.42,
-            )
-            .to(
-              q("[data-left-col]"),
-              { x: 0, opacity: 1, duration: 0.22, ease: "power3.out" },
-              0.48,
-            )
-            .to(
-              q("[data-right-col]"),
-              { x: 0, opacity: 1, duration: 0.22, ease: "power3.out" },
-              0.51,
-            )
-            .to(
-              q("[data-caps]"),
-              { y: 0, opacity: 1, duration: 0.18, ease: "power2.out" },
-              0.54,
-            );
-
-          // ── PHASE 4 (0.85 → 1.0): Panels gently recede, 3D Moon & Phantom Mark stay luminous + Next cue ──
-          tl.to(
-            q("[data-top-head], [data-bot-head], [data-left-col], [data-right-col], [data-caps]"),
-            { opacity: 0.08, duration: 0.15, ease: "power2.inOut" },
-            0.85,
-          )
-            .to(
-              q("[data-moon-wrap]"),
-              { scale: 1.08, duration: 0.15, ease: "power2.out" },
-              0.85,
-            )
-            .to(
-              q("[data-mark-wrap]"),
-              { scale: 1.06, duration: 0.15, ease: "power2.out" },
-              0.85,
-            )
-            .to(
-              q("[data-next-cue]"),
-              { y: 0, opacity: 1, duration: 0.14, ease: "power2.out" },
-              0.87,
-            );
-
-          // Continuous scrub progress bar along top edge
+          // ── BEAT 2 (2.6 → 4.7): Corner split + center vertical shutter + 8-layer SVG mark assembly ──
           tl.fromTo(
-            q("[data-seq-progress]"),
-            { scaleX: 0 },
-            { scaleX: 1, duration: 1, ease: "none" },
-            0,
-          );
+            halfA,
+            { scale: 1 },
+            { scale: 0.45, duration: 2.0, ease: "power2.inOut" },
+            2.6,
+          )
+            .fromTo(
+              halfB,
+              { scale: 1 },
+              { scale: 0.45, duration: 2.0, ease: "power2.inOut" },
+              2.6,
+            )
+            .fromTo(
+              slit,
+              { clipPath: closed, opacity: 0 },
+              { clipPath: open, opacity: 1, duration: 1.85, ease: "power2.inOut" },
+              2.95,
+            )
+            .fromTo(
+              markWrap,
+              { yPercent: 10, scale: 0.9 },
+              { yPercent: 0, scale: 1, duration: 2.1, ease: "power2.out" },
+              2.95,
+            );
+
+          if (plume.length) {
+            tl.to(plume, { x: 0, opacity: 1, duration: 1.15, ease: "power3.out" }, 3.35);
+          }
+          if (mid.length) {
+            tl.to(mid, { x: 0, opacity: 1, duration: 1.15, ease: "power3.out" }, 3.55);
+          }
+          if (low.length) {
+            tl.to(low, { x: 0, opacity: 1, duration: 1.15, ease: "power3.out" }, 3.75);
+          }
+          if (eyes.length) {
+            tl.to(eyes, { scaleY: 1, duration: 0.85, ease: "back.out(2.2)" }, 4.0);
+          }
+
+          // ── BEAT 3 (4.2 → 8.0): Exact `theseif.com` 3D Moon rises from below + dollies in + 3D flank sweep ──
+          tl.fromTo(moonWrap, { opacity: 0 }, { opacity: 1, duration: 0.95 }, 4.2)
+            .fromTo(
+              moon,
+              { rise: 0 },
+              { rise: 1, duration: 2.75, ease: "power1.inOut" },
+              4.2,
+            )
+            .fromTo(
+              leftCol,
+              { opacity: 0, x: -58, rotateY: 12 },
+              { opacity: 1, x: 0, rotateY: 0, duration: 1.15, ease: "power3.out" },
+              4.45,
+            )
+            .fromTo(
+              rightCol,
+              { opacity: 0, x: 58, rotateY: -12 },
+              { opacity: 1, x: 0, rotateY: 0, duration: 1.15, ease: "power3.out" },
+              4.7,
+            )
+            .fromTo(
+              caps,
+              { opacity: 0, y: 26 },
+              { opacity: 1, y: 0, duration: 0.95, ease: "power2.out" },
+              4.9,
+            );
+
+          // ── BEAT 4 (8.0 → 10.0): Exact `theseif.com` cinematic lift-out + 3D Moon recedes into space ──
+          tl.fromTo(
+            [halfA, halfB],
+            { y: 0, opacity: 1 },
+            {
+              y: lift,
+              opacity: 0,
+              duration: 1.35,
+              stagger: 0.08,
+              ease: "power2.in",
+              immediateRender: false,
+            },
+            8.0,
+          )
+            .fromTo(
+              [leftCol, rightCol, caps],
+              { y: 0, opacity: 1 },
+              {
+                y: lift,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.06,
+                ease: "power2.in",
+                immediateRender: false,
+              },
+              8.0,
+            )
+            .fromTo(
+              kicker,
+              { opacity: 1 },
+              { opacity: 0, duration: 0.85, immediateRender: false },
+              8.0,
+            )
+            .fromTo(
+              slit,
+              { y: 0, opacity: 1 },
+              { y: lift, opacity: 0, duration: 1.55, ease: "power2.in", immediateRender: false },
+              8.2,
+            )
+            .fromTo(
+              moon,
+              { exit: 0 },
+              { exit: 1, duration: 2.0, ease: "power1.in", immediateRender: false },
+              8.0,
+            )
+            .fromTo(
+              moonWrap,
+              { opacity: 1 },
+              { opacity: 0, duration: 1.2, immediateRender: false },
+              8.8,
+            )
+            .fromTo(nextCue, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85 }, 8.6);
+
+          // Top hairline scrub indicator across full 10-unit sequence
+          tl.fromTo(progressBar, { scaleX: 0 }, { scaleX: 1, duration: 10, ease: "none" }, 0);
+
+          return () => {
+            delete el.dataset.moonRise;
+            delete el.dataset.moonExit;
+          };
         },
       );
 
-      // Mobile gentle reveals without pinning
+      // Compact / Mobile & Reduced-Motion: show exact 3D Moon immediately at full rise + scrubbed reveals
+      mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
+        moonStateRef.current = { rise: 1, exit: 0 };
+        moonHandleRef.current?.setState(moonStateRef.current);
+      });
+
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
         () => {
           const q = gsap.utils.selector(pinEl);
-          gsap.fromTo(
-            q("[data-mobile-in]"),
-            { y: 24, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "expo.out",
-              scrollTrigger: { trigger: pinEl, start: "top 84%", once: true },
-            },
-          );
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: pinEl,
+                start: "top 82%",
+                end: "bottom 78%",
+                scrub: 0.5,
+              },
+            })
+            .fromTo(
+              q("[data-line-inner]"),
+              { yPercent: 112 },
+              { yPercent: 0, stagger: 0.1, duration: 0.6, ease: "power2.out" },
+              0,
+            )
+            .fromTo(
+              q("[data-slit]"),
+              { clipPath: "inset(0% 45% 0% 45%)", opacity: 0.2 },
+              { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.75, ease: "power2.inOut" },
+              0.25,
+            )
+            .fromTo(
+              q("[data-left-col], [data-right-col], [data-caps]"),
+              { y: 36, opacity: 0 },
+              { y: 0, opacity: 1, stagger: 0.16, duration: 0.65, ease: "power2.out" },
+              0.55,
+            );
         },
       );
 
@@ -407,7 +501,7 @@ export function HomePoint() {
         ref={stage}
         className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#050505] px-5 py-20 sm:px-10 lg:h-[100svh] lg:px-14 lg:py-10"
       >
-        {/* Subtle top scrub progress hairline (desktop sequence) */}
+        {/* Top scrub progress hairline (desktop pinned sequence) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-30 hidden h-[2px] bg-white/8 lg:block"
@@ -419,46 +513,47 @@ export function HomePoint() {
           />
         </div>
 
-        {/* Pure atmospheric crimson wash (NO dots — dots stay exclusive to Hero) */}
+        {/* Pure atmospheric crimson wash (zero dots — dots live exclusively in Hero) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(56% 52% at 50% 50%, rgba(225,13,13,0.11) 0%, rgba(122,6,6,0.04) 46%, transparent 74%)",
+              "radial-gradient(54% 48% at 50% 50%, rgba(225,13,13,0.11) 0%, rgba(122,6,6,0.04) 48%, transparent 74%)",
           }}
         />
 
-        {/* ── TOP ROW: Eyebrow + Giant Top-Left Statement ── */}
+        {/* ── TOP ROW: Eyebrow + Masked Giant Top-Left Statement ── */}
         <div className="relative z-20 mx-auto w-full max-w-[1440px] pt-4 lg:pt-10">
-          <div data-mobile-in className="flex items-center gap-3">
+          <div data-kicker className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-red shadow-[0_0_12px_rgba(225,13,13,0.9)]" />
             <span className="mono text-[0.68rem] uppercase tracking-[0.22em] text-[#8B8B93]">
               02 — The point
             </span>
           </div>
 
-          <div
-            data-top-head
-            data-mobile-in
-            className="mt-3 will-change-transform lg:mt-4"
-          >
-            <h2 className="font-display text-[clamp(2.4rem,6.8vw,6.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[#F4F4F6] motion-reduce:lg:text-[clamp(2rem,3.4vw,3.1rem)]">
-              <span className="block">We engineer</span>
-              <span className="block">
-                the <span className="slant text-red">whole stack</span>
+          <div data-top-head className="mt-3 will-change-transform lg:mt-4">
+            <h2 className="font-display text-[clamp(2.4rem,6.8vw,6.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-[#F4F4F6] motion-reduce:lg:text-[clamp(2rem,3.4vw,3.1rem)]">
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-line-inner className="block will-change-transform">
+                  We engineer
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-line-inner className="block will-change-transform">
+                  the <span className="slant text-red">whole stack</span>
+                </span>
               </span>
             </h2>
           </div>
         </div>
 
-        {/* ── CENTER STAGE: Live Stack Left + 3D Cratered Moon & Phantom Mark Center + Live Proof Right ── */}
-        <div className="relative z-20 mx-auto my-10 grid w-full max-w-[1440px] items-center gap-8 lg:pointer-events-none lg:absolute lg:inset-0 lg:my-0 lg:grid-cols-12 lg:px-14">
-          {/* Left Flank — 01 The System (Live Multi-Domain Architecture Stack) */}
+        {/* ── CENTER STAGE: Live Stack Left + Exact `theseif.com` 3D Moon & Phantom Mark Center + Live Blueprint Right ── */}
+        <div className="relative z-20 mx-auto my-10 grid w-full max-w-[1440px] items-center gap-8 [perspective:1200px] lg:pointer-events-none lg:absolute lg:inset-0 lg:my-0 lg:grid-cols-12 lg:px-14">
+          {/* Left Flank — 01 The System */}
           <div
             data-left-col
-            data-mobile-in
-            className="pointer-events-auto lg:col-span-4 lg:mt-14"
+            className="pointer-events-auto will-change-transform lg:col-span-4 lg:mt-14"
           >
             <div className="flex items-center gap-3">
               <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-red">
@@ -469,80 +564,71 @@ export function HomePoint() {
               </span>
             </div>
 
-            <h3 className="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-[1.7rem]">
-              Real Full-Stack Depth
-            </h3>
-            <p className="mt-2 max-w-sm text-[0.9rem] leading-relaxed text-[#a8a8b2]">
-              {active.summary}
-            </p>
+            <div ref={stackCardRef}>
+              <h3 className="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-[1.7rem]">
+                Real Full-Stack Depth
+              </h3>
+              <p className="mt-2 max-w-sm text-[0.9rem] leading-relaxed text-[#a8a8b2]">
+                {active.summary}
+              </p>
 
-            {/* 3-Layer Live Engineering Stack */}
-            <div className="mt-4 space-y-2 max-w-sm">
-              {active.layers.map((layer, i) => (
-                <div
-                  key={`${active.id}-${layer.role}`}
-                  className="flex flex-col gap-1 rounded-[var(--r-sm)] border border-white/10 bg-white/[0.03] px-3.5 py-2.5 backdrop-blur-sm transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
-                >
-                  <div className="flex shrink-0 items-center gap-2.5">
-                    <span className="mono text-[0.58rem] text-red">0{i + 1}</span>
-                    <span className="text-[0.8rem] font-semibold text-[#F4F4F6]">
-                      {layer.role}
+              {/* 3-Layer Live Engineering Stack */}
+              <div className="mt-4 max-w-sm space-y-2">
+                {active.layers.map((layer, i) => (
+                  <div
+                    key={`${active.id}-${layer.role}`}
+                    className="flex flex-col gap-1 rounded-[var(--r-sm)] border border-white/10 bg-white/[0.03] px-3.5 py-2.5 backdrop-blur-sm transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+                  >
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <span className="mono text-[0.58rem] text-red">0{i + 1}</span>
+                      <span className="text-[0.8rem] font-semibold text-[#F4F4F6]">
+                        {layer.role}
+                      </span>
+                    </div>
+                    <span className="mono text-[0.62rem] tracking-[0.04em] text-[#8B8B93] sm:text-right">
+                      {layer.tech}
                     </span>
                   </div>
-                  <span className="mono text-[0.62rem] tracking-[0.04em] text-[#8B8B93] sm:text-right">
-                    {layer.tech}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Centerpiece — Shutter Slit + Real-Time 3D Cratered Moon + 8-Layer Phantom Mark */}
-          <div className="relative flex items-center justify-center lg:col-span-4">
-            {/* Unclipped ambient crimson eclipse bloom behind the 3D Moon */}
+          {/* Centerpiece — Full-Bleed `theseif.com` 3D Moon behind Shutter-Revealed 8-Layer Phantom Mark */}
+          <div className="relative flex min-h-[21rem] items-center justify-center lg:col-span-4 lg:min-h-[30rem]">
+            {/* Unclipped full-square 3D Moon host so vertical `rise` & `exit` camera dolly never clip */}
             <div
-              data-moon-bloom
-              aria-hidden="true"
-              className="pointer-events-none absolute h-[clamp(24rem,46vw,38rem)] w-[clamp(24rem,46vw,38rem)] rounded-full will-change-transform"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(225,13,13,0.34) 0%, rgba(122,6,6,0.18) 38%, rgba(122,6,6,0.03) 62%, transparent 74%)",
-              }}
-            />
+              data-moon-wrap
+              className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[clamp(24rem,46vw,40rem)] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+            >
+              <BloodMoon3D
+                moonStateRef={moonStateRef}
+                handleRef={moonHandleRef}
+                className="h-full w-full"
+              />
+            </div>
 
+            {/* Vertical Shutter Slit revealing the 8-Layer Phantom Mark in front of the 3D Moon */}
             <div
               data-slit
-              className="relative grid h-[clamp(18rem,35vw,27rem)] w-[clamp(18rem,35vw,27rem)] place-items-center will-change-transform"
+              className="relative z-10 grid h-[clamp(14rem,23vw,18.5rem)] w-[clamp(14rem,23vw,18.5rem)] place-items-center will-change-transform"
             >
-              {/* True WebGL 3D Cratered Moon with Crimson Atmospheric Fresnel Halo */}
-              <div
-                data-moon-wrap
-                className="pointer-events-none absolute inset-0 grid place-items-center will-change-transform"
-              >
-                <BloodMoon3D
-                  scrollProgressRef={scrollProgressRef}
-                  className="h-full w-full"
-                />
-              </div>
-
-              {/* Monumental 8-Layer Phantom Mark anchored over the 3D Moon */}
               <div
                 data-mark-wrap
-                className="relative z-10 h-[56%] w-[56%] translate-y-2 will-change-transform"
+                className="h-[78%] w-[78%] translate-y-2 will-change-transform"
               >
                 <PhantomMark
                   decorative
-                  className="h-full w-full drop-shadow-[0_24px_44px_rgba(5,5,5,0.88)]"
+                  className="h-full w-full drop-shadow-[0_24px_48px_rgba(5,5,5,0.92)]"
                 />
               </div>
             </div>
           </div>
 
-          {/* Right Flank — 02 The Experience (Live Real Code & Signal Blueprint) */}
+          {/* Right Flank — 02 Live Blueprint */}
           <div
             data-right-col
-            data-mobile-in
-            className="pointer-events-auto lg:col-span-4 lg:mt-16 lg:pl-6"
+            className="pointer-events-auto will-change-transform lg:col-span-4 lg:mt-16 lg:pl-6"
           >
             <div className="flex items-center gap-3">
               <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-red">
@@ -553,61 +639,58 @@ export function HomePoint() {
               </span>
             </div>
 
-            <h3 className="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-[1.7rem]">
-              Built, Not Decked
-            </h3>
+            <div ref={codeCardRef}>
+              <h3 className="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-[1.7rem]">
+                Built, Not Decked
+              </h3>
 
-            {/* Tactile Real-Code / Hardware / AI Proof Card */}
-            <div className="mt-3.5 overflow-hidden rounded-[var(--r)] border border-white/12 bg-[#0a0a0e]/90 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md">
-              {/* Top module header */}
-              <div className="flex items-center justify-between border-b border-white/8 px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <ActiveIcon size={13} className="text-red" />
-                  <span className="mono text-[0.64rem] tracking-[0.06em] text-[#F4F4F6]">
-                    {active.file}
-                  </span>
-                </div>
-                <span className="mono rounded-full border border-red/30 bg-red/10 px-2.5 py-0.5 text-[0.55rem] uppercase tracking-[0.14em] text-[#F4F4F6]">
-                  {active.runtime}
-                </span>
-              </div>
-
-              {/* Concise real code / firmware / pipeline lines */}
-              <pre className="mono overflow-x-auto px-4 py-3.5 text-[0.72rem] leading-[1.68] text-[#d4d4dc]">
-                {active.snippet.map((line, idx) => (
-                  <div key={`${active.id}-${idx}`} className="flex gap-3">
-                    <span className="select-none text-[#5a5a66]">0{idx + 1}</span>
-                    <span className={idx === 0 ? "text-[#F4F4F6]" : "text-[#b6b6c2]"}>
-                      {line}
+              {/* Tactile Real-Code / Hardware / AI Proof Card */}
+              <div className="mt-3.5 overflow-hidden rounded-[var(--r)] border border-white/12 bg-[#0a0a0e]/90 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                <div className="flex items-center justify-between border-b border-white/8 px-4 py-2.5">
+                  <div className="flex items-center gap-2">
+                    <ActiveIcon size={13} className="text-red" />
+                    <span className="mono text-[0.64rem] tracking-[0.06em] text-[#F4F4F6]">
+                      {active.file}
                     </span>
                   </div>
-                ))}
-              </pre>
-
-              {/* Active domain toolbelt chips */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/8 bg-white/[0.02] px-4 py-2.5">
-                {active.tags.map((tag) => (
-                  <span
-                    key={`${active.id}-${tag}`}
-                    className="mono rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[0.56rem] uppercase tracking-[0.12em] text-[#a8a8b2]"
-                  >
-                    {tag}
+                  <span className="mono rounded-full border border-red/30 bg-red/10 px-2.5 py-0.5 text-[0.55rem] uppercase tracking-[0.14em] text-[#F4F4F6]">
+                    {active.runtime}
                   </span>
-                ))}
+                </div>
+
+                <pre className="mono overflow-x-auto px-4 py-3.5 text-[0.72rem] leading-[1.68] text-[#d4d4dc]">
+                  {active.snippet.map((line, idx) => (
+                    <div key={`${active.id}-${idx}`} className="flex gap-3">
+                      <span className="select-none text-[#5a5a66]">0{idx + 1}</span>
+                      <span className={idx === 0 ? "text-[#F4F4F6]" : "text-[#b6b6c2]"}>
+                        {line}
+                      </span>
+                    </div>
+                  ))}
+                </pre>
+
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-white/8 bg-white/[0.02] px-4 py-2.5">
+                  {active.tags.map((tag) => (
+                    <span
+                      key={`${active.id}-${tag}`}
+                      className="mono rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[0.56rem] uppercase tracking-[0.12em] text-[#a8a8b2]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ── BOTTOM ROW: Interactive 7-Domain Selector + Giant Bottom-Right Counterpart ── */}
+        {/* ── BOTTOM ROW: Interactive 7-Domain Selector + Masked Giant Bottom-Right Statement ── */}
         <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col gap-5 pb-1 lg:flex-row lg:items-end lg:justify-between">
-          {/* Interactive Domain Switcher (scroll-synced + clickable) */}
           <div
             data-caps
-            data-mobile-in
             role="tablist"
             aria-label="Engineering disciplines"
-            className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap"
+            className="flex flex-wrap items-center gap-1.5 will-change-transform lg:flex-nowrap"
           >
             {DOMAINS.map((domain, idx) => {
               const isActive = idx === activeIdx;
@@ -630,20 +713,26 @@ export function HomePoint() {
             })}
           </div>
 
-          {/* Giant Bottom-Right Statement */}
           <div
             data-bot-head
-            data-mobile-in
             className="text-left will-change-transform lg:text-right"
           >
-            <div className="font-display text-[clamp(2.4rem,6.8vw,6.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[#F4F4F6] motion-reduce:lg:text-[clamp(2rem,3.4vw,3.1rem)]">
-              <span className="block">so it feels</span>
-              <span className="slant block text-red">effortless.</span>
+            <div className="font-display text-[clamp(2.4rem,6.8vw,6.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-[#F4F4F6] motion-reduce:lg:text-[clamp(2rem,3.4vw,3.1rem)]">
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-line-inner className="block will-change-transform">
+                  so it feels
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-line-inner className="slant block text-red will-change-transform">
+                  effortless.
+                </span>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Phase 4 Finale Next Cue */}
+        {/* Beat 4 Finale Next Cue */}
         <div
           data-next-cue
           aria-hidden="true"

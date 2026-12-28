@@ -1,10 +1,11 @@
 "use client";
+
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { TLink } from "@/components/layout/PageTransition";
-import { Logo } from "@/components/ui/Brand";
-import { Caption, Hud, Orbit, SectionHead } from "@/components/kit";
+import { PhantomMark } from "@/components/ui/PhantomMark";
+import { Caption, SectionHead } from "@/components/kit";
 import { members, type Member } from "@/data/projects";
 
 const crew = members.filter((m) => !m.lead);
@@ -28,7 +29,9 @@ function Chip({ m, photo }: { m: Member; photo?: string }) {
         <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-red" />
       </span>
       <span className="leading-tight">
-        <span className="block whitespace-nowrap text-sm font-bold tracking-[-0.01em] group-hover:text-red">{m.name}</span>
+        <span className="block whitespace-nowrap text-sm font-bold tracking-[-0.01em] group-hover:text-red">
+          {m.name}
+        </span>
         <span className="mono block whitespace-nowrap text-[0.58rem] uppercase tracking-[0.14em] text-muted">
           {m.id} · {m.role}
         </span>
@@ -39,12 +42,20 @@ function Chip({ m, photo }: { m: Member; photo?: string }) {
 
 export function HomeTeam({ photos }: { photos: Record<string, string> }) {
   const root = useRef<HTMLElement>(null);
+
   useGSAP(
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
+      const q = gsap.utils.selector(el);
+
       const tracks = gsap.utils.toArray<HTMLElement>("[data-track]", el);
-      const state = tracks.map((t, i) => ({ t, x: 0, dir: i % 2 ? 1 : -1, half: t.scrollWidth / 2 }));
+      const state = tracks.map((t, i) => ({
+        t,
+        x: 0,
+        dir: i % 2 ? 1 : -1,
+        half: t.scrollWidth / 2,
+      }));
       let boost = 0;
       let visible = false;
       const st = ScrollTrigger.create({
@@ -70,7 +81,31 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
         });
       };
       gsap.ticker.add(tick);
-      gsap.fromTo(el.querySelectorAll("[data-f]"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el.querySelector("[data-founder]"), start: "top 80%", once: true } });
+
+      // Scrubbed founder portrait iris + bio depth reveal
+      gsap
+        .timeline({
+          scrollTrigger: {
+            id: "team-founder",
+            trigger: q("[data-founder]")[0],
+            start: "top 88%",
+            end: "top 34%",
+            scrub: 0.55,
+          },
+        })
+        .fromTo(
+          q("[data-f-photo]"),
+          { clipPath: "inset(16% 8% 16% 8% round 32px)", scale: 0.96 },
+          { clipPath: "inset(0% 0% 0% 0% round 32px)", scale: 1, ease: "power2.out" },
+          0,
+        )
+        .fromTo(
+          q("[data-f-bio]"),
+          { y: 54, opacity: 0.15 },
+          { y: 0, opacity: 1, ease: "power2.out" },
+          0.08,
+        );
+
       return () => {
         gsap.ticker.remove(tick);
         window.removeEventListener("resize", measure);
@@ -93,8 +128,11 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
           }
           aside={
             <div className="space-y-5">
-              <p>Six focused tracks — web, apps, AI &amp; data, hardware, design and platform — under one founder and one way of working.</p>
-              <TLink href="/team" className="btn btn-light">
+              <p>
+                Six focused tracks — software &amp; web, apps, AI &amp; data, hardware, security
+                &amp; platform, and design — under one founder and one way of working.
+              </p>
+              <TLink href="/about#team" className="btn btn-light">
                 <span>Meet the team</span>
                 <span className="btn-icon">
                   <ArrowUpRight size={16} />
@@ -105,27 +143,46 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
         />
 
         <div data-founder className="mt-14 grid gap-3 sm:mt-20 lg:grid-cols-12">
-          <div data-f className="frame relative grid aspect-[4/3] place-items-center !bg-[#F4F4F6] lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
-            <span aria-hidden className="sun absolute right-[18%] top-[16%] h-12 w-12" />
-            <Orbit className="h-[62%] w-auto aspect-square text-[#050505]" inset="18%">
-              {photos[founder.slug] ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photos[founder.slug]} alt={founder.name} className="h-full w-full rounded-full object-cover" />
-              ) : (
-                <Logo size={200} className="!h-full !w-full" />
-              )}
-            </Orbit>
-            <Hud />
-            <span className="mono absolute bottom-5 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-[#57575f]">{founder.id} · founder</span>
+          <div
+            data-f-photo
+            className="frame relative grid aspect-[4/3] place-items-center overflow-hidden !bg-[#0d0d11] will-change-transform lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]"
+          >
+            {photos[founder.slug] ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photos[founder.slug]}
+                alt={founder.name}
+                className="h-full w-full object-cover object-center"
+              />
+            ) : (
+              <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_42%,rgba(225,13,13,0.16),#0a0a0d_70%)]">
+                <PhantomMark decorative className="h-36 w-36" />
+              </div>
+            )}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505]/80 to-transparent"
+            />
+            <span className="mono absolute bottom-5 left-5 rounded-full border border-white/15 bg-[#050505]/75 px-3 py-1 text-[0.58rem] uppercase tracking-[0.18em] text-[#F4F4F6] backdrop-blur-md">
+              {founder.id} · founder
+            </span>
           </div>
-          <div data-f className="card flex flex-col justify-between gap-10 p-6 sm:p-9 lg:col-span-7">
+
+          <div
+            data-f-bio
+            className="card flex flex-col justify-between gap-10 p-6 will-change-transform sm:p-9 lg:col-span-7"
+          >
             <div className="flex items-start justify-between gap-6">
               <Caption lines={["Founder", "Technical lead"]} />
-              <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">{founder.handle}</span>
+              <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+                {founder.handle}
+              </span>
             </div>
             <div>
               <h3 className="num-xl slant text-[clamp(3.2rem,6.4vw,6.4rem)]">{founder.name}</h3>
-              <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-muted">{founder.bio}</p>
+              <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-muted">
+                {founder.bio}
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <TLink href={`/team/${founder.slug}`} className="btn btn-red" data-cursor="MEET">
@@ -135,7 +192,12 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
                 </span>
               </TLink>
               {founder.link && (
-                <a href={founder.link} target="_blank" rel="noreferrer" className="link-u mono text-[0.7rem] uppercase tracking-[0.14em]">
+                <a
+                  href={founder.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-u mono text-[0.7rem] uppercase tracking-[0.14em]"
+                >
                   {founder.linkLabel} ↗
                 </a>
               )}
