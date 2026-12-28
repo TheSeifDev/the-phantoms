@@ -96,11 +96,15 @@ export function MemberTile({
   photo,
   onSelect,
   roster = false,
+  featured = false,
+  className = "",
 }: {
   member: Member;
   photo?: string;
   onSelect: (member: Member) => void;
   roster?: boolean;
+  featured?: boolean;
+  className?: string;
 }) {
   return (
     <button
@@ -110,7 +114,7 @@ export function MemberTile({
       data-wall-card
       data-roster-tile={roster ? "true" : undefined}
       className={`group relative shrink-0 overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform,filter] duration-500 hover:z-10 hover:-translate-y-0.5 hover:border-red ${
-        roster ? "aspect-[0.78] w-full" : UNIFORM_TILE
+        className || (roster ? "aspect-[0.78] w-full" : UNIFORM_TILE)
       }`}
     >
       <MemberVisual
@@ -122,12 +126,24 @@ export function MemberTile({
         aria-hidden
         className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08] transition group-hover:ring-red/50"
       />
-      <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-        <span className="block font-display text-[1.05rem] font-bold leading-none tracking-[-0.04em] text-[#F4F4F6]">
+      <span
+        className={
+          featured ? "absolute inset-x-0 bottom-0 p-5 sm:p-7" : "absolute inset-x-0 bottom-0 p-3.5 sm:p-4"
+        }
+      >
+        <span
+          className={`block font-display font-bold leading-none tracking-[-0.04em] text-[#F4F4F6] ${
+            featured ? "text-[clamp(1.8rem,3.4vw,3rem)] tracking-[-0.06em]" : "text-[1.05rem]"
+          }`}
+        >
           {member.name}
         </span>
         <span className="sr-only"> — Open Phantom ID</span>
-        <span className="mt-1 block max-w-[15ch] truncate text-[0.63rem] font-medium text-[#F4F4F6]/70">
+        <span
+          className={`mt-1 block truncate font-medium text-[#F4F4F6]/70 ${
+            featured ? "max-w-[40ch] text-sm" : "max-w-[15ch] text-[0.63rem]"
+          }`}
+        >
           {member.role}
         </span>
         <span className="mono mt-2 block text-[0.58rem] tracking-wide text-[#F4F4F6]/60">
@@ -450,39 +466,13 @@ export function FounderSpotlight({
   return (
     <>
       <Fade>
-        <button
-          type="button"
-          onClick={() => choose(founder)}
-          className="card group relative w-full overflow-hidden p-2 text-left transition-colors hover:border-line-strong"
-        >
-          <div className="grid min-h-[17rem] overflow-hidden rounded-[calc(var(--r)-4px)] bg-surface sm:grid-cols-[0.65fr_1.35fr]">
-            <MemberVisual
-              member={founder}
-              src={photos[founder.slug]}
-              className="min-h-[13rem] sm:min-h-[17rem]"
-            />
-            <div className="flex flex-col justify-between p-5 sm:p-7">
-              <div>
-                <div className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
-                  Founder / {founder.id}
-                </div>
-                <h3 className="font-display mt-4 text-3xl font-extrabold leading-[0.9] tracking-[-0.07em] sm:text-4xl">
-                  {founder.name}
-                </h3>
-                <p className="mt-3 text-sm font-semibold text-fg/80">{founder.role}</p>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{founder.bio}</p>
-              </div>
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <span className="mono text-[0.65rem] text-muted">
-                  {founder.handle} · {founder.squad}
-                </span>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-red text-white transition-transform group-hover:rotate-45">
-                  <ArrowUpRight size={16} />
-                </span>
-              </div>
-            </div>
-          </div>
-        </button>
+        <MemberTile
+          member={founder}
+          photo={photos[founder.slug]}
+          onSelect={choose}
+          featured
+          className="h-[clamp(15rem,30vw,23rem)] w-full"
+        />
       </Fade>
       <PhantomIdModal
         member={selected}
