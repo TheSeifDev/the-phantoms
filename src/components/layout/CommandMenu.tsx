@@ -95,13 +95,6 @@ export function CommandMenu() {
         icon: <Sparkles size={16} />,
         run: () => go("/graduation/rafiq"),
       },
-      {
-        id: "omni",
-        label: "OMNI",
-        hint: "Graduation",
-        icon: <Sparkles size={16} />,
-        run: () => go("/graduation/omni"),
-      },
     ];
     const work: Item[] = projects
       .filter((p) => !p.flagship)

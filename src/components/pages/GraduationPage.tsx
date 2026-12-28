@@ -1,21 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import {
   ArrowUpRight,
   AudioLines,
   Bot,
   Boxes,
   CheckCircle2,
-  Cpu,
   DatabaseZap,
   Globe,
+  Lock,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { TLink } from "@/components/layout/PageTransition";
 import { LiveEmbedFrame } from "@/components/graduation/LiveEmbedFrame";
-import { OmniRobotStage } from "@/components/graduation/OmniRobotStage";
 import RafiqSvgFace from "@/components/rafiq/RafiqSvgFace";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
@@ -23,15 +21,13 @@ import { site } from "@/data/site";
 const rafiq = getProject("rafiq")!;
 const omni = getProject("omni")!;
 
-type ActiveTab = "rafiq" | "omni";
-
 const compare: [string, string, string][] = [
   ["Domain", "Assistive AI & Home Care", "Open-Source Robotics (Sim2Real)"],
-  ["Status", "Live Product · rafiq.theseif.com", "In Development · 3D Twin Live"],
+  ["Status", "Live Product · rafiq.theseif.com", "Under Construction · تحت الإنشاء"],
   ["Core Experience", "Egyptian Arabic Voice + Caregiver App", "25 cm Biped Robot + RL Policies"],
   ["Hardest Constraint", "Offline privacy, trust & Arabic dialect", "Zero-shot sim2real balance @ 50 Hz"],
   ["Primary Stack", "Local LLM · RAG · SQLite · Expo · Electron", "MuJoCo · PyTorch RL · ONNX · Three.js · ESP32"],
-  ["Live View", "Imported production web app", "Interactive 3D digital twin lab"],
+  ["Live View", "Imported production web app", "Coming soon (Under Construction)"],
 ];
 
 const transfers = [
@@ -64,14 +60,12 @@ const transfers = [
 const roadmap = [
   { when: "Q4 2025", what: "RAFIQ v0.1", note: "First local-first Arabic voice loop", done: true },
   { when: "Q1 2026", what: "RAFIQ Live", note: "rafiq.theseif.com + caregiver sync & SOS", done: true },
-  { when: "Q2 2026", what: "OMNI 3D Twin", note: "Interactive biped kinematics & policy lab", done: true },
+  { when: "Q2 2026", what: "OMNI Architecture", note: "Biped kinematics & sim2real rig (Under Construction)", done: false },
   { when: "Q3 2026", what: "OMNI RL Suite", note: "MuJoCo walk, squat, balance & recovery policies", done: false },
   { when: "2027", what: "OMNI Hardware v1", note: "25 cm 15-DoF desktop biped prototype", done: false },
 ];
 
 export function GraduationPage() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("rafiq");
-
   return (
     <div className="bg-bg text-fg">
       {/* ───────── 1. INTERACTIVE LIVE IMPORTED VIEW HUB ("استوراد VIEW") ───────── */}
@@ -88,21 +82,13 @@ export function GraduationPage() {
                 Two builds. <span className="slant text-red">One</span> standard.
               </h1>
               <p className="ar mt-2 text-base font-semibold text-fg/80">
-                مشاريع تخرج بمستوى إنتاج حقيقي — استعراض مباشر لـ RAFIQ ومحاكي OMNI ثلاثي الأبعاد.
+                مشاريع تخرج بمستوى إنتاج حقيقي — استعراض مباشر لـ RAFIQ، و OMNI تحت الإنشاء قريباً.
               </p>
             </div>
 
-            {/* Crisp Dual Switcher */}
+            {/* Crisp Dual Status Switcher — RAFIQ Live, OMNI Locked Under Construction */}
             <div className="inline-flex w-full flex-col gap-2 rounded-[1.4rem] border border-line bg-bg p-1.5 sm:w-auto sm:flex-row">
-              <button
-                type="button"
-                onClick={() => setActiveTab("rafiq")}
-                className={`flex items-center justify-between gap-4 rounded-[1.05rem] px-5 py-3 text-left transition ${
-                  activeTab === "rafiq"
-                    ? "bg-fg text-bg shadow-sm"
-                    : "text-muted hover:text-fg"
-                }`}
-              >
+              <div className="flex items-center justify-between gap-4 rounded-[1.05rem] bg-fg px-5 py-3 text-left text-bg shadow-sm">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="status-dot" />
@@ -114,37 +100,37 @@ export function GraduationPage() {
                     RAFIQ
                   </div>
                 </div>
-                <Globe size={16} className={activeTab === "rafiq" ? "text-red" : "opacity-50"} />
-              </button>
+                <Globe size={16} className="text-red" />
+              </div>
 
               <button
                 type="button"
-                onClick={() => setActiveTab("omni")}
-                className={`flex items-center justify-between gap-4 rounded-[1.05rem] px-5 py-3 text-left transition ${
-                  activeTab === "omni"
-                    ? "bg-red text-white shadow-sm"
-                    : "text-muted hover:text-fg"
-                }`}
+                disabled
+                aria-disabled="true"
+                title="OMNI is currently under construction"
+                className="flex cursor-not-allowed items-center justify-between gap-4 rounded-[1.05rem] border border-dashed border-line bg-surface/60 px-5 py-3 text-left text-muted opacity-75"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className={`h-2 w-2 rounded-full ${activeTab === "omni" ? "bg-white" : "bg-red"}`} />
-                    <span className="mono text-[0.58rem] font-bold uppercase tracking-[0.2em] opacity-80">
-                      02 · 3D Sim2Real Lab
+                    <Lock size={10} className="text-red" />
+                    <span className="mono text-[0.58rem] font-bold uppercase tracking-[0.2em]">
+                      02 · Under Construction
                     </span>
                   </div>
-                  <div className="font-display mt-0.5 text-lg font-extrabold tracking-[-0.02em]">
-                    OMNI
+                  <div className="mt-0.5 flex items-baseline gap-2">
+                    <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-fg/75">
+                      OMNI
+                    </span>
+                    <span className="ar text-xs font-semibold text-muted">تحت الإنشاء</span>
                   </div>
                 </div>
-                <Cpu size={16} className={activeTab === "omni" ? "text-white" : "opacity-50"} />
+                <Lock size={15} className="text-red/80" />
               </button>
             </div>
           </div>
 
-          {/* Active Stage Content */}
+          {/* Live Imported View — RAFIQ */}
           <div className="mt-8">
-            {activeTab === "rafiq" ? (
               <div className="space-y-5">
                 <LiveEmbedFrame
                   url={site.rafiqUrl}
@@ -198,48 +184,6 @@ export function GraduationPage() {
                   </div>
                 </div>
               </div>
-            ) : (
-              <div className="space-y-5">
-                <OmniRobotStage heightClass="h-[460px] sm:h-[540px]" />
-                <div className="grid gap-3 rounded-[var(--r-lg)] border border-line bg-bg p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-5">
-                    <div className="flex items-center gap-2">
-                      <span className="red-dot pulse-dot" />
-                      <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
-                        Graduation 02 · Open-Source Sim2Real Biped Robot
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-2 text-2xl font-extrabold tracking-[-0.03em]">
-                      OMNI — Made to move, ready to learn.
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {omni.summary}
-                    </p>
-                  </div>
-                  <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:col-span-4">
-                    {[
-                      ["Form", "25 cm Biped"],
-                      ["Motors", "15 DoF"],
-                      ["Training", "MuJoCo RL"],
-                      ["Loop", "50 Hz ONNX"],
-                    ].map(([k, v]) => (
-                      <div key={k} className="rounded-xl border border-line bg-surface px-3 py-2.5">
-                        <dt className="mono text-[0.52rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
-                        <dd className="mt-1 text-xs font-bold">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="flex flex-wrap gap-2.5 lg:col-span-3 lg:justify-end">
-                    <TLink href="/graduation/omni" className="btn btn-red">
-                      <span>Full OMNI Lab</span>
-                      <span className="btn-icon">
-                        <ArrowUpRight size={15} />
-                      </span>
-                    </TLink>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -344,7 +288,7 @@ export function GraduationPage() {
                     02 / OPEN-SOURCE ROBOTICS
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full border border-red/50 bg-red/15 px-3 py-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white">
-                    <span className="red-dot pulse-dot" /> In development · Sim2Real
+                    <Lock size={11} className="text-red" /> Under Construction · <span className="ar font-semibold">تحت الإنشاء</span>
                   </span>
                 </div>
 
@@ -392,25 +336,15 @@ export function GraduationPage() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/12 pt-6">
-                <TLink href="/graduation/omni" className="btn btn-red">
-                  <span>Open OMNI Showcase</span>
-                  <span className="btn-icon">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </TLink>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("omni");
-                    document.getElementById("live-showcase")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="btn btn-ghost"
+                <span
+                  aria-disabled="true"
+                  className="inline-flex h-[3.1rem] cursor-not-allowed items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/75"
                 >
-                  <span>Test 3D Twin Above</span>
-                  <span className="btn-icon">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </button>
+                  <Lock size={14} className="text-red" />
+                  <span>Under Construction</span>
+                  <span className="text-white/35">·</span>
+                  <span className="ar text-xs font-semibold text-white/85">تحت الإنشاء</span>
+                </span>
               </div>
             </article>
           </div>
@@ -517,7 +451,7 @@ export function GraduationPage() {
 
           <div className="relative mt-14">
             <div className="absolute left-0 right-0 top-[0.55rem] hidden h-px bg-line md:block">
-              <div className="h-full w-[62%] bg-red" />
+              <div className="h-full w-[42%] bg-red" />
             </div>
             <ol className="grid gap-6 md:grid-cols-5">
               {roadmap.map((m) => (

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Lock } from "lucide-react";
 import { TLink } from "@/components/layout/PageTransition";
 import { Logo } from "@/components/ui/Brand";
 import { nav, site } from "@/data/site";
@@ -21,7 +22,7 @@ const cols = [
       { href: "/services#process", label: "How we work" },
       { href: "/about#team", label: "Team" },
       { href: "/graduation/rafiq", label: "RAFIQ" },
-      { href: "/graduation/omni", label: "OMNI" },
+      { href: "", label: "OMNI", locked: true },
     ],
   },
   {
@@ -84,20 +85,32 @@ export function Footer() {
               <div key={c.title}>
                 <div className="caption caption-top !text-[#8B8B93]">{c.title}</div>
                 <ul className="mt-5 space-y-1.5">
-                  {c.links.map((l) => (
+                  {c.links.map((l: { href: string; label: string; locked?: boolean }) => (
                     <li key={l.label}>
-                      <TLink
-                        href={l.href}
-                        className="group inline-flex items-center gap-2 py-1 text-[1rem] font-semibold tracking-[-0.01em] text-[#F4F4F6]/85 transition-colors hover:text-[#F4F4F6]"
-                      >
-                        <span className="roll" data-text={l.label}>
+                      {l.locked ? (
+                        <span
+                          aria-disabled="true"
+                          className="inline-flex cursor-not-allowed items-center gap-2 py-1 text-[1rem] font-semibold tracking-[-0.01em] text-[#8B8B93]/75"
+                        >
                           <span>{l.label}</span>
+                          <span className="mono inline-flex items-center gap-1 rounded-full border border-white/12 px-2 py-0.5 text-[0.52rem] uppercase tracking-[0.14em] text-[#8B8B93]">
+                            <Lock size={9} className="text-red" /> Soon
+                          </span>
                         </span>
-                        <ArrowUpRight
-                          size={14}
-                          className="-translate-x-1 text-[#8B8B93] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                        />
-                      </TLink>
+                      ) : (
+                        <TLink
+                          href={l.href}
+                          className="group inline-flex items-center gap-2 py-1 text-[1rem] font-semibold tracking-[-0.01em] text-[#F4F4F6]/85 transition-colors hover:text-[#F4F4F6]"
+                        >
+                          <span className="roll" data-text={l.label}>
+                            <span>{l.label}</span>
+                          </span>
+                          <ArrowUpRight
+                            size={14}
+                            className="-translate-x-1 text-[#8B8B93] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                          />
+                        </TLink>
+                      )}
                     </li>
                   ))}
                 </ul>

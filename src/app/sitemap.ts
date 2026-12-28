@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/graduation",
     "/graduation/rafiq",
-    "/graduation/omni",
     "/about",
     "/contact",
     "/brand",

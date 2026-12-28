@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { ArrowUpRight, ArrowDownRight, Lock } from "lucide-react";
 import { gsap, Flip, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { TLink } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui";
@@ -30,16 +30,8 @@ function spanClass(p: Project, index: number, all: boolean) {
 function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }) {
   const n = String(projects.indexOf(p) + 1).padStart(2, "0");
   const isLead = all && (p.slug === "rafiq" || p.slug === "omni");
-  return (
-    <TLink
-      href={href(p)}
-      data-wcard
-      data-flip-id={p.slug}
-      data-cursor="VIEW"
-      className={`group relative block h-full ${spanClass(p, index, all)}`}
-      aria-label={`Open ${p.title} project case`}
-    >
-      <article className="h-full rounded-[var(--r-lg)] border border-line bg-card p-2.5 transition-colors duration-500 group-hover:border-line-strong sm:p-3">
+  const cardContent = (
+    <article className={`h-full rounded-[var(--r-lg)] border border-line bg-card p-2.5 transition-colors duration-500 sm:p-3 ${p.locked ? "opacity-90" : "group-hover:border-line-strong"}`}>
         <div
           className={`frame relative overflow-hidden ${isLead ? "aspect-[1.38/1] sm:aspect-[1.48/1]" : "aspect-[1.32/1] sm:aspect-[1.48/1]"}`}
         >
@@ -47,12 +39,12 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
             <Cover
               p={p}
               eager={index < 2}
-              className="transition-transform duration-[1.2s] [transition-timing-function:var(--ease)] group-hover:scale-[1.045]"
+              className={p.locked ? "brightness-75 grayscale-[20%]" : "transition-transform duration-[1.2s] [transition-timing-function:var(--ease)] group-hover:scale-[1.045]"}
             />
           </div>
           <div
             aria-hidden
-            className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/20"
+            className={`absolute inset-0 transition-colors duration-500 ${p.locked ? "bg-black/35" : "bg-black/10 group-hover:bg-black/20"}`}
           />
           <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-5 sm:top-5">
             <div className="flex flex-wrap gap-1.5">
@@ -61,8 +53,17 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
                   Graduation project
                 </span>
               )}
-              <span className="mono rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[0.56rem] uppercase tracking-[0.15em] text-white/90 backdrop-blur-md">
-                {p.status}
+              <span className="mono inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 text-[0.56rem] uppercase tracking-[0.15em] text-white/90 backdrop-blur-md">
+                {p.locked && <Lock size={10} className="text-red" />}
+                {p.locked ? (
+                  <>
+                    <span>Under Construction</span>
+                    <span className="opacity-45">·</span>
+                    <span className="ar text-[0.65rem] font-semibold tracking-normal">تحت الإنشاء</span>
+                  </>
+                ) : (
+                  p.status
+                )}
               </span>
             </div>
             <span className="mono hidden rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-[0.56rem] uppercase tracking-[0.15em] text-white/80 backdrop-blur-md sm:inline-flex">
@@ -80,9 +81,16 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
                 </span>
               ))}
             </div>
-            <span className="grid size-10 shrink-0 translate-y-2 place-items-center rounded-full bg-[var(--red)] text-[var(--on-red)] opacity-0 transition duration-500 [transition-timing-function:var(--ease)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-              <ArrowUpRight size={17} />
-            </span>
+            {p.locked ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-white/85 backdrop-blur-md">
+                <Lock size={12} className="text-red" />
+                Soon
+              </span>
+            ) : (
+              <span className="grid size-10 shrink-0 translate-y-2 place-items-center rounded-full bg-[var(--red)] text-[var(--on-red)] opacity-0 transition duration-500 [transition-timing-function:var(--ease)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                <ArrowUpRight size={17} />
+              </span>
+            )}
           </div>
         </div>
 
@@ -99,11 +107,15 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
             <h2 className="font-display text-[clamp(1.75rem,3vw,3rem)] font-extrabold leading-[0.94] tracking-[-0.055em]">
               <Scramble text={p.title} />
             </h2>
-            <ArrowUpRight
-              aria-hidden
-              size={19}
-              className="mt-1 shrink-0 text-muted transition duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-red"
-            />
+            {p.locked ? (
+              <Lock aria-hidden size={18} className="mt-1 shrink-0 text-red/80" />
+            ) : (
+              <ArrowUpRight
+                aria-hidden
+                size={19}
+                className="mt-1 shrink-0 text-muted transition duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-red"
+              />
+            )}
           </div>
           <p className="mt-3 max-w-[48ch] text-[0.94rem] leading-relaxed text-muted">{p.tagline}</p>
           <div className="mt-5 border-t border-line pt-4">
@@ -124,6 +136,31 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
           </div>
         </div>
       </article>
+  );
+
+  if (p.locked) {
+    return (
+      <div
+        data-wcard
+        data-flip-id={p.slug}
+        aria-disabled="true"
+        className={`relative block h-full cursor-not-allowed select-none ${spanClass(p, index, all)}`}
+      >
+        {cardContent}
+      </div>
+    );
+  }
+
+  return (
+    <TLink
+      href={href(p)}
+      data-wcard
+      data-flip-id={p.slug}
+      data-cursor="VIEW"
+      className={`group relative block h-full ${spanClass(p, index, all)}`}
+      aria-label={`Open ${p.title} project case`}
+    >
+      {cardContent}
     </TLink>
   );
 }
