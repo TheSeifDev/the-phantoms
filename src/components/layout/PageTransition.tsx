@@ -18,7 +18,7 @@ type Ctx = { go: (href: string) => void };
 const TransitionContext = createContext<Ctx>({ go: () => {} });
 export const usePageTransition = () => useContext(TransitionContext);
 
-/** Same hexagon-block wave as the theme switch: floods from the top-centre, swaps the route underneath, dissolves. */
+/** Same dot wave as the theme switch: floods from the top-centre, swaps the route underneath, dissolves. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
