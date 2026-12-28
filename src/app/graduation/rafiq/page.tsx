@@ -11,13 +11,16 @@ import {
   WifiOff,
 } from "lucide-react";
 import { RafiqStage } from "@/components/sections/RafiqStage";
+import { LiveEmbedFrame } from "@/components/graduation/LiveEmbedFrame";
 import { CTA } from "@/components/sections/CTA";
+import { TLink } from "@/components/layout/PageTransition";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "RAFIQ · Graduation Project",
-  description: "RAFIQ — a local-first Arabic AI companion for people living with memory loss.",
+  title: "RAFIQ · Local-First Arabic AI Companion",
+  description:
+    "RAFIQ — a local-first Arabic AI companion for memory support, daily routines and caregiver peace of mind. Explore the live product at rafiq.theseif.com.",
 };
 
 const capabilities = [
@@ -26,14 +29,14 @@ const capabilities = [
     icon: HeartHandshake,
     title: "Companionship",
     ar: "رفقة هادية",
-    body: "A patient Arabic voice that keeps one question at a time, repeats without annoyance and never makes anyone feel small for forgetting.",
+    body: "A patient Egyptian Arabic voice that keeps one question at a time, repeats without annoyance and never makes anyone feel small for forgetting.",
   },
   {
     n: "02",
     icon: Brain,
     title: "Approved memory support",
     ar: "ذاكرة بموافقتك",
-    body: "Families add names, relationships, routines and favourite places. RAFIQ recalls what is approved and says when it does not know.",
+    body: "Families add names, relationships, routines and favourite places. RAFIQ recalls what is approved and says honestly when it does not know.",
   },
   {
     n: "03",
@@ -47,23 +50,23 @@ const capabilities = [
     icon: MessageCircle,
     title: "Caregiver connectivity",
     ar: "العيلة قريبة",
-    body: "A companion app and dashboard give family and caregivers one accurate picture of reminders, events and service status.",
+    body: "A companion app and LAN dashboard give family and caregivers one accurate picture of reminders, events and service health.",
   },
   {
     n: "05",
     icon: ShieldAlert,
     title: "User-triggered SOS",
     ar: "زر للمساعدة",
-    body: "One press starts a defined contact workflow. RAFIQ reports every attempt honestly and never claims help has arrived.",
+    body: "One press starts a visible 5-step contact escalation. RAFIQ reports every attempt honestly and never pretends help has already arrived.",
   },
 ];
 
 const pipeline = [
-  ["Wake word", "on-device", "A dedicated phrase starts a session."],
+  ["Wake word", "on-device", "A dedicated phrase starts a session locally."],
   ["Listen", "on-device", "Voice activity waits for the sentence to finish."],
-  ["Understand", "local model", "Arabic speech becomes intent."],
+  ["Understand", "local model", "Egyptian Arabic speech becomes structured intent."],
   ["Recall", "local database", "Only relevant approved context is retrieved."],
-  ["Answer", "local model", "A short, calm Arabic reply is spoken."],
+  ["Answer", "local model", "A short, calm Arabic reply is spoken back."],
   ["Sync", "encrypted", "Events and changes reach the caregiver app."],
 ];
 
@@ -79,60 +82,104 @@ export default function RafiqPage() {
 
   return (
     <main className="overflow-hidden bg-bg text-fg">
+      {/* ───────── HERO ───────── */}
       <section
         id="rafiq-hero"
         data-section="RAFIQ"
-        className="relative isolate overflow-hidden border-b border-line bg-bg pb-24 pt-32 sm:pb-32 sm:pt-44"
+        className="relative isolate overflow-hidden border-b border-line bg-bg pb-20 pt-28 sm:pb-28 sm:pt-36"
       >
-        <div className="wrap relative grid items-center gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-0">
-          <div className="relative z-10 max-w-[38rem]">
-            <div className="flex flex-wrap items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.18em] text-muted">
+        <div aria-hidden className="page-hero-field pointer-events-none absolute inset-0 -z-10" />
+        <div className="wrap relative">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-muted">
               <span className="rounded-full border border-line bg-surface px-3 py-1.5">
-                Phantoms / graduation 01
+                Phantoms / Graduation 01
               </span>
-              <span className="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-fg">
-                Live prototype
-              </span>
-            </div>
-            <h1 className="font-display tight mt-8 text-[clamp(4.4rem,13vw,10.5rem)] font-extrabold tracking-[-.075em]">
-              RAFIQ<span className="text-red">.</span>
-            </h1>
-            <p className="ar mt-5 text-[clamp(1.45rem,3vw,2.5rem)] font-semibold leading-tight text-fg/85">
-              رفيقك اللي بيفتكر معاك.
-            </p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {project.summary}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={site.rafiqUrl} target="_blank" rel="noreferrer" className="btn btn-red">
-                <span>Visit the live product</span>
-                <span className="btn-icon">
-                  <ArrowUpRight size={16} />
-                </span>
-              </a>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-3 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">
-                <LockKeyhole size={14} className="text-red" /> local-first
+              <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1.5 text-fg">
+                <span className="status-dot pulse-dot" /> Live · rafiq.theseif.com
               </span>
             </div>
-            <div className="mt-12 flex items-center gap-3 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-muted">
-              <ArrowDown size={15} className="animate-bounce" /> Meet the companion
-            </div>
+            <TLink
+              href="/graduation"
+              className="mono text-[0.62rem] uppercase tracking-[0.2em] text-muted transition hover:text-fg"
+            >
+              ← All Graduation Projects
+            </TLink>
           </div>
-          <RafiqStage />
+
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-4">
+            <div className="relative z-10 max-w-[38rem]">
+              <h1 className="font-display tight text-[clamp(4.4rem,12vw,10rem)] font-extrabold tracking-[-.075em]">
+                RAFIQ<span className="text-red">.</span>
+              </h1>
+              <p className="ar mt-5 text-[clamp(1.35rem,2.8vw,2.2rem)] font-semibold leading-tight text-fg/85">
+                رفيق… رفيقك اللي بيفتكر معاك، ويطمن أهلك عليك.
+              </p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                {project.summary}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href={site.rafiqUrl} target="_blank" rel="noreferrer" className="btn btn-red">
+                  <span>Open rafiq.theseif.com</span>
+                  <span className="btn-icon">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </a>
+                <a href="#live-view" className="btn btn-ghost">
+                  <span>Live imported view</span>
+                  <span className="btn-icon">
+                    <ArrowDown size={16} />
+                  </span>
+                </a>
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-3 text-[0.64rem] font-bold uppercase tracking-[0.14em] text-muted">
+                  <LockKeyhole size={14} className="text-red" /> Local-first · ar-EG
+                </span>
+              </div>
+            </div>
+            <RafiqStage />
+          </div>
         </div>
       </section>
 
+      {/* ───────── LIVE IMPORTED VIEW (rafiq.theseif.com) ───────── */}
+      <section
+        id="live-view"
+        data-section="Live Imported View"
+        className="relative border-b border-line bg-surface py-20 sm:py-28"
+      >
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="label">Live Imported View</span>
+              <h2 className="font-display tight mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] font-extrabold">
+                Explore <span className="slant text-red">rafiq.theseif.com</span> live.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-muted">
+              Switch between desktop and mobile viewports or unlock interactive mode to browse the real deployed RAFIQ product right inside this page.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <LiveEmbedFrame
+              url={site.rafiqUrl}
+              title="RAFIQ — Live Product (rafiq.theseif.com)"
+              badge="GRADUATION 01 · LIVE"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── 01. CAPABILITIES ───────── */}
       <section
         id="what-rafiq-does"
         data-section="What RAFIQ does"
-        className="relative border-b border-line bg-surface py-24 sm:py-32"
+        className="relative border-b border-line bg-bg py-24 sm:py-32"
       >
         <div className="wrap">
           <div className="max-w-3xl">
-            <p className="mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-muted">
-              01 — What RAFIQ does
-            </p>
-            <h2 className="font-display tight mt-6 text-[clamp(2.8rem,6.6vw,6.4rem)] font-extrabold tracking-[-.06em]">
+            <span className="label">01 — What RAFIQ does</span>
+            <h2 className="font-display tight mt-6 text-[clamp(2.8rem,6.4vw,6rem)] font-extrabold tracking-[-.06em]">
               Technology that feels <span className="slant text-red">human.</span>
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
@@ -166,6 +213,7 @@ export default function RafiqPage() {
         </div>
       </section>
 
+      {/* ───────── 02. LOCAL-FIRST PIPELINE ───────── */}
       <section
         id="local-first"
         data-section="Local-first"
@@ -173,25 +221,22 @@ export default function RafiqPage() {
       >
         <div className="wrap relative grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
           <div>
-            <p className="mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#F4F4F6]/55">
-              02 — How it works
-            </p>
-            <h2 className="font-display tight mt-6 max-w-xl text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold tracking-[-.06em]">
+            <span className="label">02 — How it works</span>
+            <h2 className="font-display tight mt-6 max-w-xl text-[clamp(2.8rem,6vw,5.6rem)] font-extrabold tracking-[-.06em]">
               The useful parts stay <span className="slant text-red">at home.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-[#F4F4F6]/65">
               Conversation, memory and reminders continue when the connection drops. Optional services degrade clearly instead of pretending nothing happened.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.64rem] font-bold uppercase tracking-[0.12em]">
-                No cloud dependency
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.64rem] font-bold uppercase tracking-[0.12em]">
-                Approved context
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.64rem] font-bold uppercase tracking-[0.12em]">
-                Clear status
-              </span>
+              {["No cloud dependency", "Approved context", "Clear status"].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.64rem] font-bold uppercase tracking-[0.12em]"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
           <div className="overflow-hidden rounded-[var(--r-lg)] border border-white/12 bg-[#0d0d10] p-3 sm:p-5">
@@ -216,14 +261,13 @@ export default function RafiqPage() {
         </div>
       </section>
 
+      {/* ───────── 03. REAL-WORLD SCENES ───────── */}
       <section id="scenes" data-section="RAFIQ in the world" className="bg-bg py-24 sm:py-32">
         <div className="wrap">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-muted">
-                03 — Designed for real days
-              </p>
-              <h2 className="font-display tight mt-5 max-w-3xl text-[clamp(2.7rem,6vw,5.5rem)] font-extrabold tracking-[-.06em]">
+              <span className="label">03 — Designed for real days</span>
+              <h2 className="font-display tight mt-5 max-w-3xl text-[clamp(2.7rem,6vw,5.4rem)] font-extrabold tracking-[-.06em]">
                 A companion, not another <span className="slant text-red">screen.</span>
               </h2>
             </div>
@@ -259,21 +303,20 @@ export default function RafiqPage() {
         </div>
       </section>
 
+      {/* ───────── 04. STACK & TEAM ───────── */}
       <section
         id="stack"
         data-section="The build"
         className="border-y border-line bg-surface py-20 sm:py-28"
       >
-        <div className="wrap grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+        <div className="wrap grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
           <div>
-            <p className="mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-muted">
-              04 — The build
-            </p>
-            <h2 className="font-display tight mt-5 text-[clamp(2.6rem,5.5vw,5rem)] font-extrabold tracking-[-.06em]">
+            <span className="label">04 — The build</span>
+            <h2 className="font-display tight mt-5 text-[clamp(2.6rem,5.4vw,4.8rem)] font-extrabold tracking-[-.06em]">
               Built by <span className="slant text-red">Phantoms.</span>
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
-              Product, AI, full-stack, mobile and brand — one team shaping the experience from the first voice prompt to the caregiver dashboard.
+              Graduation project — Information Technology, Borg El Arab Technological University. Product, AI, full-stack, mobile and brand engineered by one team.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -286,30 +329,36 @@ export default function RafiqPage() {
         </div>
       </section>
 
-      <section id="rafiq-cta" data-section="See RAFIQ" className="bg-bg py-24 sm:py-32">
+      {/* ───────── LIVE LINK BANNER ───────── */}
+      <section id="rafiq-cta" data-section="See RAFIQ" className="bg-bg py-20 sm:py-28">
         <div className="wrap">
           <div className="card relative overflow-hidden p-7 sm:p-12">
-            <div className="relative max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-fg">
-                <WifiOff size={13} className="text-red" /> Local-first prototype
-              </span>
-              <h2 className="font-display tight mt-7 text-[clamp(2.8rem,6vw,6rem)] font-extrabold tracking-[-.06em]">
-                See the companion <span className="slant text-red">in motion.</span>
-              </h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
-                Explore the live RAFIQ product and meet the local companion interface.
-              </p>
-              <a
-                href={site.rafiqUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-red mt-8"
-              >
-                <span>Visit the live product</span>
-                <span className="btn-icon">
-                  <ArrowUpRight size={16} />
+            <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-bg2 px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-fg">
+                  <WifiOff size={13} className="text-red" /> Local-first · rafiq.theseif.com
                 </span>
-              </a>
+                <h2 className="font-display tight mt-6 text-[clamp(2.6rem,5.6vw,5.4rem)] font-extrabold tracking-[-.06em]">
+                  See the companion <span className="slant text-red">full screen.</span>
+                </h2>
+                <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
+                  Open the full deployed RAFIQ experience or explore our second graduation build, OMNI.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a href={site.rafiqUrl} target="_blank" rel="noreferrer" className="btn btn-red">
+                  <span>Open rafiq.theseif.com</span>
+                  <span className="btn-icon">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </a>
+                <TLink href="/graduation/omni" className="btn btn-ghost">
+                  <span>Next: OMNI</span>
+                  <span className="btn-icon">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </TLink>
+              </div>
             </div>
           </div>
         </div>

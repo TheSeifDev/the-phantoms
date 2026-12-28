@@ -4,9 +4,9 @@ import { GraduationPage } from "@/components/pages/GraduationPage";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
-  title: "Graduation Projects",
+  title: "Graduation Projects · RAFIQ & OMNI",
   description:
-    "RAFIQ and OMNI — the two graduation-grade engineering projects built by Phantoms: a local-first Arabic AI companion and a swarm robotics platform.",
+    "RAFIQ (local-first Arabic AI companion at rafiq.theseif.com) and OMNI (open-source sim2real desktop biped robot) — two flagship graduation engineering builds by Phantoms.",
 };
 
 export default function Page() {
@@ -18,10 +18,10 @@ export default function Page() {
         kanji="旗艦"
         caption={["Built from", "the ground up"]}
         meta={[
-          ["Projects", "02"],
-          ["Live", "RAFIQ"],
-          ["In dev", "OMNI"],
-          ["Since", "2025"],
+          ["Projects", "02 Flagships"],
+          ["Live", "rafiq.theseif.com"],
+          ["In Dev", "OMNI Biped"],
+          ["Mode", "Live Views"],
         ]}
         title={
           <>
@@ -32,7 +32,7 @@ export default function Page() {
         }
         ar="مشاريع تخرج بمستوى إنتاج حقيقي."
       >
-        RAFIQ and OMNI are the full-stack AI and hardware graduation systems we design, engineer and ship ourselves — where we prove the hardest problems first.
+        Explore both graduation builds live right here — an imported production view of <strong>RAFIQ</strong> (local-first Arabic AI companion) and an interactive 3D sim2real lab for <strong>OMNI</strong> (open-source RL biped robot).
       </PageHero>
       <GraduationPage />
       <CTA />
