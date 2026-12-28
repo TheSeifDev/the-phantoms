@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { WordScrub } from "@/components/ui";
 import { Caption, SectionHead } from "@/components/kit";
@@ -126,90 +126,184 @@ function Manifesto({ groupPhoto }: { groupPhoto?: string | null }) {
   );
 }
 
-/* ───────── 03. Milestones: pinned horizontal timeline ───────── */
+/* ───────── 02. Milestones: sticky story timeline ───────── */
 function Milestones() {
   const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const last = milestones.length - 1;
+
   useGSAP(
     () => {
       const el = root.current;
-      if (!el || prefersReducedMotion()) return;
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        const track = el.querySelector<HTMLElement>("[data-mtrack]")!;
-        const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
-        const tl = gsap.timeline({
+      if (!el) return;
+      const entries = gsap.utils.toArray<HTMLElement>("[data-ms]", el);
+      entries.forEach((entry, i) => {
+        gsap.timeline({
           scrollTrigger: {
-            trigger: el,
-            start: "top top",
-            end: () => `+=${dist() + window.innerHeight * 0.6}`,
-            pin: true,
-            scrub: 0.7,
-            invalidateOnRefresh: true,
+            trigger: entry,
+            start: "top 55%",
+            end: "bottom 45%",
+            onToggle: (s) => s.isActive && setActive(i),
           },
         });
-        tl.to("[data-mline]", { scaleX: 1, ease: "none", duration: 1 }, 0).to(
-          track.firstElementChild,
-          { x: () => -dist(), ease: "none", duration: 1 },
-          0,
-        );
-        el.querySelectorAll<HTMLElement>("[data-ms]").forEach((m, i, all) => {
-          tl.fromTo(
-            m.querySelector("[data-mdot]"),
-            { scale: 0.4, backgroundColor: "var(--line-strong)" },
-            { scale: 1, backgroundColor: "var(--red)", duration: 0.05 },
-            (i / all.length) * 0.95,
-          );
-          tl.fromTo(
-            m.querySelector("[data-mbody]"),
-            { opacity: 0.65, y: 20 },
-            { opacity: 1, y: 0, duration: 0.12 },
-            (i / all.length) * 0.95,
-          );
-        });
       });
-      return () => mm.revert();
+      if (prefersReducedMotion()) return;
+
+      gsap.fromTo(
+        "[data-rail]",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: { trigger: "[data-ms-list]", start: "top 70%", end: "bottom 60%", scrub: 0.6 },
+        },
+      );
+      entries.forEach((entry) => {
+        gsap.fromTo(
+          entry,
+          { opacity: 0, y: 70, rotateX: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 1.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: entry, start: "top 88%", once: true },
+          },
+        );
+        gsap.fromTo(
+          entry.querySelector("[data-ms-card]"),
+          { yPercent: 0 },
+          {
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: { trigger: entry, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
+      });
+      gsap.to("[data-year-glow]", {
+        scale: 1.25,
+        opacity: 0.75,
+        duration: 2.4,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+      });
     },
     { scope: root },
   );
 
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.fromTo(
+        "[data-year]",
+        { yPercent: 60, opacity: 0, filter: "blur(8px)" },
+        { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out", overwrite: true },
+      );
+      gsap.fromTo(
+        "[data-year-bar]",
+        { scaleX: 0 },
+        { scaleX: (active + 1) / milestones.length, duration: 0.6, ease: "expo.inOut", overwrite: true },
+      );
+    },
+    { dependencies: [active], scope: root },
+  );
+
+  const [year, title, body] = milestones[active];
+
   return (
-    <section ref={root} className="relative overflow-hidden">
-      <div className="flex min-h-[100svh] flex-col justify-center py-20">
-        <div className="wrap">
-          <SectionHead
-            index="02"
-            label="Milestones"
-            title={
-              <>
-                A short <span className="slant text-red">story,</span> so far.
-              </>
-            }
-            aside={<p>From one room in Alexandria to six engineering tracks and two graduation systems.</p>}
-          />
-        </div>
-        <div data-mtrack className="relative mt-14 overflow-hidden">
-          <div className="relative flex flex-col gap-10 px-[clamp(1.1rem,3.4vw,3.2rem)] lg:w-max lg:flex-row lg:gap-0 lg:pl-[max(3.2rem,calc((100vw-1480px)/2+3.2rem))]">
-            <div aria-hidden className="absolute left-0 right-0 top-[7px] hidden h-px bg-line lg:block">
-              <div data-mline className="h-full origin-left scale-x-0 bg-red" />
-            </div>
-            {milestones.map(([y, t, d], i) => (
-              <article key={t} data-ms className="relative max-w-[26rem] lg:w-[min(34vw,30rem)] lg:pr-16">
-                <span
-                  data-mdot
-                  className="relative z-10 block h-[15px] w-[15px] rounded-full border-4 border-bg bg-red"
-                />
-                <div data-mbody className="mt-8">
-                  <span className="mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
-                    {String(i + 1).padStart(2, "0")} · {y}
-                  </span>
-                  <h3 className="font-display mt-4 text-[clamp(1.8rem,2.8vw,2.7rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-                    {t}
-                  </h3>
-                  <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">{d}</p>
+    <section ref={root} className="relative sec-pad border-t border-line">
+      <div className="wrap">
+        <SectionHead
+          index="02"
+          label="Milestones"
+          title={
+            <>
+              A short <span className="slant text-red">story,</span> so far.
+            </>
+          }
+          aside={<p>From one room in Alexandria to six engineering tracks and two graduation systems.</p>}
+        />
+
+        <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-16">
+          {/* Sticky chapter counter */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-[28vh]">
+              <div className="flex items-center gap-4">
+                <span className="mono text-[0.7rem] text-muted">
+                  {String(active + 1).padStart(2, "0")} / {String(milestones.length).padStart(2, "0")}
+                </span>
+                <span className="h-px w-10 bg-line-strong" />
+              </div>
+              <span
+                aria-hidden
+                data-year-glow
+                className="pointer-events-none absolute left-[10%] top-[52%] h-40 w-[min(22rem,60%)] rounded-full opacity-60 blur-3xl"
+                style={{ background: "radial-gradient(closest-side, rgba(225,13,13,0.5), transparent)" }}
+              />
+              <div className="relative mt-8 overflow-hidden py-1">
+                <div key={active} data-year className="relative font-display text-[clamp(5rem,10vw,10rem)] font-extrabold leading-[0.85] tracking-[-0.07em]">
+                  {year.includes("—") ? (
+                    <>
+                      {year.split("—")[0].trim()} <span className="slant text-red">—</span> {year.split("—")[1].trim()}
+                    </>
+                  ) : (
+                    <span className={active === last ? "text-red" : ""}>{year}</span>
+                  )}
                 </div>
-              </article>
-            ))}
-            <div className="hidden w-[20vw] lg:block" />
+              </div>
+              <div key={`t-${active}`} className="mt-8 max-w-md">
+                <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.2rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+                  {title}
+                </h3>
+                <p className="mt-4 leading-relaxed text-muted">{body}</p>
+              </div>
+              <div className="mt-10 h-[3px] w-full max-w-md overflow-hidden rounded-full bg-line">
+                <div data-year-bar className="h-full origin-left rounded-full bg-red" />
+              </div>
+            </div>
+          </div>
+
+          {/* Timeline */}
+          <div className="relative lg:col-span-6 lg:col-start-7">
+            <div aria-hidden className="absolute bottom-0 left-[7px] top-0 w-px bg-line lg:left-[11px]">
+              <div data-rail className="h-full w-full origin-top bg-gradient-to-b from-red via-red to-[#7A0606]" />
+            </div>
+            <ol data-ms-list className="space-y-8 lg:space-y-12" style={{ perspective: 1000 }}>
+              {milestones.map(([y, t, d], i) => {
+                const isActive = i === active;
+                return (
+                  <li key={t} data-ms className="relative pl-9 lg:pl-14">
+                    <span
+                      aria-hidden
+                      className={`absolute left-0 top-9 grid h-[15px] w-[15px] place-items-center rounded-full border-[3px] border-bg transition-all duration-500 lg:left-1 lg:h-[23px] lg:w-[23px] ${
+                        isActive ? "scale-125 bg-red shadow-[0_0_0_6px_rgba(225,13,13,0.18),0_0_24px_rgba(225,13,13,0.55)]" : "bg-line-strong"
+                      }`}
+                    />
+                    <article
+                      data-ms-card
+                      className={`card group relative overflow-hidden p-6 transition-[border-color,opacity,transform] duration-700 sm:p-8 ${
+                        isActive ? "border-red/45 opacity-100" : "opacity-70"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${isActive ? "opacity-100" : "opacity-0"}`}
+                        style={{ background: "radial-gradient(120% 90% at 0% 0%, rgba(225,13,13,0.14), transparent 60%)" }}
+                      />
+                      <span className="mono relative inline-flex rounded-full border border-line px-3 py-1 text-[0.62rem] uppercase tracking-[0.18em] text-muted">
+                        {String(i + 1).padStart(2, "0")} · {y}
+                      </span>
+                      <h3 className="relative mt-5 font-display text-[clamp(1.7rem,3vw,2.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
+                        {t}
+                      </h3>
+                      <p className="relative mt-4 max-w-lg leading-relaxed text-muted">{d}</p>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </div>
