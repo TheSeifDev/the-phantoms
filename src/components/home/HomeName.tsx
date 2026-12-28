@@ -82,7 +82,7 @@ export function HomeName() {
                 <span className="h-8 w-px bg-red" />
                 <Kanji className="text-lg text-[#1a1a1e]">影</Kanji>
               </div>
-              <span className="mono absolute bottom-5 left-5 rounded-[var(--r-sm)] border border-[#050505]/15 bg-[#F4F4F6] px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#050505]">
+              <span className="mono absolute bottom-5 left-5 rounded-full border border-[#050505]/15 bg-[#F4F4F6] px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#050505]">
                 fig. 01 — the shadow
               </span>
             </div>

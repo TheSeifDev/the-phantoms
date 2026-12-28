@@ -30,13 +30,13 @@ export function RafiqStage() {
 
   return (
     <div ref={root} className="relative mx-auto min-h-[35rem] w-full max-w-[42rem] sm:min-h-[39rem]" aria-label="RAFIQ interactive product preview">
-      <div data-rafiq-float className={`${panel} absolute left-0 top-[11%] z-20 w-[11.8rem] rounded-[var(--r)] p-3.5 sm:left-[2%]`}>
+      <div data-rafiq-float className={`${panel} absolute left-0 top-[11%] z-20 w-[11.8rem] rounded-[1.35rem] p-3.5 sm:left-[2%]`}>
         <div className="flex items-center gap-2 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-muted"><Mic size={12} className="text-red" /> {active.label}</div>
         <p className="ar mt-2 text-[0.9rem] font-semibold leading-relaxed text-fg">{state === "alert" ? "أنا طالب مساعدة." : state === "happy" ? "حبيت الكلام ده!" : "أنا هنا، سامعك."}</p>
       </div>
 
-      <div data-rafiq-float className={`${panel} absolute right-0 top-[19%] z-20 flex w-[13.7rem] items-center gap-3 rounded-[var(--r)] p-3.5 sm:right-[1%]`}>
-        <span className="grid size-10 shrink-0 place-items-center rounded-[var(--r-sm)] border border-line bg-bg text-red"><Bell size={17} /></span>
+      <div data-rafiq-float className={`${panel} absolute right-0 top-[19%] z-20 flex w-[13.7rem] items-center gap-3 rounded-[1.35rem] p-3.5 sm:right-[1%]`}>
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-line bg-bg text-red"><Bell size={17} /></span>
         <div><div className="text-[0.58rem] font-bold uppercase tracking-[0.14em] text-muted">Reminder</div><div className="ar mt-1 text-[0.78rem] font-bold text-fg">معاد الدوا · ٦:٠٠ م</div></div>
       </div>
 
@@ -47,17 +47,17 @@ export function RafiqStage() {
 
       <RafiqFace state={state} className="absolute inset-[8%] z-10" label={`RAFIQ cloud companion — ${active.label.toLowerCase()}`} />
 
-      <div data-rafiq-float className="absolute bottom-[15%] left-0 z-20 flex items-center gap-2 rounded-[var(--r-sm)] border border-line-strong bg-fg px-4 py-2.5 text-[0.65rem] font-bold text-bg sm:left-[2%]"><WifiOff size={13} className="text-red" /> Offline mode · on</div>
+      <div data-rafiq-float className="absolute bottom-[15%] left-0 z-20 flex items-center gap-2 rounded-full border border-line-strong bg-fg px-4 py-2.5 text-[0.65rem] font-bold text-bg sm:left-[2%]"><WifiOff size={13} className="text-red" /> Offline mode · on</div>
 
-      <div data-rafiq-float className={`${panel} absolute bottom-[8%] right-0 z-20 w-[13.4rem] rounded-[var(--r)] p-3.5 sm:right-[1%]`}>
+      <div data-rafiq-float className={`${panel} absolute bottom-[8%] right-0 z-20 w-[13.4rem] rounded-[1.35rem] p-3.5 sm:right-[1%]`}>
         <div className="flex items-center gap-2 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-muted"><Activity size={12} /> Care circle</div>
         <div className="mt-2 flex items-center gap-2 text-[0.78rem] font-bold text-fg"><HeartPulse size={15} className="text-red" /> مريم updated Mama&apos;s care plan</div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[-0.3rem] z-30 rounded-[var(--r)] border border-line-strong bg-surface p-2 sm:bottom-[-0.6rem] sm:p-2.5">
+      <div className="absolute inset-x-0 bottom-[-0.3rem] z-30 rounded-[1.4rem] border border-line-strong bg-surface p-2 sm:bottom-[-0.6rem] sm:p-2.5">
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5" role="tablist" aria-label="Preview RAFIQ face states">
           {faceStates.map((item) => (
-            <button key={item.id} type="button" role="tab" aria-selected={item.id === state} onClick={() => setState(item.id)} className={`shrink-0 rounded-[var(--r-sm)] px-3 py-2 text-[0.58rem] font-bold uppercase tracking-[0.12em] transition ${item.id === state ? "bg-red text-white" : "text-muted hover:bg-bg hover:text-fg"}`}>
+            <button key={item.id} type="button" role="tab" aria-selected={item.id === state} onClick={() => setState(item.id)} className={`shrink-0 rounded-full px-3 py-2 text-[0.58rem] font-bold uppercase tracking-[0.12em] transition ${item.id === state ? "bg-red text-white" : "text-muted hover:bg-bg hover:text-fg"}`}>
               {item.label}
             </button>
           ))}

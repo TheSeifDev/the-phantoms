@@ -377,10 +377,10 @@ function Transfer() {
         </div>
         <div className="mt-14 grid gap-3 [perspective:1000px] sm:grid-cols-2 lg:grid-cols-4">
           {transfers.map((t) => (
-            <article key={t.title} data-tr className="flex min-h-[18rem] flex-col justify-between rounded-[var(--r)] border border-white/12 bg-[#0d0d10] p-6">
+            <article key={t.title} data-tr className="flex min-h-[18rem] flex-col justify-between rounded-full border border-white/12 bg-[#0d0d10] p-6">
               <div className="flex items-center justify-between">
                 <t.icon size={22} strokeWidth={1.6} className="text-red" />
-                <span className="mono rounded-[var(--r-sm)] border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-white/55">from {t.from}</span>
+                <span className="mono rounded-full border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-white/55">from {t.from}</span>
               </div>
               <div>
                 <h3 className="font-display text-[1.5rem] font-extrabold leading-tight tracking-[-0.04em]">{t.title}</h3>
@@ -433,7 +433,7 @@ function Roadmap() {
           <ol className="grid gap-6 md:grid-cols-5">
             {roadmap.map((m) => (
               <li key={m.what} data-ms className="relative">
-                <span className={`block h-[1.1rem] w-[1.1rem] rounded-[2px] border-2 ${m.done ? "border-red bg-red" : "border-line-strong bg-bg"}`} style={m.done ? undefined : { borderColor: "var(--line-strong)" }} />
+                <span className={`block h-[1.1rem] w-[1.1rem] rounded-full border-2 ${m.done ? "border-red bg-red" : "border-line-strong bg-bg"}`} style={m.done ? undefined : { borderColor: "var(--line-strong)" }} />
                 <div className="mono mt-5 text-[0.6rem] uppercase tracking-[0.18em] text-muted">{m.when}</div>
                 <div className="font-display mt-2 text-[1.35rem] font-extrabold tracking-[-0.03em]">{m.what}</div>
                 <div className="mt-1 text-[0.85rem] text-muted">{m.note}</div>

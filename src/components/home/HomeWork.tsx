@@ -140,7 +140,7 @@ export function HomeWork() {
                   </div>
                 ))}
                 <Hud className="z-10" />
-                <div className="mono absolute right-5 top-5 z-10 rounded-[var(--r-sm)] border border-white/15 bg-[#050505]/90 px-3 py-1.5 text-[0.6rem] tracking-[0.18em] text-white">
+                <div className="mono absolute right-5 top-5 z-10 rounded-full border border-white/15 bg-[#050505]/90 px-3 py-1.5 text-[0.6rem] tracking-[0.18em] text-white">
                   {String(active + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
                 </div>
               </div>

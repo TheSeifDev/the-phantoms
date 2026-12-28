@@ -129,7 +129,7 @@ export function CommandMenu() {
     >
       <div
         data-cmd-panel
-        className="w-full max-w-xl overflow-hidden rounded-[var(--r)] border border-line-strong bg-surface"
+        className="w-full max-w-xl overflow-hidden rounded-3xl border border-line-strong bg-surface"
       >
         <div className="flex items-center gap-3 border-b border-line px-5">
           <Search size={16} className="text-muted" />
@@ -154,7 +154,7 @@ export function CommandMenu() {
             placeholder="Search pages, projects, actions…"
             className="h-14 flex-1 bg-transparent text-[0.95rem] text-fg outline-none placeholder:text-muted"
           />
-          <kbd className="mono rounded-[var(--r-sm)] border border-line px-1.5 py-0.5 text-[0.65rem] text-muted">
+          <kbd className="mono rounded-md border border-line px-1.5 py-0.5 text-[0.65rem] text-muted">
             ESC
           </kbd>
         </div>
@@ -166,7 +166,7 @@ export function CommandMenu() {
                 type="button"
                 onMouseEnter={() => setI(idx)}
                 onClick={() => run(it)}
-                className={`flex w-full items-center gap-3 rounded-[var(--r-sm)] border px-4 py-3 text-left text-sm transition-colors ${
+                className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition-colors ${
                   idx === i ? "border-red/60 bg-surface2 text-fg" : "border-transparent text-fg/80"
                 }`}
               >

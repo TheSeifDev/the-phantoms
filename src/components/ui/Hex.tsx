@@ -70,7 +70,7 @@ export function CursorTag({ name, color = "#E10D0D", className = "" }: { name: s
       <svg width="20" height="20" viewBox="0 0 18 18" className="drop-shadow-[0_4px_8px_rgba(0,0,0,.4)]">
         <path d="M2 1.5l13 6.2-5.6 1.7-2.1 5.6z" fill={color} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
-      <span className="-ml-0.5 mt-3.5 whitespace-nowrap rounded-[2px] px-2.5 py-1 text-[0.65rem] font-bold text-white" style={{ background: color }}>
+      <span className="-ml-0.5 mt-3.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.65rem] font-bold text-white" style={{ background: color }}>
         {name}
       </span>
     </span>

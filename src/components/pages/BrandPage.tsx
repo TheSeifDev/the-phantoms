@@ -224,7 +224,7 @@ export function BrandPage() {
                     type="button"
                     onClick={() => toggleLayer(layer.id)}
                     aria-label={isHidden ? `Show ${layer.label}` : `Hide ${layer.label}`}
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-[var(--r-sm)] border transition-colors ${
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors ${
                       isHidden
                         ? "border-line text-muted hover:border-fg hover:text-fg"
                         : "border-fg/30 bg-bg text-fg hover:border-red hover:bg-red hover:text-white"

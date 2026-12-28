@@ -38,7 +38,7 @@ function Lightbox({ open, photos, onClose, onChange }: { open: number | null; ph
   if (open === null || photos.length === 0) return null;
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-4" role="dialog" aria-modal="true" aria-label="Memory photo" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <img src={photos[open % photos.length]} alt="Phantoms memory" className="max-h-[86vh] max-w-[92vw] rounded-[var(--r)] object-contain" onClick={(event) => event.stopPropagation()} />
+      <img src={photos[open % photos.length]} alt="Phantoms memory" className="max-h-[86vh] max-w-[92vw] rounded-[1.5rem] object-contain" onClick={(event) => event.stopPropagation()} />
       <button type="button" aria-label="Close" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-red" onClick={onClose}><X size={18} /></button>
       {photos.length > 1 && <>
         <button type="button" aria-label="Previous" className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-red" onClick={() => onChange((open - 1 + photos.length) % photos.length)}><ChevronLeft size={20} /></button>
@@ -52,9 +52,9 @@ function MemoryFrame({ frame, onOpen, frameRef }: { frame: Frame; onOpen: (index
   const rotation = ROTATIONS[frame.index];
   const style = { transform: `rotate(${rotation}deg)`, zIndex: frame.index + 1, ["--depth" as string]: `${(frame.index % 3) + 1}` } as CSSProperties;
   return (
-    <article ref={frameRef} data-memory-frame data-memory-depth={frame.index % 3 + 1} style={style} className={`group relative w-[calc(50vw-1.35rem)] shrink-0 cursor-grab select-none rounded-[2px] bg-[#F4F4F6] p-2 pb-9 text-[#050505] shadow-[0_22px_50px_-20px_rgba(0,0,0,.75)] transition-shadow duration-500 hover:z-30 active:cursor-grabbing sm:absolute ${POSITIONS[frame.index]} ${WIDTHS[frame.index]}`}>
+    <article ref={frameRef} data-memory-frame data-memory-depth={frame.index % 3 + 1} style={style} className={`group relative w-[calc(50vw-1.35rem)] shrink-0 cursor-grab select-none rounded-[0.35rem] bg-[#F4F4F6] p-2 pb-9 text-[#050505] shadow-[0_22px_50px_-20px_rgba(0,0,0,.75)] transition-shadow duration-500 hover:z-30 active:cursor-grabbing sm:absolute ${POSITIONS[frame.index]} ${WIDTHS[frame.index]}`}>
       <span aria-hidden className="absolute -top-2 left-[16%] h-5 w-20 rotate-[-5deg] bg-red/80" />
-      <button type="button" disabled={!frame.src} onClick={(event) => { const node = event.currentTarget.closest<HTMLElement>("[data-memory-frame]"); if (frame.src && !node?.dataset.dragged) onOpen(frame.index); }} className="relative block aspect-[1.12] w-full overflow-hidden rounded-[2px] bg-[#050505] text-left" aria-label={frame.src ? "Open memory photo" : "Memory placeholder"}>
+      <button type="button" disabled={!frame.src} onClick={(event) => { const node = event.currentTarget.closest<HTMLElement>("[data-memory-frame]"); if (frame.src && !node?.dataset.dragged) onOpen(frame.index); }} className="relative block aspect-[1.12] w-full overflow-hidden rounded-[0.18rem] bg-[#050505] text-left" aria-label={frame.src ? "Open memory photo" : "Memory placeholder"}>
         {frame.src ? <img src={frame.src} alt="Phantoms memory" draggable={false} className="h-full w-full object-cover grayscale-[0.08] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" /> : <Placeholder />}
       </button>
       <div className="mt-2 flex items-center justify-between gap-2 px-1"><span className="serif-i text-[1.15rem] leading-none">{CAPTIONS[frame.index]}</span><span className="mono text-[0.48rem] uppercase tracking-[0.15em] text-ink/45">PH / 0{frame.index + 1}</span></div>
@@ -66,7 +66,7 @@ function MemoryFrame({ frame, onOpen, frameRef }: { frame: Frame; onOpen: (index
 function FilmFrame({ frame, onOpen }: { frame: Frame; onOpen: (index: number) => void }) {
   return (
     <article data-film-frame className="group w-[min(78vw,38rem)] shrink-0 snap-start">
-      <button type="button" disabled={!frame.src} onClick={() => frame.src && onOpen(frame.index)} className="relative block aspect-[1.28] w-full overflow-hidden rounded-[var(--r)] border border-line bg-card text-left transition duration-500 hover:-translate-y-0.5 hover:border-line-strong" aria-label={frame.src ? `Open ${CAPTIONS[frame.index]} memory` : "Memory placeholder"}>
+      <button type="button" disabled={!frame.src} onClick={() => frame.src && onOpen(frame.index)} className="relative block aspect-[1.28] w-full overflow-hidden rounded-[1.45rem] border border-line bg-card text-left transition duration-500 hover:-translate-y-0.5 hover:border-line-strong" aria-label={frame.src ? `Open ${CAPTIONS[frame.index]} memory` : "Memory placeholder"}>
         {frame.src ? <img src={frame.src} alt={CAPTIONS[frame.index]} draggable={false} className="h-full w-full object-cover grayscale-[0.08] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" /> : <Placeholder />}
         <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white"><span className="font-display text-2xl font-extrabold tracking-[-0.06em] sm:text-3xl">{CAPTIONS[frame.index]}</span><span className="mono text-[0.6rem] tracking-[0.16em] text-white/60">{DATES[frame.index]}</span></span>

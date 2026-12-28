@@ -29,7 +29,7 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="ink relative mt-8 overflow-hidden border-t border-white/15">
+    <footer className="ink relative mt-8 overflow-hidden rounded-t-[var(--r-lg)] border-t border-white/15">
       <div className="wrap relative pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

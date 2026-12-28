@@ -20,7 +20,7 @@ export default function ProcessPage() {
         <ol className="space-y-4">
           {processSteps.map((s, i) => (
             <li key={s.n} data-spot className={`card grid items-center gap-8 overflow-hidden p-5 sm:p-8 lg:grid-cols-12 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--r)] lg:col-span-6">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:col-span-6">
                 <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
               </div>
               <div className="lg:col-span-6">
@@ -30,7 +30,7 @@ export default function ProcessPage() {
                 <p className="mt-4 max-w-md text-muted">{s.line}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {s.out.map((o) => (
-                    <li key={o} className="mono rounded-[var(--r-sm)] border border-line px-3 py-1.5 text-[0.7rem]">{o}</li>
+                    <li key={o} className="mono rounded-full border border-line px-3 py-1.5 text-[0.7rem]">{o}</li>
                   ))}
                 </ul>
               </div>

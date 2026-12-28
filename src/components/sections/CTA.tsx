@@ -125,7 +125,7 @@ export function CTA() {
                       type="button"
                       onClick={() => setSelectedScope(scope.id)}
                       aria-pressed={active}
-                      className={`mono h-9 rounded-[var(--r-sm)] border px-3.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      className={`mono h-9 rounded-full border px-3.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
                         active
                           ? "border-red bg-red text-white"
                           : "border-line bg-surface text-muted hover:border-fg hover:text-fg"
@@ -154,7 +154,7 @@ export function CTA() {
           {/* Right: Structured Direct Channels & Mark Terminal */}
           <div
             data-dispatch
-            className="relative flex flex-col justify-between border border-line bg-surface lg:col-span-5"
+            className="relative flex flex-col justify-between overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface lg:col-span-5"
           >
             <Hud />
 
@@ -168,7 +168,7 @@ export function CTA() {
                   Direct Access
                 </div>
               </div>
-              <div className="grid h-12 w-12 place-items-center border border-line bg-bg p-2">
+              <div className="grid h-12 w-12 place-items-center rounded-full border border-line bg-bg p-2">
                 <PhantomMark decorative className="h-full w-full" />
               </div>
             </div>
@@ -189,7 +189,7 @@ export function CTA() {
                     Scope, timeline, and architecture review
                   </div>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-bg text-fg transition-colors group-hover:border-red group-hover:bg-red group-hover:text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-bg text-fg transition-colors group-hover:border-red group-hover:bg-red group-hover:text-white">
                   <ArrowUpRight size={16} />
                 </span>
               </TLink>
@@ -211,7 +211,7 @@ export function CTA() {
                   </div>
                 </div>
                 <span
-                  className={`grid h-10 w-10 shrink-0 place-items-center border transition-colors ${
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors ${
                     copied
                       ? "border-[#22c55e] bg-[#22c55e] text-black"
                       : "border-line bg-bg text-fg group-hover:border-fg group-hover:bg-fg group-hover:text-bg"
@@ -236,7 +236,7 @@ export function CTA() {
                     Fastest response for urgent scopes &amp; calls
                   </div>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-bg text-fg transition-colors group-hover:border-[#25d366] group-hover:bg-[#25d366] group-hover:text-[#04210f]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-bg text-fg transition-colors group-hover:border-[#25d366] group-hover:bg-[#25d366] group-hover:text-[#04210f]">
                   <MessageCircle size={16} />
                 </span>
               </a>

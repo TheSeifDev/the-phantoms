@@ -135,7 +135,7 @@ export function HomeProcess() {
                 >
                   <span
                     data-node
-                    className={`grid h-5 w-5 place-items-center rounded-[2px] border transition-all duration-300 ${
+                    className={`grid h-5 w-5 place-items-center rounded-full border transition-all duration-300 ${
                       i === step ? "border-red bg-red/20" : on ? "border-red/70 bg-[#050505]" : "border-white/25 bg-[#050505] group-hover:border-white/60"
                     }`}
                   >
@@ -174,7 +174,7 @@ export function HomeProcess() {
                     <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">
                       Step <span className="text-white">{s.n}</span> / 0{N}
                     </span>
-                    <span className="mono rounded-[var(--r-sm)] border border-white/12 px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white/60">{s.time}</span>
+                    <span className="mono rounded-full border border-white/12 px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white/60">{s.time}</span>
                   </div>
                   <h3 className="font-display mt-6 text-[clamp(2.4rem,3.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em]">{s.title}</h3>
                   <p className="ar mt-2 text-lg font-semibold text-white/50">{s.ar}</p>
@@ -184,7 +184,7 @@ export function HomeProcess() {
                   <div className="mono mb-3 text-[0.56rem] uppercase tracking-[0.2em] text-white/40">You get</div>
                   <ul className="flex flex-wrap gap-2">
                     {s.out.map((o) => (
-                      <li key={o} className="mono flex items-center gap-2 rounded-[var(--r-sm)] border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.12em] text-white/85">
+                      <li key={o} className="mono flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.12em] text-white/85">
                         <span className="h-1.5 w-1.5 bg-red" /> {o}
                       </li>
                     ))}

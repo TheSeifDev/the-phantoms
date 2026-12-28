@@ -92,7 +92,7 @@ export function HomeCapabilities() {
                 <div className="flex h-full flex-col p-6 sm:p-8">
                   <div className="flex items-start justify-between">
                     <span className="mono text-[0.7rem] text-muted">{s.n}</span>
-                    <span className={`grid h-10 w-10 place-items-center rounded-[var(--r-sm)] border transition-all duration-500 ${on ? "rotate-45 border-red bg-red text-white" : "border-line"}`}>
+                    <span className={`grid h-10 w-10 place-items-center rounded-full border transition-all duration-500 ${on ? "rotate-45 border-red bg-red text-white" : "border-line"}`}>
                       <ArrowUpRight size={16} />
                     </span>
                   </div>

@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function BrowserFrame({ project, compact = false }: { project: NonNullable<ReturnType<typeof getProject>>; compact?: boolean }) {
   return (
-    <div className="overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-[#050505] p-2">
-      <div className="flex h-9 items-center gap-1.5 rounded-t-[var(--r-sm)] border-b border-white/10 bg-[#121216] px-4"><span className="h-2 w-2 bg-red" /><span className="h-2 w-2 bg-white/30" /><span className="h-2 w-2 bg-white/15" /><span className="mono ml-3 flex-1 truncate rounded-[2px] bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/45">{project.slug}.product</span></div>
+    <div className="overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#050505] p-2">
+      <div className="flex h-9 items-center gap-1.5 rounded-md-t-[var(--r-sm)] border-b border-white/10 bg-[#121216] px-4"><span className="h-2 w-2 bg-red" /><span className="h-2 w-2 bg-white/30" /><span className="h-2 w-2 bg-white/15" /><span className="mono ml-3 flex-1 truncate rounded-full bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/45">{project.slug}.product</span></div>
       <div className={compact ? "h-52 overflow-hidden rounded-b-[var(--r-sm)]" : "h-[min(62vw,39rem)] min-h-[22rem] overflow-hidden rounded-b-[var(--r-sm)]"}><ProjectCover p={project} fit="top" className="object-top" /></div>
     </div>
   );

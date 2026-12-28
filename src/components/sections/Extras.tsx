@@ -24,7 +24,7 @@ export function FAQ() {
               <div key={f.q} className="border-b border-line last:border-b-0">
                 <button onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-5 text-left sm:py-6">
                   <span className={`font-display text-base font-bold tracking-tight sm:text-lg ${ar ? "ar" : ""}`}>{f.q}</span>
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] border transition-all duration-300 ${isOpen ? "rotate-45 border-red bg-red text-white" : "border-line text-muted"}`}><Plus size={16} /></span>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-300 ${isOpen ? "rotate-45 border-red bg-red text-white" : "border-line text-muted"}`}><Plus size={16} /></span>
                 </button>
                 <div className="grid transition-[grid-template-rows] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                   <div className="overflow-hidden"><p className={`max-w-xl pb-6 text-sm leading-relaxed text-muted ${ar ? "ar text-base" : ""}`}>{f.a}</p></div>

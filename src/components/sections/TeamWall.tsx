@@ -94,7 +94,7 @@ export function MemberTile({
       data-wall-card
       data-roster-tile={roster ? "true" : undefined}
       aria-label={`Open Phantom ID for ${member.name}`}
-      className={`group relative shrink-0 overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform,filter] duration-500 hover:z-10 hover:-translate-y-0.5 hover:border-red ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
+      className={`group relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/[0.10] bg-card text-left transition-[border-color,transform,filter] duration-500 hover:z-10 hover:-translate-y-0.5 hover:border-red ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
     >
       <MemberVisual member={member} src={photo} className="absolute inset-0 h-full w-full brightness-[0.68] transition duration-700 group-hover:brightness-100" />
       <span aria-hidden className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08] transition group-hover:ring-red/50" />
@@ -103,7 +103,7 @@ export function MemberTile({
         <span className="mt-1 block max-w-[15ch] truncate text-[0.63rem] font-medium text-white/70">{member.role}</span>
         <span className="mono mt-2 block text-[0.58rem] tracking-wide text-white/60">{member.handle}</span>
       </span>
-      {member.lead && <span className="absolute right-3 top-3 rounded-[2px] bg-red px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white">Founder</span>}
+      {member.lead && <span className="absolute right-3 top-3 rounded-full bg-red px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white">Founder</span>}
     </button>
   );
 }
@@ -141,8 +141,8 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
       aria-label={`${member.name} Phantom ID`}
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
-      <article className="relative w-full max-w-4xl overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-[#0d0d10] text-white">
-        <button type="button" onClick={onClose} aria-label="Close Phantom ID" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-[var(--r-sm)] border border-white/20 bg-black/50 text-white transition hover:border-red hover:bg-red">
+      <article className="relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#0d0d10] text-white">
+        <button type="button" onClick={onClose} aria-label="Close Phantom ID" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/50 text-white transition hover:border-red hover:bg-red">
           <X size={17} />
         </button>
         <div className="grid md:grid-cols-[0.82fr_1.18fr]">
@@ -169,8 +169,8 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
               </div>
               <p className="mt-6 text-lg font-semibold text-white/90">{member.role}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <span className="mono rounded-[var(--r-sm)] border border-white/20 bg-white/10 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white">{member.squad}</span>
-                <span className="mono rounded-[var(--r-sm)] border border-white/15 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white/60">{member.handle}</span>
+                <span className="mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white">{member.squad}</span>
+                <span className="mono rounded-full border border-white/15 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white/60">{member.handle}</span>
               </div>
               <p className="mt-8 max-w-md text-sm leading-relaxed text-white/60">{member.bio}</p>
             </div>
@@ -285,7 +285,7 @@ export function FounderSpotlight({ photos = {}, onSelect }: { photos?: Record<st
     <>
       <Fade>
         <button type="button" onClick={() => choose(founder)} className="card group relative w-full overflow-hidden p-2 text-left transition-colors hover:border-line-strong">
-          <div className="grid min-h-[17rem] overflow-hidden rounded-[var(--r)] bg-surface sm:grid-cols-[0.65fr_1.35fr]">
+          <div className="grid min-h-[17rem] overflow-hidden rounded-[1.4rem] bg-surface sm:grid-cols-[0.65fr_1.35fr]">
             <MemberVisual member={founder} src={photos[founder.slug]} className="min-h-[13rem] sm:min-h-[17rem]" />
             <div className="flex flex-col justify-between p-5 sm:p-7">
               <div>
@@ -296,7 +296,7 @@ export function FounderSpotlight({ photos = {}, onSelect }: { photos?: Record<st
               </div>
               <div className="mt-5 flex items-center justify-between gap-4">
                 <span className="mono text-[0.65rem] text-muted">{founder.handle} · {founder.squad}</span>
-                <span className="grid h-9 w-9 place-items-center rounded-[var(--r-sm)] bg-red text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-red text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
               </div>
             </div>
           </div>

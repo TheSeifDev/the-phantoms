@@ -7,7 +7,7 @@
      Phantom Red #E10D0D · Deep Red #7A0606
      Ink #050505 · Bone #F4F4F6 · Ash #8B8B93
    Dark (#050505) is default; Light (#F4F4F6) is fully designed.
-   Small text is never red on black. Sharp architectural geometry.
+   Small text is never red on black. Soft radius system (restored).
    ─────────────────────────────────────────────── */
 :root,
 .dark {
@@ -38,9 +38,9 @@
   --inv-muted: #57575f;
   --inv-line: rgba(5, 5, 5, 0.16);
 
-  --r-sm: 2px;
-  --r: 4px;
-  --r-lg: 6px;
+  --r-sm: 14px;
+  --r: 22px;
+  --r-lg: 32px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --through: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -88,11 +88,11 @@
   --font-ar: var(--font-ar-src), "Noto Sans Arabic", system-ui, sans-serif;
   --font-script: var(--font-script-src), cursive;
   --font-serif: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
-  --radius-xs: 2px;
+  --radius-xs: 10px;
   --radius-sm: var(--r-sm);
-  --radius-md: var(--r);
+  --radius-md: 18px;
   --radius-lg: var(--r);
-  --radius-xl: var(--r-lg);
+  --radius-xl: 26px;
   --radius-2xl: var(--r-lg);
 }
 
@@ -247,14 +247,14 @@ body {
   height: 2px;
 }
 
-/* ───────── Surfaces (sharp architectural edges, solid flat fill, no glass) ───────── */
+/* ───────── Surfaces (soft radius, flat colour, hairline borders, no glass) ───────── */
 .card,
 .panel {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r);
-  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), transform 0.45s var(--ease);
+  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease), transform 0.6s var(--ease);
 }
 .card:hover {
   border-color: var(--line-strong);
@@ -333,10 +333,10 @@ body {
   border-width: 0;
   pointer-events: none;
 }
-.hud-corner.tl { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
-.hud-corner.tr { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
-.hud-corner.bl { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
-.hud-corner.br { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.hud-corner.tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; border-top-left-radius: 6px; }
+.hud-corner.tr { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; border-top-right-radius: 6px; }
+.hud-corner.bl { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; border-bottom-left-radius: 6px; }
+.hud-corner.br { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; border-bottom-right-radius: 6px; }
 
 .tick-rule {
   height: 10px;
@@ -344,15 +344,15 @@ body {
   mask-image: linear-gradient(#000 0 0);
 }
 
-/* ───────── Buttons (sharp, decisive, no soft pill chrome) ───────── */
+/* ───────── Buttons (pill) ───────── */
 .btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
   height: 3.1rem;
-  padding: 0 0.45rem 0 1.35rem;
-  border-radius: var(--r);
+  padding: 0 0.45rem 0 1.4rem;
+  border-radius: 999px;
   font-family: var(--font-sub);
   font-size: 0.72rem;
   font-weight: 700;
@@ -367,8 +367,8 @@ body {
   display: grid;
   place-items: center;
   width: 2.2rem;
-  height: 2.2rem;
-  border-radius: var(--r-sm);
+  height: 2.25rem;
+  border-radius: 999px;
   transition: transform 0.45s var(--ease), background-color 0.3s, color 0.3s;
 }
 .btn:hover .btn-icon {
@@ -442,9 +442,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  height: 2.15rem;
-  padding: 0 0.9rem;
-  border-radius: var(--r-sm);
+  height: 2.1rem;
+  padding: 0 1rem;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   font-size: 0.64rem;
@@ -522,7 +522,7 @@ button.chip:hover,
 /* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 0; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
@@ -566,14 +566,14 @@ a:hover > .roll > span, button:hover > .roll > span, .roll:hover > span { transf
 a:hover > .roll::after, button:hover > .roll::after, .roll:hover::after { transform: translateY(-100%); }
 
 /* Kit primitives */
-.frame { position: relative; overflow: hidden; border-radius: var(--r); background: var(--surface-2); isolation: isolate; }
+.frame { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); isolation: isolate; }
 .frame img { display: block; }
 .num-xl { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.07em; line-height: 0.8; }
 .underline-red { position: relative; }
 .underline-red::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.08em; height: 2px; background: var(--red); transform-origin: left; }
-.kbd { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 0.35rem; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: 0.62rem; }
-.status-dot { width: 7px; height: 7px; border-radius: 1px; background: #22c55e; }
-.red-dot { width: 7px; height: 7px; border-radius: 1px; background: var(--red); }
+.kbd { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 0.35rem; border-radius: 8px; border: 1px solid var(--line); font-size: 0.62rem; }
+.status-dot { width: 7px; height: 7px; border-radius: 99px; background: #22c55e; }
+.red-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--red); }
 .cursor-ring { border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background-color 0.25s, border-color 0.25s; }
 .cursor-ring[data-state="link"] { width: 48px !important; height: 48px !important; margin: -24px 0 0 -24px !important; border-color: var(--red); }
 .cursor-ring[data-state="label"] { width: 88px !important; height: 88px !important; margin: -44px 0 0 -44px !important; background: var(--red); border-color: transparent; }

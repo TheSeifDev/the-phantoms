@@ -187,10 +187,10 @@ function Engagements() {
           {engagements.map(({ title, note, icon: Icon, tag }, i) => (
             <article key={title} data-eng onPointerMove={tilt} onPointerLeave={reset} className={`group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[var(--r-lg)] p-7 [transform-style:preserve-3d] sm:p-8 ${i === 0 ? "bg-red text-white" : "card"}`}>
               <div className="flex items-start justify-between">
-                <span className={`grid h-12 w-12 place-items-center rounded-[var(--r-sm)] ${i === 0 ? "bg-white/15" : "bg-fg text-bg"}`}>
+                <span className={`grid h-12 w-12 place-items-center rounded-full ${i === 0 ? "bg-white/15" : "bg-fg text-bg"}`}>
                   <Icon size={20} />
                 </span>
-                <span className={`mono rounded-[var(--r-sm)] px-3 py-1 text-[0.58rem] uppercase tracking-[0.16em] ${i === 0 ? "bg-black/20" : "border border-line"}`}>{tag}</span>
+                <span className={`mono rounded-full px-3 py-1 text-[0.58rem] uppercase tracking-[0.16em] ${i === 0 ? "bg-black/20" : "border border-line"}`}>{tag}</span>
               </div>
               <div style={{ transform: "translateZ(40px)" }}>
                 <span className="mono text-[0.62rem] opacity-60">0{i + 1}</span>
@@ -338,7 +338,7 @@ function FAQ() {
                   <span className={`flex-1 text-[1.08rem] font-bold tracking-[-0.01em] ${ar ? "ar text-right" : ""}`} dir={ar ? "rtl" : undefined}>
                     {f.q}
                   </span>
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] transition duration-500 ${isOpen ? "rotate-180 bg-red text-white" : "border border-line"}`}>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-500 ${isOpen ? "rotate-180 bg-red text-white" : "border border-line"}`}>
                     {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                   </span>
                 </button>

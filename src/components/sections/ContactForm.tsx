@@ -13,7 +13,7 @@ type FormState = "idle" | "sending" | "ok" | "error";
 
 function Choice({ value, selected, onClick }: { value: string; selected: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={`rounded-[var(--r-sm)] border px-3.5 py-2 text-[0.63rem] font-bold uppercase tracking-[0.1em] transition-all duration-200 ${selected ? "border-red bg-red text-white" : "border-line text-muted hover:border-fg hover:text-fg"}`}>
+    <button type="button" aria-pressed={selected} onClick={onClick} className={`rounded-full border px-3.5 py-2 text-[0.63rem] font-bold uppercase tracking-[0.1em] transition-all duration-200 ${selected ? "border-red bg-red text-white" : "border-line text-muted hover:border-fg hover:text-fg"}`}>
       {value}
     </button>
   );
@@ -83,12 +83,12 @@ export function ContactForm() {
     return (
       <div className="card grid min-h-[34rem] place-items-center overflow-hidden p-8 text-center sm:p-12">
         <div>
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-[var(--r)] bg-red text-white"><Check size={29} strokeWidth={2.5} /></span>
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-red text-white"><Check size={29} strokeWidth={2.5} /></span>
           <p className="label mt-7 justify-center">Transmission received</p>
           <h3 className="font-display mt-4 text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.06em]">We&apos;re on it.</h3>
           <p className="ar mt-4 text-xl font-semibold">وصلتنا — هنرد عليك قريب.</p>
           <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-muted">We&apos;ll reply within one working day. If it&apos;s urgent, jump straight into WhatsApp.</p>
-          <a href={`${site.whatsapp}?text=${encodeURIComponent("Hi Phantoms, I just sent a project brief.")}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-[var(--r-sm)] border border-line px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] transition hover:border-fg hover:bg-fg hover:text-bg"><MessageCircle size={16} /> Open WhatsApp</a>
+          <a href={`${site.whatsapp}?text=${encodeURIComponent("Hi Phantoms, I just sent a project brief.")}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] transition hover:border-fg hover:bg-fg hover:text-bg"><MessageCircle size={16} /> Open WhatsApp</a>
         </div>
       </div>
     );
