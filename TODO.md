@@ -3,13 +3,13 @@
 ## Stage 1 — Audit, Brand Identity & Layered SVG Logo
 - [x] File-by-file audit (keep / change / remove)
 - [x] Update `AGENTS.md`, `plan.md`, `TODO.md`
-- [ ] Restore un-hue-shifted images in `public/opt`, `public/art`, and `public/work` from pre-v4 originals
-- [ ] Rebuild layered SVG mark (`public/brand/phantom.svg` + `<Logo />`) from `public/brand/logo.png` with distinct layers (`hood`, `ribbon-plume`, `ribbon-mid`, `ribbon-low`, `ribbon-shell`, `mask`, `eyes`, `ribbon-crest`)
-- [ ] Wire SVG logo into Navbar, Preloader, Footer, Favicon (`icon.svg`, `icon.png`, `apple-icon.png`), and OG image (`public/og.jpg`)
-- [ ] Build `/brand` side-by-side comparison page (Original PNG vs Layered SVG, layer inspector, palette & contrast rules)
-- [ ] Replace blue/sky/cobalt/indigo, `--ice`, `--glow`, `.glass`, and soft radii with `#E10D0D`, `#7A0606`, `#050505`, `#F4F4F6`, `#8B8B93`, sharp shapes, dark default + full light theme, and no small red text on black
-- [ ] Remove extra floating chrome (`QuickContact`) and fix baseline lint errors
-- [ ] Verify build + live preview and stop for approval
+- [x] Restore un-hue-shifted images in `public/opt`, `public/art`, and `public/work` from pre-v4 originals
+- [x] Rebuild layered SVG mark (`public/brand/phantom.svg` + `<Logo />`) from `public/brand/logo.png` with distinct layers (`hood`, `ribbon-plume`, `ribbon-mid`, `ribbon-low`, `ribbon-shell`, `mask`, `eyes`, `ribbon-crest`)
+- [x] Wire SVG logo into Navbar, Preloader, Footer, Favicon (`icon.svg`, `icon.png`, `apple-icon.png`), and OG image (`public/og.jpg`)
+- [x] Build `/brand` side-by-side comparison page (Original PNG vs Layered SVG, layer inspector, palette & contrast rules)
+- [x] Replace blue/sky/cobalt/indigo, `--ice`, `--glow`, `.glass`, and soft radii with `#E10D0D`, `#7A0606`, `#050505`, `#F4F4F6`, `#8B8B93`, sharp shapes, dark default + full light theme, and no small red text on black
+- [x] Remove extra floating chrome (`QuickContact`) and fix baseline lint errors
+- [x] Verify build + live preview and stop for approval
 
 ## Stage 2 — Hero (R3F Exploding Device) & First Service Demo
 - [ ] Install `@react-three/fiber` / `@react-three/drei` (React 19 compatible) or clean R3F setup
