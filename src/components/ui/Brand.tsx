@@ -5,24 +5,32 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { hexWave } from "@/lib/hexwave";
+import { PhantomMark } from "@/components/ui/PhantomMark";
 
-export function Logo({ size = 40, className = "", priority }: { size?: number; className?: string; priority?: boolean }) {
-  const src = size <= 48 ? "/brand/logo-96.webp" : size <= 110 ? "/brand/logo-192.webp" : "/brand/logo.webp";
+export function Logo({
+  size = 40,
+  className = "",
+  decorative = false,
+}: {
+  size?: number;
+  className?: string;
+  priority?: boolean;
+  decorative?: boolean;
+}) {
   return (
-    <span className={`relative inline-block shrink-0 ${className}`} style={{ width: size, height: size }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt="Phantoms logo"
-        width={size}
-        height={size}
-        fetchPriority={priority ? "high" : undefined}
-        className="relative h-full w-full object-contain"
-        draggable={false}
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <PhantomMark
+        decorative={decorative}
+        label="Phantoms logo"
+        className="h-full w-full object-contain"
       />
     </span>
   );
 }
+
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -30,7 +38,7 @@ export function ThemeToggle() {
     () => true,
     () => false,
   );
-  const dark = mounted && resolvedTheme === "dark";
+  const dark = !mounted || resolvedTheme === "dark";
   return (
     <button
       type="button"
@@ -41,12 +49,12 @@ export function ThemeToggle() {
         const next = dark ? "light" : "dark";
         const ok = hexWave({
           origin: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
-          cover: next === "light" ? "#e8ebf0" : "#080a0e",
+          cover: next === "light" ? "#F4F4F6" : "#050505",
           onCovered: () => setTheme(next),
         });
         if (!ok) return;
       }}
-      className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-red hover:text-red"
+      className="grid h-10 w-10 place-items-center rounded-[var(--r)] border border-line bg-surface text-fg transition-colors hover:border-red hover:bg-red hover:text-white"
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
@@ -90,10 +98,18 @@ export function Cursor() {
   }, []);
   return (
     <>
-      <div ref={ring} className="cursor-ring grid place-items-center" style={{ width: 34, height: 34, marginLeft: -17, marginTop: -17, opacity: 0 }}>
+      <div
+        ref={ring}
+        className="cursor-ring grid place-items-center"
+        style={{ width: 34, height: 34, marginLeft: -17, marginTop: -17, opacity: 0 }}
+      >
         <span ref={label} className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white" />
       </div>
-      <div ref={dot} className="cursor-dot bg-red" style={{ width: 6, height: 6, marginLeft: -3, marginTop: -3, opacity: 0, transition: "opacity .2s" }} />
+      <div
+        ref={dot}
+        className="cursor-dot bg-red"
+        style={{ width: 6, height: 6, marginLeft: -3, marginTop: -3, opacity: 0, transition: "opacity .2s" }}
+      />
     </>
   );
 }
