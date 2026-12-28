@@ -481,9 +481,9 @@ export function FounderSpotlight({
               />
             </div>
 
-            <div className="flex flex-col justify-center gap-7 p-2 sm:py-6 sm:pr-8">
-              <div>
-                <div className="flex items-center justify-between gap-3">
+            <div className="grid gap-7 p-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:py-6 sm:pr-8">
+              <div className="flex flex-col justify-center">
+                <div className="flex items-center gap-3">
                   <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
                     Founder / {founder.id}
                   </span>
@@ -500,8 +500,8 @@ export function FounderSpotlight({
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-5">
-                <p className="max-w-xl text-sm leading-relaxed text-muted">{founder.bio}</p>
+              <div className="flex items-end justify-end gap-5 sm:max-w-[22rem]">
+                <p className="text-sm leading-relaxed text-muted sm:text-right">{founder.bio}</p>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 group-hover:rotate-45 group-hover:border-red group-hover:bg-red group-hover:text-white">
                   <ArrowUpRight size={16} />
                 </span>
