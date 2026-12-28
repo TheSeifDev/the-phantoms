@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1302 1302" fill="none">
-  <rect width="1302" height="1302" fill="#050505"/>
+  
   <g transform="translate(36 82) scale(0.945)">
     <g id="hood">
       <path fill="#0e0e10" d="M551 90C600 84 622 94 644 111C556 178 497 260 450 367C393 556 241 703 101 774C221 743 271 754 329 757C460 749 549 893 748 1187C831 1104 881 1006 835 817L715 533L868 108C735 57 680 58 551 90Z"/>
