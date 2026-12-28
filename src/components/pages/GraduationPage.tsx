@@ -1,10 +1,10 @@
 "use client";
 import { useRef, useState } from "react";
-import { ArrowUpRight, AudioLines, Boxes, Cpu, DatabaseZap, Radio, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, AudioLines, Boxes, Cpu, DatabaseZap, ShieldCheck } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { TLink } from "@/components/layout/PageTransition";
 import RafiqSvgFace from "@/components/rafiq/RafiqSvgFace";
-import { Hud, Orbit, Scramble } from "@/components/kit";
+import { Orbit, Scramble } from "@/components/kit";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -23,7 +23,7 @@ const showcase = [
       ["Memory", "Local RAG"],
       ["Network", "Optional"],
     ],
-    href: "/flagship/rafiq",
+    href: "/graduation/rafiq",
     live: site.rafiqUrl,
   },
   {
@@ -37,7 +37,7 @@ const showcase = [
       ["Lab", "Three.js · 60fps"],
       ["Units sim", "4,096"],
     ],
-    href: "/flagship/omni",
+    href: "/graduation/omni",
     live: undefined,
   },
 ];
@@ -52,10 +52,30 @@ const compare: [string, string, string][] = [
 ];
 
 const transfers = [
-  { icon: DatabaseZap, title: "Private AI on your data", from: "RAFIQ", body: "Local models and retrieval that answer from your documents — without shipping them to a third party." },
-  { icon: AudioLines, title: "Arabic voice interfaces", from: "RAFIQ", body: "Speech in, speech out, tuned for Egyptian Arabic and for people who are not 'tech users'." },
-  { icon: Cpu, title: "IoT & embedded control", from: "OMNI", body: "ESP32 firmware, MQTT backbones and dashboards that show what every device is doing." },
-  { icon: Boxes, title: "Real-time 3D & simulation", from: "OMNI", body: "Digital twins and browser simulations that let you test behaviour before the hardware exists." },
+  {
+    icon: DatabaseZap,
+    title: "Private AI on your data",
+    from: "RAFIQ",
+    body: "Local models and retrieval that answer from your documents — without shipping them to a third party.",
+  },
+  {
+    icon: AudioLines,
+    title: "Arabic voice interfaces",
+    from: "RAFIQ",
+    body: "Speech in, speech out, tuned for Egyptian Arabic and for people who are not 'tech users'.",
+  },
+  {
+    icon: Cpu,
+    title: "IoT & embedded control",
+    from: "OMNI",
+    body: "ESP32 firmware, MQTT backbones and dashboards that show what every device is doing.",
+  },
+  {
+    icon: Boxes,
+    title: "Real-time 3D & simulation",
+    from: "OMNI",
+    body: "Digital twins and browser simulations that let you test behaviour before the hardware exists.",
+  },
 ];
 
 const roadmap = [
@@ -66,7 +86,7 @@ const roadmap = [
   { when: "2027", what: "Physical swarm", note: "coordinated units", done: false },
 ];
 
-/* ───────── 1. Product switcher: pinned stage, circle wipe from RAFIQ to OMNI ───────── */
+/* ───────── 1. Graduation switcher: pinned stage, iris wipe from RAFIQ to OMNI ───────── */
 function Switcher() {
   const root = useRef<HTMLElement>(null);
   const [cur, setCur] = useState(0);
@@ -82,10 +102,9 @@ function Switcher() {
           scrollTrigger: {
             trigger: el,
             start: "top top",
-            end: "+=140%",
+            end: "+=145%",
             pin: true,
-            scrub: 0.8,
-            snap: { snapTo: [0, 1], duration: 0.6, delay: 0.1, ease: "power2.inOut" },
+            scrub: 0.75,
             onUpdate: (s) => {
               const i = s.progress > 0.5 ? 1 : 0;
               if (i !== last.current) {
@@ -96,39 +115,48 @@ function Switcher() {
           },
         });
         tl.fromTo("[data-wipe]", { clipPath: "circle(0% at 72% 50%)" }, { clipPath: "circle(140% at 72% 50%)", duration: 1 }, 0.1)
-          .fromTo("[data-copy='0']", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.35 }, 0.25)
-          .fromTo("[data-copy='1']", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 0.6)
-          .fromTo("[data-face]", { scale: 1, rotate: 0 }, { scale: 0.7, rotate: -12, duration: 0.8 }, 0.1)
+          .fromTo("[data-copy='0']", { opacity: 1, y: 0 }, { opacity: 0, y: -48, duration: 0.35 }, 0.25)
+          .fromTo("[data-copy='1']", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.35 }, 0.6)
+          .fromTo("[data-face]", { scale: 1, rotate: 0 }, { scale: 0.72, rotate: -12, duration: 0.8 }, 0.1)
           .fromTo("[data-bar]", { scaleY: 0 }, { scaleY: 1, duration: 1.1 }, 0);
       });
       return () => mm.revert();
     },
     { scope: root },
   );
+
   return (
-    <section ref={root} data-section="Products" className="relative overflow-hidden lg:h-screen">
+    <section ref={root} data-section="Graduation projects" className="relative overflow-hidden lg:h-screen">
       {/* desktop pinned stage */}
       <div className="absolute inset-0 hidden lg:block">
-        <div className="absolute inset-0 bg-[#dde6f2] dark:bg-[#111925]">
+        <div className="absolute inset-0 bg-surface">
           <div data-face className="absolute right-[8%] top-1/2 aspect-square w-[min(40vw,36rem)] -translate-y-1/2">
-            <Orbit className="h-full w-full text-[#0d1a33] dark:text-white/80" inset="14%">
+            <Orbit className="h-full w-full text-fg/80" inset="14%">
               <RafiqSvgFace className="h-full w-full" interactive label="RAFIQ face — click to change mood" />
             </Orbit>
           </div>
         </div>
         <div data-wipe className="ink absolute inset-0" style={{ clipPath: "circle(0% at 72% 50%)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/opt/work-omni-swarm.webp" alt="OMNI swarm simulation" loading="lazy" decoding="async" className="absolute inset-y-0 right-0 h-full w-[68%] object-cover opacity-90 [mask-image:linear-gradient(to_right,transparent,#000_35%)]" />
+          <img
+            src="/opt/work-omni-swarm.webp"
+            alt="OMNI swarm simulation"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-y-0 right-0 h-full w-[68%] object-cover opacity-90 [mask-image:linear-gradient(to_right,transparent,#000_35%)]"
+          />
         </div>
-        <Hud className="!inset-6" />
-        {/* product rail */}
+        {/* project rail */}
         <div className="absolute left-[clamp(1.1rem,3.4vw,3.2rem)] top-1/2 z-10 flex -translate-y-1/2 gap-4">
           <div className="relative w-px bg-current/15 opacity-60">
-            <div data-bar className="absolute inset-0 origin-top bg-ice shadow-[0_0_12px_var(--ice)]" />
+            <div data-bar className="absolute inset-0 origin-top bg-red" />
           </div>
           <ul className="space-y-10 py-2">
             {showcase.map((s, i) => (
-              <li key={s.n} className={`mono text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-500 ${cur === 1 ? "text-white" : ""} ${cur === i ? "" : "opacity-40"}`}>
+              <li
+                key={s.n}
+                className={`mono text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-500 ${cur === 1 ? "text-[#F4F4F6]" : ""} ${cur === i ? "" : "opacity-40"}`}
+              >
                 {s.n}
                 <br />
                 {s.p.title}
@@ -138,16 +166,21 @@ function Switcher() {
         </div>
         {/* copy layers */}
         {showcase.map((s, i) => (
-          <div key={s.n} data-copy={i} className={`absolute left-[calc(clamp(1.1rem,3.4vw,3.2rem)+7rem)] top-1/2 z-10 w-[min(40vw,34rem)] -translate-y-1/2 ${i === 1 ? "ink !bg-transparent" : ""}`} style={i === 1 ? { opacity: 0 } : undefined}>
-            <span className={`mono text-[0.62rem] uppercase tracking-[0.2em] ${i === 1 ? "text-white/55" : "text-muted"}`}>
-              Flagship <span className="text-red">{s.n}</span> · {s.kind}
+          <div
+            key={s.n}
+            data-copy={i}
+            className={`absolute left-[calc(clamp(1.1rem,3.4vw,3.2rem)+7rem)] top-1/2 z-10 w-[min(40vw,34rem)] -translate-y-1/2 ${i === 1 ? "ink !bg-transparent" : ""}`}
+            style={i === 1 ? { opacity: 0 } : undefined}
+          >
+            <span className={`mono text-[0.62rem] uppercase tracking-[0.2em] ${i === 1 ? "text-[#F4F4F6]/60" : "text-muted"}`}>
+              Graduation {s.n} · {s.kind}
             </span>
             <h2 className="num-xl slant mt-5 text-[clamp(5rem,10vw,10rem)]">{s.p.title}</h2>
             <p className="mt-6 max-w-md text-[clamp(1.05rem,1.4vw,1.3rem)] leading-snug">{s.line}</p>
             <dl className="mt-8 grid max-w-md grid-cols-2 gap-2">
               {s.specs.map(([k, v]) => (
-                <div key={k} className="glass !rounded-[var(--r-sm)] px-4 py-3">
-                  <dt className={`mono text-[0.54rem] uppercase tracking-[0.16em] ${i === 1 ? "text-white/50" : "text-muted"}`}>{k}</dt>
+                <div key={k} className="card px-4 py-3">
+                  <dt className={`mono text-[0.54rem] uppercase tracking-[0.16em] ${i === 1 ? "text-[#F4F4F6]/55" : "text-muted"}`}>{k}</dt>
                   <dd className="mt-1 text-[0.95rem] font-bold">
                     <Scramble text={v} />
                   </dd>
@@ -169,7 +202,7 @@ function Switcher() {
             </div>
           </div>
         ))}
-        <div className={`mono absolute bottom-8 right-[clamp(1.1rem,3.4vw,3.2rem)] z-10 text-[0.6rem] uppercase tracking-[0.18em] ${cur === 1 ? "text-white/50" : "text-muted"}`}>
+        <div className={`mono absolute bottom-8 right-[clamp(1.1rem,3.4vw,3.2rem)] z-10 text-[0.6rem] uppercase tracking-[0.18em] ${cur === 1 ? "text-[#F4F4F6]/55" : "text-muted"}`}>
           scroll · {cur === 0 ? "next: OMNI" : "back: RAFIQ"}
         </div>
       </div>
@@ -177,10 +210,10 @@ function Switcher() {
       {/* mobile / reduced: stacked */}
       <div className="wrap space-y-3 py-16 lg:hidden">
         {showcase.map((s, i) => (
-          <article key={s.n} className={`overflow-hidden rounded-[var(--r-lg)] border ${i === 1 ? "ink border-white/10" : "border-line bg-[#dde6f2] dark:bg-[#111925]"}`}>
+          <article key={s.n} className={`overflow-hidden rounded-[var(--r-lg)] border ${i === 1 ? "ink border-white/12" : "border-line bg-surface"}`}>
             <div className="relative grid h-72 place-items-center overflow-hidden">
               {i === 0 ? (
-                <Orbit className="aspect-square w-[min(70%,18rem)] text-[#0d1a33] dark:text-white/80" inset="14%">
+                <Orbit className="aspect-square w-[min(70%,18rem)] text-fg/80" inset="14%">
                   <RafiqSvgFace className="h-full w-full" interactive label="RAFIQ face" />
                 </Orbit>
               ) : (
@@ -190,13 +223,13 @@ function Switcher() {
             </div>
             <div className="p-6">
               <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-                Flagship <span className="text-red">{s.n}</span> · {s.kind}
+                Graduation {s.n} · {s.kind}
               </span>
               <h2 className="num-xl slant mt-4 text-[4.5rem]">{s.p.title}</h2>
               <p className="mt-4 text-[1.02rem] leading-snug">{s.line}</p>
               <dl className="mt-6 grid grid-cols-2 gap-2">
                 {s.specs.map(([k, v]) => (
-                  <div key={k} className="glass !rounded-[var(--r-sm)] px-3 py-2.5">
+                  <div key={k} className="card px-3 py-2.5">
                     <dt className="mono text-[0.52rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
                     <dd className="mt-1 text-[0.9rem] font-bold">{v}</dd>
                   </div>
@@ -226,9 +259,31 @@ function Chapter({ i }: { i: number }) {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
       gsap.utils.toArray<HTMLElement>("[data-blk]", el).forEach((b) =>
-        gsap.fromTo(b, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: b, start: "top 82%", once: true } }),
+        gsap.fromTo(
+          b,
+          { y: 54, opacity: 0, rotateX: -7 },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 1.05,
+            ease: "expo.out",
+            scrollTrigger: { trigger: b, start: "top 84%", once: true },
+          },
+        ),
       );
-      gsap.fromTo(el.querySelectorAll("[data-hl]"), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el.querySelector("[data-hls]"), start: "top 80%", once: true } });
+      gsap.fromTo(
+        el.querySelectorAll("[data-hl]"),
+        { x: -24, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: el.querySelector("[data-hls]"), start: "top 80%", once: true },
+        },
+      );
     },
     { scope: root },
   );
@@ -242,7 +297,7 @@ function Chapter({ i }: { i: number }) {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
-              Chapter <span className="text-red">{s.n}</span> / 02
+              Chapter {s.n} / 02
             </span>
             <h2 className="num-xl slant mt-5 text-[clamp(4.5rem,9vw,9rem)]">{s.p.title}</h2>
             <p className="mt-5 max-w-sm text-[1.05rem] leading-snug">{s.p.tagline}</p>
@@ -250,7 +305,7 @@ function Chapter({ i }: { i: number }) {
               <div className="flex justify-between border-t border-line py-2.5">
                 <span className="text-muted">Status</span>
                 <span className="flex items-center gap-2 font-semibold">
-                  <span className={i === 0 ? "status-dot" : "ice-dot"} /> {s.p.status.replace("Flagship · ", "")}
+                  <span className="status-dot" /> {s.p.status.replace(/^Graduation · |^Flagship · /, "")}
                 </span>
               </div>
               <div className="flex justify-between border-t border-line py-2.5">
@@ -272,12 +327,12 @@ function Chapter({ i }: { i: number }) {
             </div>
           </div>
         </div>
-        <div className="space-y-3 lg:col-span-7">
+        <div className="space-y-3 [perspective:1100px] lg:col-span-7">
           {blocks.map(([k, v], b) => (
             <article key={k} data-blk className="card p-7 sm:p-9">
               <div className="flex items-center justify-between">
                 <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">{k}</span>
-                <span className="mono text-[0.6rem] text-ice">0{b + 1}</span>
+                <span className="mono text-[0.6rem] text-muted">0{b + 1}</span>
               </div>
               <p className="font-display mt-6 text-[clamp(1.4rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.03em]">{v}</p>
             </article>
@@ -285,12 +340,12 @@ function Chapter({ i }: { i: number }) {
           <article data-blk data-hls className="card p-7 sm:p-9">
             <div className="flex items-center justify-between">
               <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">What it proves</span>
-              <span className="mono text-[0.6rem] text-ice">03</span>
+              <span className="mono text-[0.6rem] text-muted">03</span>
             </div>
             <ul className="mt-6 divide-y divide-[var(--line)]">
               {s.p.highlights.map((h) => (
                 <li key={h} data-hl className="flex items-start gap-4 py-4 text-[1rem]">
-                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-ice" /> {h}
+                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" /> {h}
                 </li>
               ))}
             </ul>
@@ -314,8 +369,28 @@ function Compare() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.fromTo("[data-row]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: root.current, start: "top 75%", once: true } });
-      gsap.fromTo("[data-col-hl]", { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: root.current, start: "top 75%", once: true } });
+      gsap.fromTo(
+        "[data-row]",
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "expo.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: root.current, start: "top 75%", once: true },
+        },
+      );
+      gsap.fromTo(
+        "[data-col-hl]",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          duration: 1.2,
+          ease: "expo.inOut",
+          scrollTrigger: { trigger: root.current, start: "top 75%", once: true },
+        },
+      );
     },
     { scope: root },
   );
@@ -326,13 +401,15 @@ function Compare() {
           <div>
             <span className="label">Side by side</span>
             <h2 className="font-display tight mt-5 text-[clamp(2.4rem,4.8vw,4.6rem)] font-extrabold">
-              Two problems. <span className="slant glow-ice-text">One</span> team.
+              Two problems. <span className="slant text-red">One</span> team.
             </h2>
           </div>
-          <p className="max-w-sm text-[0.92rem] leading-relaxed text-muted">Different industries, the same habits: start from the hardest constraint, prototype early, and stay honest about what works.</p>
+          <p className="max-w-sm text-[0.92rem] leading-relaxed text-muted">
+            Different industries, the same habits: start from the hardest constraint, prototype early, and stay honest about what works.
+          </p>
         </div>
-        <div className="glass relative mt-12 overflow-hidden">
-          <div aria-hidden data-col-hl className="absolute inset-y-0 left-[34%] hidden w-[33%] origin-top bg-ice-soft sm:block" />
+        <div className="card relative mt-12 overflow-hidden">
+          <div aria-hidden data-col-hl className="absolute inset-y-0 left-[34%] hidden w-[33%] origin-top bg-surface sm:block" />
           <div className="relative grid grid-cols-[1fr_1fr_1fr] border-b border-line px-5 py-5 text-[0.66rem] font-bold uppercase tracking-[0.18em] sm:px-8">
             <span className="text-muted" />
             <span>RAFIQ</span>
@@ -357,7 +434,19 @@ function Transfer() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.fromTo("[data-tr]", { y: 60, opacity: 0, rotateX: -12 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, scrollTrigger: { trigger: root.current, start: "top 72%", once: true } });
+      gsap.fromTo(
+        "[data-tr]",
+        { y: 64, opacity: 0, rotateX: -12 },
+        {
+          y: 0,
+          opacity: 1,
+          rotateX: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          stagger: 0.09,
+          scrollTrigger: { trigger: root.current, start: "top 72%", once: true },
+        },
+      );
     },
     { scope: root },
   );
@@ -368,29 +457,35 @@ function Transfer() {
           <div className="lg:col-span-7">
             <span className="label">What this means for you</span>
             <h2 className="font-display tight mt-5 max-w-[15ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-extrabold">
-              We already paid for the <span className="slant glow-ice-text">hard</span> lessons.
+              We already paid for the <span className="slant text-red">hard</span> lessons.
             </h2>
           </div>
-          <p className="max-w-md text-[0.95rem] leading-relaxed text-white/60 lg:col-span-5">
+          <p className="max-w-md text-[0.95rem] leading-relaxed text-[#F4F4F6]/65 lg:col-span-5">
             Everything we learned building RAFIQ and OMNI is available to your product on day one — tested patterns, not experiments on your budget.
           </p>
         </div>
         <div className="mt-14 grid gap-3 [perspective:1000px] sm:grid-cols-2 lg:grid-cols-4">
           {transfers.map((t) => (
-            <article key={t.title} data-tr className="edge-ice glass-ice flex min-h-[18rem] flex-col justify-between p-6">
+            <article
+              key={t.title}
+              data-tr
+              className="flex min-h-[18rem] flex-col justify-between rounded-[var(--r-lg)] border border-white/12 bg-[#0d0d10] p-6 transition-colors duration-300 hover:border-red/45"
+            >
               <div className="flex items-center justify-between">
-                <t.icon size={22} strokeWidth={1.6} className="text-ice" />
-                <span className="mono rounded-full border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-white/55">from {t.from}</span>
+                <t.icon size={22} strokeWidth={1.6} className="text-red" />
+                <span className="mono rounded-full border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-[#F4F4F6]/60">
+                  from {t.from}
+                </span>
               </div>
               <div>
-                <h3 className="font-display text-[1.5rem] font-extrabold leading-tight tracking-[-0.04em]">{t.title}</h3>
-                <p className="mt-3 text-[0.86rem] leading-relaxed text-white/62">{t.body}</p>
+                <h3 className="font-display text-[1.5rem] font-extrabold leading-tight tracking-[-0.04em] text-[#F4F4F6]">{t.title}</h3>
+                <p className="mt-3 text-[0.86rem] leading-relaxed text-[#F4F4F6]/65">{t.body}</p>
               </div>
             </article>
           ))}
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <TLink href="/contact?type=saas" className="btn btn-red">
+          <TLink href="/contact?type=ai" className="btn btn-red">
             <span>Start a project</span>
             <span className="btn-icon">
               <ArrowUpRight size={16} />
@@ -414,8 +509,27 @@ function Roadmap() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.fromTo("[data-line]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top 75%", end: "center 45%", scrub: 0.6 } });
-      gsap.fromTo("[data-ms]", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: root.current, start: "top 70%", once: true } });
+      gsap.fromTo(
+        "[data-line]",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top 75%", end: "center 45%", scrub: 0.6 },
+        },
+      );
+      gsap.fromTo(
+        "[data-ms]",
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
+        },
+      );
     },
     { scope: root },
   );
@@ -428,12 +542,15 @@ function Roadmap() {
         </h2>
         <div className="relative mt-14">
           <div className="absolute left-0 right-0 top-[0.55rem] hidden h-px bg-line md:block">
-            <div data-line className="h-full w-[66%] origin-left bg-ice shadow-[0_0_12px_var(--ice)]" />
+            <div data-line className="h-full w-[66%] origin-left bg-red" />
           </div>
           <ol className="grid gap-6 md:grid-cols-5">
             {roadmap.map((m) => (
               <li key={m.what} data-ms className="relative">
-                <span className={`block h-[1.1rem] w-[1.1rem] rounded-full border-2 ${m.done ? "border-ice bg-ice shadow-[0_0_14px_var(--ice)]" : "border-line-strong bg-bg"}`} style={m.done ? undefined : { borderColor: "var(--line-strong)" }} />
+                <span
+                  className={`block h-[1.1rem] w-[1.1rem] rounded-full border-2 ${m.done ? "border-red bg-red" : "border-line-strong bg-bg"}`}
+                  style={m.done ? undefined : { borderColor: "var(--line-strong)" }}
+                />
                 <div className="mono mt-5 text-[0.6rem] uppercase tracking-[0.18em] text-muted">{m.when}</div>
                 <div className="font-display mt-2 text-[1.35rem] font-extrabold tracking-[-0.03em]">{m.what}</div>
                 <div className="mt-1 text-[0.85rem] text-muted">{m.note}</div>
@@ -446,7 +563,7 @@ function Roadmap() {
   );
 }
 
-export function FlagshipPage() {
+export function GraduationPage() {
   return (
     <>
       <Switcher />

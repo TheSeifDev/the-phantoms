@@ -22,11 +22,11 @@ export function HexAvatar({
     .toUpperCase();
   const bg =
     tone === "red"
-      ? "linear-gradient(140deg,#60a5fa,#3730a3)"
+      ? "linear-gradient(140deg,#E10D0D,#7A0606)"
       : tone === "dark"
-        ? "linear-gradient(140deg,#2a2a31,#0d0d11)"
-        : "linear-gradient(140deg,#ffffff,#d9d5cc)";
-  const fg = tone === "light" ? "#080a0f" : "#fff";
+        ? "linear-gradient(140deg,#1a1a1f,#050505)"
+        : "linear-gradient(140deg,#F4F4F6,#dedee4)";
+  const fg = tone === "light" ? "#050505" : "#F4F4F6";
   const style: CSSProperties = { width: size, height: size };
   return (
     <span className={`hex relative inline-grid shrink-0 place-items-center overflow-hidden ${className}`} style={{ ...style, background: bg, color: fg }}>
@@ -64,7 +64,7 @@ export function HexOutline({
 }
 
 /** Multiplayer-style pointer arrow with a name tag. */
-export function CursorTag({ name, color = "#2f8cff", className = "" }: { name: string; color?: string; className?: string }) {
+export function CursorTag({ name, color = "#E10D0D", className = "" }: { name: string; color?: string; className?: string }) {
   return (
     <span className={`pointer-events-none inline-flex items-start ${className}`}>
       <svg width="20" height="20" viewBox="0 0 18 18" className="drop-shadow-[0_4px_8px_rgba(0,0,0,.4)]">

@@ -86,6 +86,7 @@ export function Reveal({
           type: "lines",
           mask: "lines",
           autoSplit: true,
+          aria: "none",
           linesClass: "rv-line",
           onSplit: (self) => {
             gsap.set(el, { opacity: 1 });
@@ -177,10 +178,10 @@ export function WordScrub({
       let split: SplitText | undefined;
       document.fonts.ready.then(() => {
         if (!ref.current) return;
-        split = SplitText.create(el, { type: "words", autoSplit: true });
+        split = SplitText.create(el, { type: "words", autoSplit: true, aria: "none" });
         gsap.fromTo(
           split.words,
-          { opacity: 0.16 },
+          { opacity: 0.62 },
           {
             opacity: 1,
             ease: "none",

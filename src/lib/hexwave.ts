@@ -15,7 +15,7 @@ type Opts = {
   onDone?: () => void;
 };
 
-/** Hexagon-block wave: red hexes flood from `origin`, settle on the destination colour, swap, then dissolve. */
+/** Hexagon-block wave: phantom red hexes flood from `origin`, settle on the destination colour, swap, then dissolve. */
 export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
   if (busy) return false;
   busy = true;
@@ -35,14 +35,14 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
       const x = col * w + (row % 2 ? w / 2 : 0);
       const y = row * rowH;
       const el = document.createElement("div");
-      el.style.cssText = `position:absolute;left:${x - w / 2}px;top:${y - s}px;width:${w + 1.5}px;height:${2 * s + 1.5}px;background:#2f8cff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transform:scale(0);will-change:transform`;
+      el.style.cssText = `position:absolute;left:${x - w / 2}px;top:${y - s}px;width:${w + 1.5}px;height:${2 * s + 1.5}px;background:#E10D0D;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transform:scale(0);will-change:transform`;
       wrap.appendChild(el);
       tiles.push({ el, d: Math.hypot(x - origin.x, y - origin.y) });
     }
   }
   document.body.appendChild(wrap);
   const maxD = Math.max(...tiles.map((t) => t.d));
-  const spread = 0.62;
+  const spread = 0.52;
   const cleanup = () => {
     wrap.remove();
     busy = false;
@@ -50,27 +50,27 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
   };
   const out = () => {
     const tl = gsap.timeline({ onComplete: cleanup });
-    tiles.forEach(({ el, d }) => tl.to(el, { scale: 0, rotate: 30, duration: 0.42, ease: "power3.in" }, (d / maxD) * 0.5));
+    tiles.forEach(({ el, d }) => tl.to(el, { scale: 0, rotate: 24, duration: 0.36, ease: "power3.in" }, (d / maxD) * 0.42));
   };
   const tl = gsap.timeline();
   tiles.forEach(({ el, d }) => {
     const k = (d / maxD) * spread;
-    tl.to(el, { scale: 1.02, duration: 0.34, ease: "power3.out" }, k);
-    tl.to(el, { backgroundColor: cover, duration: 0.4, ease: "power1.inOut" }, k + 0.12);
+    tl.to(el, { scale: 1.02, duration: 0.3, ease: "power3.out" }, k);
+    tl.to(el, { backgroundColor: cover, duration: 0.34, ease: "power1.inOut" }, k + 0.1);
   });
   tl.call(
     () => {
       onCovered();
-      const go = () => setTimeout(out, 120);
+      const go = () => setTimeout(out, 100);
       if (ready) {
         let fired = false;
         const fire = () => !fired && ((fired = true), go());
         ready().then(fire, fire);
-        setTimeout(fire, 4500); // never get stuck
+        setTimeout(fire, 4500);
       } else go();
     },
     [],
-    spread + 0.5,
+    spread + 0.42,
   );
   return true;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 declare global {
   interface Window {
@@ -9,21 +9,20 @@ declare global {
 }
 
 export const signalReady = () => {
+  if (typeof window === "undefined") return;
   window.__phantomsReady = true;
   window.dispatchEvent(new Event("phantoms:ready"));
 };
 
+const subscribe = (cb: () => void) => {
+  window.addEventListener("phantoms:ready", cb);
+  return () => window.removeEventListener("phantoms:ready", cb);
+};
+
+const getSnapshot = () => Boolean(typeof window !== "undefined" && window.__phantomsReady);
+const getServerSnapshot = () => false;
+
 /** true once the preloader has finished (or was skipped) */
 export function useReady() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (window.__phantomsReady) {
-      setReady(true);
-      return;
-    }
-    const on = () => setReady(true);
-    window.addEventListener("phantoms:ready", on, { once: true });
-    return () => window.removeEventListener("phantoms:ready", on);
-  }, []);
-  return ready;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

@@ -26,7 +26,11 @@ export function Navbar() {
       if (ready) gsap.set(bar.current, { opacity: 1 });
       return;
     }
-    gsap.fromTo(bar.current, { yPercent: -160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", delay: 0.2 });
+    gsap.fromTo(
+      bar.current,
+      { yPercent: -160, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", delay: 0.2 },
+    );
   }, [ready]);
 
   useEffect(() => {
@@ -63,7 +67,13 @@ export function Navbar() {
       }
       const w = wrap.getBoundingClientRect();
       const r = target.getBoundingClientRect();
-      gsap.to(el, { x: r.left - w.left, width: r.width, opacity: 1, duration: instant ? 0 : 0.5, ease: "expo.out" });
+      gsap.to(el, {
+        x: r.left - w.left,
+        width: r.width,
+        opacity: 1,
+        duration: instant ? 0 : 0.5,
+        ease: "expo.out",
+      });
     };
     const active = () => wrap.querySelector<HTMLElement>(`[data-href="/${pathname.split("/")[1]}"]`);
     place(active(), true);
@@ -78,9 +88,6 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  // close mobile menu on route change
-  useEffect(() => setOpen(false), [pathname]);
-
   // mobile menu animation
   const first = useRef(true);
   useEffect(() => {
@@ -93,29 +100,56 @@ export function Navbar() {
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (open) {
       gsap.set(m, { display: "flex" });
-      gsap.fromTo(m, { clipPath: "circle(0% at 92% 4%)" }, { clipPath: "circle(150% at 92% 4%)", duration: 0.9, ease: "expo.inOut" });
-      gsap.fromTo(m.querySelectorAll("[data-m]"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, delay: 0.3, ease: "expo.out" });
+      gsap.fromTo(
+        m,
+        { clipPath: "circle(0% at 92% 4%)" },
+        { clipPath: "circle(150% at 92% 4%)", duration: 0.9, ease: "expo.inOut" },
+      );
+      gsap.fromTo(
+        m.querySelectorAll("[data-m]"),
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, delay: 0.3, ease: "expo.out" },
+      );
     } else {
-      gsap.to(m, { clipPath: "circle(0% at 92% 4%)", duration: 0.6, ease: "expo.inOut", onComplete: () => void gsap.set(m, { display: "none" }) });
+      gsap.to(m, {
+        clipPath: "circle(0% at 92% 4%)",
+        duration: 0.6,
+        ease: "expo.inOut",
+        onComplete: () => void gsap.set(m, { display: "none" }),
+      });
     }
   }, [open]);
 
   return (
     <>
-      <header ref={bar} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4" style={{ opacity: 0 }}>
+      <header
+        ref={bar}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4"
+        style={{ opacity: 0 }}
+      >
         <nav
           aria-label="Primary"
           className={`pill-nav pointer-events-auto flex items-center gap-1 rounded-full p-1.5 pl-2 transition-shadow duration-500 ${
             scrolled ? "border-line" : "border-transparent"
           }`}
         >
-          <TLink href="/" className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3" data-cursor="HOME" aria-label="Phantoms home">
-            <Logo size={32} />
+          <TLink
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3"
+            data-cursor="HOME"
+            aria-label="Phantoms home"
+          >
+            <Logo size={32} decorative />
             <span className="font-display slant text-[0.98rem] font-extrabold tracking-[-0.03em]">PHANTOMS</span>
           </TLink>
 
           <div ref={list} className="relative ml-1 hidden items-center lg:flex">
-            <span ref={ind} className="absolute inset-y-0 left-0 rounded-full bg-fg/[0.08]" style={{ opacity: 0, width: 0 }} />
+            <span
+              ref={ind}
+              className="absolute inset-y-0 left-0 rounded-full bg-fg/[0.08]"
+              style={{ opacity: 0, width: 0 }}
+            />
             {nav.map((n) => (
               <TLink
                 key={n.href}
@@ -178,23 +212,24 @@ export function Navbar() {
             <TLink
               key={n.href}
               href={n.href}
+              onClick={() => setOpen(false)}
               data-m
               className="font-display flex items-baseline gap-4 border-b border-line py-3.5 text-[clamp(2.2rem,10vw,3.6rem)] font-extrabold tracking-[-0.05em]"
             >
-              <span className="mono text-xs font-normal text-red">0{i + 1}</span>
+              <span className="mono text-xs font-normal text-muted">0{i + 1}</span>
               {n.label}
             </TLink>
           ))}
         </div>
         <div data-m className="relative space-y-3">
-          <TLink href="/contact" className="btn btn-red w-full justify-between">
+          <TLink href="/contact" onClick={() => setOpen(false)} className="btn btn-red w-full justify-between">
             <span>Start a project</span>
             <span className="btn-icon">
               <ArrowUpRight size={16} />
             </span>
           </TLink>
           <p className="script text-center text-3xl">Design from the shadow</p>
-          <p className="ar text-center text-lg">عندك فكرة؟ خلينا نبنيها.</p>
+          <p className="ar text-center text-lg" dir="rtl">من خلف الشاشة إلى أرض الواقع</p>
           <p className="mono text-center text-xs text-muted">{site.email}</p>
         </div>
       </div>

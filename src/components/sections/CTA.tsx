@@ -1,25 +1,56 @@
 "use client";
+
 import { useRef, useState } from "react";
-import { Check, Copy, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check, Copy, MapPin, MessageCircle } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { Button, Reveal } from "@/components/ui";
-import { Caption, Clock, Hud } from "@/components/kit";
+import { TLink } from "@/components/layout/PageTransition";
 import { site } from "@/data/site";
+import { Clock } from "@/components/kit";
 
 export function CTA() {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+
   useGSAP(
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
-      gsap.fromTo("[data-sunrise]", { yPercent: 70 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center 55%", scrub: 0.6 } });
-      gsap.fromTo("[data-cta-panel]", { clipPath: "inset(8% 6% 8% 6% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 32px)", ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 35%", scrub: 0.6 } });
-      gsap.fromTo("[data-cta-copy]", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 70%", once: true } });
+      const q = gsap.utils.selector(el);
+
+      // Masked headline lines + staggered info reveal scrubbed smoothly to scroll
+      gsap
+        .timeline({
+          scrollTrigger: {
+            id: "connect-reveal",
+            trigger: el,
+            start: "top 84%",
+            end: "top 30%",
+            scrub: 0.5,
+          },
+        })
+        .fromTo(
+          q("[data-connect-line]"),
+          { yPercent: 112 },
+          { yPercent: 0, stagger: 0.12, ease: "power2.out" },
+          0,
+        )
+        .fromTo(
+          q("[data-connect]"),
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.08, ease: "power2.out" },
+          0.1,
+        )
+        .fromTo(
+          q("[data-connect-card]"),
+          { y: 48, rotateY: -8, opacity: 0 },
+          { y: 0, rotateY: 0, opacity: 1, ease: "power2.out" },
+          0.16,
+        );
     },
     { scope: root },
   );
-  async function copy() {
+
+  async function copyEmail() {
     try {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
@@ -28,54 +59,144 @@ export function CTA() {
       window.location.href = `mailto:${site.email}`;
     }
   }
+
   return (
-    <section ref={root} id="contact-cta" data-section="Contact" className="wrap relative pb-6 pt-10">
-      <div data-cta-panel className="relative w-full overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-          <div className="translate-y-1/2">
-            <div data-sunrise className="sun h-[16rem] w-[16rem] sm:h-[24rem] sm:w-[24rem]" />
-          </div>
-        </div>
-        <Hud />
-        <div className="relative flex min-h-[28rem] flex-col justify-between gap-10 p-7 sm:min-h-[31rem] sm:p-12">
-          <div data-cta-copy className="flex items-start justify-between gap-4">
-            <Caption lines={["Start a", "conversation"]} />
-            <div className="mono text-right text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-              <div className="flex items-center justify-end gap-2">
-                <span className="status-dot pulse-dot" /> Replies within 24h
+    <section
+      ref={root}
+      id="connect"
+      data-section="Connect"
+      className="relative py-[clamp(3.5rem,7vw,6.5rem)]"
+    >
+      <div className="wrap">
+        <div className="relative py-[clamp(2rem,4vw,3.5rem)]">
+          <div className="relative z-10 grid gap-12 [perspective:1100px] lg:grid-cols-12 lg:items-end">
+            {/* Left: Clean cinematic masked heading & CTAs */}
+            <div className="min-w-0 lg:col-span-7">
+              <div data-connect className="flex items-center gap-3">
+                <span className="h-2 w-2 rounded-full bg-red" />
+                <span className="mono text-[0.68rem] uppercase tracking-[0.2em] text-[#8B8B93]">
+                  05 — Let&apos;s connect
+                </span>
               </div>
-              <div className="mt-1">
-                Alexandria <Clock seconds={false} className="text-fg" />
+
+              <h2 className="font-display tight mt-6 text-[clamp(2.8rem,6.4vw,5.6rem)] font-extrabold text-[#F4F4F6]">
+                <span className="block overflow-hidden pb-[0.06em]">
+                  <span data-connect-line className="block will-change-transform">
+                    Let&apos;s build something
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-[0.06em]">
+                  <span data-connect-line className="block will-change-transform">
+                    that <span className="slant text-red">matters.</span>
+                  </span>
+                </span>
+              </h2>
+
+              <p
+                data-connect
+                className="mt-6 max-w-xl text-base leading-relaxed text-[#a8a8b2] sm:text-[1.06rem]"
+              >
+                Have a software platform, AI system, web or mobile app, hardware prototype, security
+                audit, or custom tool in mind? Send a message — it goes straight to the team
+                building it.
+              </p>
+
+              <p
+                data-connect
+                className="ar mt-4 text-lg font-semibold text-[#F4F4F6]/90"
+                dir="rtl"
+              >
+                من خلف الشاشة إلى أرض الواقع
+              </p>
+
+              <div data-connect className="mt-8 flex flex-wrap items-center gap-3">
+                <TLink
+                  href="/contact"
+                  data-cursor="TALK"
+                  className="btn btn-red shadow-[0_10px_34px_rgba(225,13,13,0.36)] hover:shadow-[0_14px_42px_rgba(225,13,13,0.5)]"
+                >
+                  <span>Start a conversation</span>
+                  <span className="btn-icon">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </TLink>
+                <TLink
+                  href="/work"
+                  className="btn !border-white/18 !bg-white/[0.04] !text-[#F4F4F6] hover:!border-white/40"
+                >
+                  <span>Explore our work</span>
+                  <span className="btn-icon !bg-white !text-[#050505]">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </TLink>
               </div>
             </div>
-          </div>
-          <div className="text-center">
-            <Reveal as="h2" className="font-display tight mx-auto max-w-[12ch] text-[clamp(2.9rem,7vw,6.4rem)] font-extrabold">
-              Have an idea? Let&apos;s <span className="slant text-red">build</span> it.
-            </Reveal>
-            <p data-cta-copy className="ar mt-5 text-[clamp(1.15rem,2.2vw,1.7rem)] font-semibold">عندك فكرة؟ خلينا نبنيها.</p>
-          </div>
-          <div data-cta-copy className="relative flex flex-wrap items-center justify-center gap-2.5 pb-2">
-            <Button href="/contact" variant="light" cursor="START">
-              Start a project
-            </Button>
-            <a
-              href={site.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-[3.15rem] items-center gap-2 rounded-full border border-line bg-surface px-5 text-[0.7rem] font-bold uppercase tracking-[0.14em] transition hover:border-[#25d366] hover:bg-[#25d366] hover:text-[#04210f]"
-            >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-            <button
-              type="button"
-              onClick={copy}
-              className="inline-flex h-[3.15rem] items-center gap-2 rounded-full border border-line bg-surface px-5 text-xs font-medium transition hover:border-fg"
-            >
-              {copied ? <Check size={15} className="text-[#22c55e]" /> : <Copy size={15} />}
-              <span className="hidden sm:inline">{copied ? "Copied" : site.email}</span>
-              <span className="sm:hidden">{copied ? "Copied" : "Email"}</span>
-            </button>
+
+            {/* Right: Direct contact panel */}
+            <div data-connect-card className="min-w-0 will-change-transform lg:col-span-5">
+              <div className="overflow-hidden rounded-[var(--r-lg)] border border-white/10 bg-[#0d0d10] p-2">
+                <div className="rounded-[calc(var(--r)-6px)] bg-white/[0.035] p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="mono text-[0.58rem] uppercase tracking-[0.2em] text-[#8B8B93]">
+                      Direct line · Email
+                    </span>
+                    <span className="mono inline-flex items-center gap-2 text-[0.58rem] uppercase tracking-[0.16em] text-[#F4F4F6]/75">
+                      <span className="status-dot pulse-dot" />
+                      Open for new builds
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="group mt-6 flex w-full flex-wrap items-center justify-between gap-3 text-left"
+                    aria-label={`Copy ${site.email}`}
+                  >
+                    <span className="min-w-0 whitespace-nowrap font-display text-[0.9rem] font-extrabold tracking-[-0.045em] text-[#F4F4F6] sm:text-[clamp(1.2rem,1.7vw,1.6rem)]">
+                      {copied ? "Copied to clipboard" : site.email}
+                    </span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-red text-white transition duration-500 group-hover:rotate-[18deg]">
+                      {copied ? <Check size={17} /> : <Copy size={17} />}
+                    </span>
+                  </button>
+                </div>
+
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative flex min-h-[9.5rem] flex-col justify-between rounded-[calc(var(--r)-6px)] bg-white/[0.025] p-6 transition-colors duration-500 hover:bg-white/[0.06]"
+                  >
+                    <span className="flex items-center gap-2.5 text-[#8B8B93]">
+                      <MessageCircle size={15} />
+                      <span className="mono text-[0.58rem] uppercase tracking-[0.2em]">WhatsApp</span>
+                    </span>
+                    <span>
+                      <span className="block text-[0.68rem] font-medium text-[#8B8B93]">Chat directly</span>
+                      <span className="mt-1 block text-[1.02rem] font-bold tracking-[-0.02em] text-[#F4F4F6]">
+                        {site.phone}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      size={16}
+                      className="absolute right-6 top-6 text-[#8B8B93] transition duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F4F4F6]"
+                    />
+                  </a>
+
+                  <div className="flex min-h-[9.5rem] flex-col justify-between rounded-[calc(var(--r)-6px)] bg-white/[0.025] p-6">
+                    <span className="flex items-center gap-2.5 text-[#8B8B93]">
+                      <MapPin size={15} />
+                      <span className="mono text-[0.58rem] uppercase tracking-[0.2em]">Studio</span>
+                    </span>
+                    <span>
+                      <span className="block text-[0.68rem] font-medium text-[#8B8B93]">Local time</span>
+                      <Clock seconds={false} className="mt-1 block text-[1.02rem] font-bold tracking-[0.04em] text-[#F4F4F6]" />
+                      <span className="mt-0.5 block text-[0.72rem] text-[#8B8B93]">{site.location}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

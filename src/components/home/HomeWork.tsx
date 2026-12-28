@@ -97,7 +97,7 @@ export function HomeWork() {
                     onFocus={() => setActive(i)}
                     className="group relative grid grid-cols-[2.4rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[3rem_1fr_7rem_4rem] sm:py-8"
                   >
-                    <span className={`mono text-[0.7rem] transition-colors duration-500 ${on ? "text-red" : "text-muted"}`}>0{i + 1}</span>
+                    <span className={`mono text-[0.7rem] transition-colors duration-500 ${on ? "text-fg" : "text-muted"}`}>0{i + 1}</span>
                     <span className="min-w-0">
                       <span
                         className={`font-display block truncate text-[clamp(2rem,4.4vw,4.4rem)] font-extrabold leading-[0.95] tracking-[-0.05em] transition-all duration-700 [transition-timing-function:var(--ease)] ${
@@ -113,7 +113,7 @@ export function HomeWork() {
                       <span className="hidden sm:inline">{w.year}</span>
                       <ArrowUpRight size={18} className={`transition-all duration-500 ${on ? "rotate-45 text-red" : ""}`} />
                     </span>
-                    <span aria-hidden className={`absolute -left-3 top-1/2 hidden h-[60%] w-[3px] -translate-y-1/2 origin-center rounded-full bg-red transition-transform duration-500 lg:block ${on ? "scale-y-100" : "scale-y-0"}`} />
+                    <span aria-hidden className={`absolute -left-3 top-1/2 hidden h-[60%] w-[3px] -translate-y-1/2 origin-center bg-red transition-transform duration-500 lg:block ${on ? "scale-y-100" : "scale-y-0"}`} />
                   </TLink>
                   <div className="frame mb-6 aspect-[3/2] lg:hidden">
                     <Cover p={w} />
@@ -140,7 +140,7 @@ export function HomeWork() {
                   </div>
                 ))}
                 <Hud className="z-10" />
-                <div className="mono absolute right-5 top-5 z-10 rounded-full bg-black/55 px-3 py-1.5 text-[0.6rem] tracking-[0.18em] text-white backdrop-blur">
+                <div className="mono absolute right-5 top-5 z-10 rounded-full border border-white/15 bg-[#050505]/90 px-3 py-1.5 text-[0.6rem] tracking-[0.18em] text-white">
                   {String(active + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
                 </div>
               </div>

@@ -37,22 +37,31 @@ const script = Mrs_Saint_Delafield({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Phantoms — Built in the shadows. Felt everywhere.",
+    default: "Phantoms — Multidisciplinary Engineering Studio",
     template: "%s — Phantoms",
   },
   description: site.description,
   openGraph: {
-    title: "Phantoms — Product team from Alexandria",
+    title: "Phantoms — Multidisciplinary Engineering Studio · Alexandria",
     description: site.description,
     type: "website",
-    images: ["/og.jpg"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Phantoms — Multidisciplinary Engineering Studio" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
-  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#e8ebf0" }, { media: "(prefers-color-scheme: dark)", color: "#05070b" }],
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F4F6" },
+  ],
   width: "device-width",
   initialScale: 1,
 };

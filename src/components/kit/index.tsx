@@ -68,7 +68,7 @@ export function SectionHead({
     <div className={`grid gap-8 lg:grid-cols-12 lg:items-end ${className}`}>
       <div className="lg:col-span-8">
         <div className="flex items-center gap-4">
-          <span className="mono text-[0.7rem] text-red">{index}</span>
+          <span className="mono text-[0.7rem] text-muted">{index}</span>
           <span className="label">{label}</span>
         </div>
         <Reveal as="h2" className={`font-display tight mt-6 text-[clamp(2.7rem,6.6vw,6.6rem)] font-extrabold ${titleClass}`}>
@@ -111,7 +111,7 @@ export function Scramble({ text, className = "" }: { text: string; className?: s
     };
   }, [text]);
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className}>
       {text}
     </span>
   );
@@ -169,13 +169,8 @@ export function Cover({ p, className = "", eager }: { p: Project; className?: st
 }
 
 /* HUD frame corners */
-export function Hud({ className = "" }: { className?: string }) {
-  return (
-    <span aria-hidden className={`pointer-events-none absolute inset-3 ${className}`}>
-      <span className="hud-corner tl" />
-      <span className="hud-corner tr" />
-      <span className="hud-corner bl" />
-      <span className="hud-corner br" />
-    </span>
-  );
+/** HUD corner brackets were removed from the brand — kept as a no-op for existing call sites. */
+export function Hud(_props: { className?: string }) {
+  void _props;
+  return null;
 }

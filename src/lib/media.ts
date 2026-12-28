@@ -27,3 +27,11 @@ export function teamPhotos(): Record<string, string> {
 export function memoryPhotos(): string[] {
   return list("memories").map((f) => `/memories/${f}`);
 }
+
+/** Group team photo from public/team/group.<ext> (or public/team/team-group.<ext>) */
+export function teamGroupPhoto(): string | null {
+  const teamFiles = list("team");
+  const match = teamFiles.find((f) => /^(group|team-group|all-team)\./i.test(f));
+  if (match) return `/team/${match}`;
+  return null;
+}

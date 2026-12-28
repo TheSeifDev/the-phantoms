@@ -1,55 +1,31 @@
-# Phantoms — full redesign (v3 "Shadow Atelier")
+# PHANTOMS — Redesign Plan (`redesign` branch)
 
 ## Goal
-Redesign the Home, Team, About, Services and Work pages from scratch so they read as an
-Awwwards-grade startup/team portfolio, use GSAP deliberately, and load noticeably faster.
-Visual reference: the Phantoms LinkedIn poster (concrete + mist + red sun + vertical spaced
-captions + 幽霊 kanji + script signature) and the hooded red/white mark.
+Refactor and upgrade `the-phantoms` into a modern, high-craft multidisciplinary engineering studio website for **PHANTOMS** (Software, Hardware/IoT, AI, Web, Mobile & Desktop Apps, Systems, Security & custom Tools) with a consistent crimson/obsidian/bone identity and Awwwards-level GSAP + Three.js motion.
 
-## Design
-Style candidates: (a) Shadow Atelier — concrete paper, ink, phantom red, poster-style
-spaced captions (chosen); (b) Night Terminal — black HUD with mono telemetry (0.06);
-(c) Swiss Kinetic — pure type grid with red blocks (0.04).
+## 1. Brand Identity
+- **Palette:** Phantom Red `#E10D0D`, Deep Red `#7A0606`, Ink `#050505`, Bone `#F4F4F6`, Ash `#8B8B93`. Zero blue anywhere.
+- **Themes:** Dark (`#050505`) default + full Light (`#F4F4F6`) theme.
+- **Accessibility:** Small text is never red on black; small labels, indices, and captions on dark surfaces use bone or ash.
+- **Geometry & Chrome:** Soft radius (`--r-sm: 14px`, `--r: 22px`, `--r-lg: 32px`, pill buttons & chips), floating `.pill-nav`, zero HUD corner brackets.
+- **Mark:** 8-layer SVG (`public/brand/phantom.svg` + `<Logo />`) rebuilt from `public/brand/logo.png`, showcased side-by-side on `/brand` and wired into Navbar, Preloader, Footer, Favicons, and OG image.
 
-- **Design Movement**: Japanese editorial minimalism meets technical HUD (poster → web).
-- **Core Principles**: one idea per viewport; air over decoration; precise tech detail
-  (indices, coordinates, live clock) as texture; soft radius (20–32px) on every surface.
-- **Color Philosophy**: concrete paper `#efede9` / ink `#0b0b0d` / phantom red `#e3161d`.
-  Red is a signal (sun, rules, active states), never a gradient. Dark theme = ink night.
-- **Layout Paradigm**: asymmetric poster compositions — corner captions, vertical kanji
-  rails, huge slanted wordmark; pinned/stacked/horizontal chapters instead of card grids.
-- **Signature Elements**: vertical caption with a short red rule; thin orbit circle with
-  crosshair around the mark; red sun disc; slanted heavy wordmark; script signature line.
-- **Interaction Philosophy**: things respond to intent — magnetic CTAs, scramble-on-hover
-  labels, image previews that follow the active row, cursor label.
-- **Animation**: GSAP only. Entrance = mask line reveals + stroke draws (expo.out ~1s);
-  scroll = scrub parallax, pinned stacking cards, horizontal chapters (ease none);
-  Flip for filtering. Every effect has a reduced-motion fallback. No idle loops on heavy
-  layers; no WebGL on the five redesigned pages.
-- **Typography System**: Bricolage Grotesque 800 (display, `-0.06em`, slanted accent via
-  skew), Montserrat (body + wide 0.4em spaced caps), IBM Plex Sans Arabic (AR lines),
-  Mrs Saint Delafield (one script signature per page), Noto Serif JP subset (幽霊 etc.).
-- **Brand Essence**: A 35-person product team from Alexandria that builds web, apps and
-  SaaS end-to-end — quiet, precise, ambitious.
-- **Brand Voice**: short, confident, concrete. "Design from the shadow." / "Same vision.
-  Bigger impact."
-- **Wordmark & Logo**: existing hooded mark inside an orbit ring; PHANTOMS set heavy and
-  slanted like the poster.
-- **Signature Brand Color**: Phantom red `#e3161d`.
+## 2. Final Site Map & Redirects
+| Route | Purpose |
+|---|---|
+| `/` | Home (`HomeHero` → `01 The name` → `02 The point` [3D Moon + 7 domains] → `03 The team` → `04 Memories` → `05 Let's connect`) |
+| `/work`, `/work/[slug]` | Work archive with dynamic type filter (`Products` chip appears automatically only when ≥1 product exists) |
+| `/services` | 5 full engineering tracks + Engagements + `#process` + Compare + FAQ |
+| `/graduation`, `/graduation/rafiq`, `/graduation/omni` | Graduation projects (migrated from `/flagship/*`) |
+| `/about` | Manifesto + Phantom Code + Milestones + Mark Book + `#team` + `#memories` + Why Clients |
+| `/team/[slug]` | Individual Phantom member profiles linked from `/about#team` |
+| `/contact` | Full-scope project brief form backed by Neon Postgres & Resend (`/api/contact`) |
+| `/brand` | Brand identity & layered SVG vs PNG comparison sheet |
 
-## Performance approach
-Measured with `scripts/perf.sh` (Lighthouse mobile, simulated throttling) before/after.
-Remove the fixed animated film-grain overlay and the global backdrop-blur selector, drop
-Three.js from the home page (SVG RAFIQ face + image for OMNI), shorten the preloader, use
-`next/image` with sizes for covers/art, trim font weights.
+- **Permanent Redirects (`next.config.ts`):** `/flagship` → `/graduation`, `/flagship/:path*` → `/graduation/:path*`, `/team` → `/about#team`, `/memories` → `/about#memories`, `/process` → `/services#process`.
+- **Primary Nav:** Work, Services, Graduation Projects, About + `Start a project` CTA button.
 
-## Structure
-- `src/app/globals.css` — new tokens + kit classes (caption, orbit, sun, slant, script).
-- `src/components/kit/*` — shared primitives: `Caption`, `Orbit`, `SectionHead`,
-  `Scramble`, `Magnetic`, `Art` image.
-- `src/components/home/*` — Hero, Manifesto, Flagships (stacking), Capabilities,
-  SelectedWork (sticky preview index), Process (horizontal), TeamStrip, Memories, CTA.
-- `src/components/pages/*` — Team, About, Services, Work page bodies.
-- Shared shell: Navbar, Footer, Preloader, PageHero rewritten in the new language.
-- Untouched routes (contact, process, memories, flagship/*, detail pages) keep working and
-  inherit the new tokens/shell.
+## 3. Motion & Visual Engineering
+- **Hero (`HomeHero`):** Interactive dots + crimson glow (Hero-only), cursor-tracking 8-layer `<PhantomMark />` (no circle ring or pill), `Design from the shadow` + red swash, connected multi-layer parallax scroll exit.
+- **02 — The point (`HomePoint`):** Exact Three.js 3D Moon engine ported from `TheSeifDev/seif` (`phantom-moon-config.ts`, `phantom-moon-scene.ts`, `BloodMoon3D.tsx`) in Phantom Red with scroll-driven rise & camera dolly, 10-unit pinned GSAP master timeline, masked headlines, 8-layer mark assembly, and 7 interactive live engineering domains (`Software`, `AI`, `IoT & Hardware`, `Web`, `Apps`, `Systems & Security`, `Tools`).
+- **Scroll Discipline:** Full `prefers-reduced-motion` support, responsive mobile fallback, no scroll hijacking, real `src/data` content only.

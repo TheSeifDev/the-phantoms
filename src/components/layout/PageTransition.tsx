@@ -24,13 +24,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const resolver = useRef<(() => void) | null>(null);
 
-  // route changed -> let the wave dissolve
   useEffect(() => {
     if (!resolver.current) return;
     window.scrollTo(0, 0);
     const r = resolver.current;
     resolver.current = null;
-    const t = setTimeout(r, 160);
+    const t = setTimeout(r, 140);
     return () => clearTimeout(t);
   }, [pathname]);
 
@@ -41,7 +40,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         router.push(href);
         return;
       }
-      const bg = getComputedStyle(document.body).backgroundColor || "#e8ebf0";
+      const bg = getComputedStyle(document.body).backgroundColor || "#050505";
       hexWave({
         origin: { x: window.innerWidth / 2, y: 0 },
         cover: bg,
