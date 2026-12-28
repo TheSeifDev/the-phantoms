@@ -466,13 +466,49 @@ export function FounderSpotlight({
   return (
     <>
       <Fade>
-        <MemberTile
-          member={founder}
-          photo={photos[founder.slug]}
-          onSelect={choose}
-          featured
-          className="h-[clamp(15rem,30vw,23rem)] w-full"
-        />
+        <button
+          type="button"
+          onClick={() => choose(founder)}
+          data-cursor="ID"
+          className="group relative w-full overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-red"
+        >
+          <div className="grid gap-2 p-2 sm:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]">
+            <div className="relative min-h-[13rem] overflow-hidden rounded-[calc(var(--r)-6px)]">
+              <MemberVisual
+                member={founder}
+                src={photos[founder.slug]}
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-6 rounded-[calc(var(--r)-6px)] p-4 sm:p-7">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+                    Founder / {founder.id}
+                  </span>
+                  <span className="rounded-full bg-red px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white">
+                    Founder
+                  </span>
+                </div>
+                <h3 className="font-display mt-4 text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold leading-[0.92] tracking-[-0.06em] text-fg">
+                  {founder.name}
+                </h3>
+                <p className="mt-2.5 text-sm font-semibold text-fg/80">{founder.role}</p>
+                <p className="mono mt-1.5 text-[0.6rem] tracking-wide text-muted">
+                  {founder.handle} · {founder.squad}
+                </p>
+              </div>
+
+              <div className="flex items-end justify-between gap-5">
+                <p className="max-w-xl text-sm leading-relaxed text-muted">{founder.bio}</p>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 group-hover:rotate-45 group-hover:border-red group-hover:bg-red group-hover:text-white">
+                  <ArrowUpRight size={16} />
+                </span>
+              </div>
+            </div>
+          </div>
+        </button>
       </Fade>
       <PhantomIdModal
         member={selected}
