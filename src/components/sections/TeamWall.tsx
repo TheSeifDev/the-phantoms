@@ -470,7 +470,7 @@ export function FounderSpotlight({
           type="button"
           onClick={() => choose(founder)}
           data-cursor="ID"
-          className="group relative w-full overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-red"
+          className="group relative w-full overflow-hidden rounded-[var(--r)] border border-white/[0.10] text-left transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-red"
         >
           <div className="grid gap-6 p-2 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--r)-6px)]">
@@ -481,8 +481,8 @@ export function FounderSpotlight({
               />
             </div>
 
-            <div className="flex flex-col justify-center gap-7 p-2 sm:ml-auto sm:w-[min(100%,26rem)] sm:py-6 sm:pr-8 sm:text-right lg:w-[min(100%,30rem)]">
-              <div className="flex flex-col items-start sm:items-end">
+            <div className="flex flex-col justify-center gap-7 p-2 sm:ml-auto sm:w-[min(100%,22rem)] sm:py-6 sm:pr-8 lg:w-[min(100%,24rem)]">
+              <div className="flex flex-col items-start">
                 <div className="flex items-center gap-3">
                   <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
                     Founder / {founder.id}
@@ -500,8 +500,8 @@ export function FounderSpotlight({
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-5 sm:justify-end">
-                <p className="text-sm leading-relaxed text-muted sm:max-w-[18rem]">{founder.bio}</p>
+              <div className="flex items-center justify-between gap-5">
+                <p className="text-sm leading-relaxed text-muted">{founder.bio}</p>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-fg transition duration-500 group-hover:rotate-45 group-hover:border-red group-hover:bg-red group-hover:text-white">
                   <ArrowUpRight size={16} />
                 </span>
