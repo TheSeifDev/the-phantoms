@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function BrowserFrame({ project, compact = false }: { project: NonNullable<ReturnType<typeof getProject>>; compact?: boolean }) {
   return (
-    <div className={`overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#090c11] p-2 shadow-[0_34px_100px_-48px_rgba(47,140,255,.65)] ${compact ? "" : "ring-1 ring-white/5"}`}>
-      <div className="flex h-9 items-center gap-1.5 rounded-t-[1.1rem] border-b border-white/10 bg-[#17171c] px-4"><span className="h-2 w-2 rounded-full bg-[#ff5a75]" /><span className="h-2 w-2 rounded-full bg-[#f2b84b]" /><span className="h-2 w-2 rounded-full bg-[#2bc96f]" /><span className="mono ml-3 flex-1 truncate rounded-md bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/35">{project.slug}.product</span></div>
-      <div className={compact ? "h-52 overflow-hidden rounded-b-[1.1rem]" : "h-[min(62vw,39rem)] min-h-[22rem] overflow-hidden rounded-b-[1.1rem]"}><ProjectCover p={project} fit="top" className="object-top" /></div>
+    <div className="overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-[#050505] p-2">
+      <div className="flex h-9 items-center gap-1.5 rounded-t-[var(--r-sm)] border-b border-white/10 bg-[#121216] px-4"><span className="h-2 w-2 bg-red" /><span className="h-2 w-2 bg-white/30" /><span className="h-2 w-2 bg-white/15" /><span className="mono ml-3 flex-1 truncate rounded-[2px] bg-white/[.06] px-3 py-1 text-[0.52rem] text-white/45">{project.slug}.product</span></div>
+      <div className={compact ? "h-52 overflow-hidden rounded-b-[var(--r-sm)]" : "h-[min(62vw,39rem)] min-h-[22rem] overflow-hidden rounded-b-[var(--r-sm)]"}><ProjectCover p={project} fit="top" className="object-top" /></div>
     </div>
   );
 }
@@ -35,8 +35,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#090c11] pb-14 pt-32 text-white sm:pb-20 sm:pt-40">
-        <div className="aura -right-40 top-20 h-[28rem] w-[28rem] opacity-25" />
+      <section className="relative overflow-hidden bg-[#050505] pb-14 pt-32 text-white sm:pb-20 sm:pt-40">
         <div className="wrap relative">
           <div className="flex flex-wrap items-center justify-between gap-4"><span className="label !text-white/55">Case study / {project.types.join(" · ")}</span><span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-white/45">{project.year}</span></div>
           <Reveal immediate as="h1" className="font-display tight mt-8 max-w-[12ch] text-[clamp(3.8rem,10vw,10rem)] font-extrabold tracking-[-0.08em]">{project.title}<span className="text-red">.</span></Reveal>
@@ -53,7 +52,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </section>
 
           <section className="mt-24 grid gap-5 border-t border-line pt-10 sm:mt-32 sm:grid-cols-3">
-            {[{ n: "01", title: "Challenge", body: project.challenge }, { n: "02", title: "Approach", body: project.solution }, { n: "03", title: "Result", body: project.highlights.join(" · ") }].map((item) => <Fade key={item.n}><article className="h-full border-l-2 border-red/45 pl-5"><span className="mono text-xs text-red">{item.n}</span><h2 className="font-display mt-5 text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">{item.title}</h2><p className="mt-4 text-sm leading-relaxed text-muted">{item.body}</p></article></Fade>)}
+            {[{ n: "01", title: "Challenge", body: project.challenge }, { n: "02", title: "Approach", body: project.solution }, { n: "03", title: "Result", body: project.highlights.join(" · ") }].map((item) => <Fade key={item.n}><article className="h-full border-l-2 border-red pl-5"><span className="mono text-xs text-muted">{item.n}</span><h2 className="font-display mt-5 text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">{item.title}</h2><p className="mt-4 text-sm leading-relaxed text-muted">{item.body}</p></article></Fade>)}
           </section>
 
           <section className="mt-24 sm:mt-32"><div className="flex items-end justify-between gap-6"><div><Label>Selected frames</Label><h2 className="font-display tight mt-5 max-w-[9ch] text-[clamp(2.7rem,6vw,5.8rem)] font-extrabold">The work, <span className="serif-i text-red">in use.</span></h2></div><span className="mono hidden text-[0.62rem] uppercase tracking-[0.16em] text-muted sm:block">Interface / system / detail</span></div><div className="mt-10 grid gap-4 md:grid-cols-[1.25fr_.75fr]"><Fade><BrowserFrame project={project} /></Fade><div className="flex flex-col gap-4"><Fade delay={0.08}><BrowserFrame project={project} compact /></Fade><Fade delay={0.16}><div className="card flex flex-1 flex-col justify-between p-6"><span className="label">What shipped</span><ul className="mt-6 space-y-4">{project.highlights.map((item) => <li key={item} className="flex gap-3 text-sm leading-relaxed"><Check size={16} className="mt-0.5 shrink-0 text-red" />{item}</li>)}</ul></div></Fade></div></div></section>

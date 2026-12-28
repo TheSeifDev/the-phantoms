@@ -35,7 +35,7 @@ export const projects: Project[] = [
     url: "https://rafiq-tech.vercel.app",
     repo: "https://github.com/TheSeifDev/rafiq-system",
     cover: "/work/rafiq.webp",
-    hue: ["#2563eb", "#0b1020"],
+    hue: ["#E10D0D", "#050505"],
     flagship: true,
     challenge:
       "Memory loss takes away names, appointments and routines — and leaves families unable to be present every hour. The product has to be patient, honest about what it doesn't know, and private by default.",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     status: "Flagship · In development",
     stack: ["Three.js", "ESP32", "MQTT", "TypeScript", "Python"],
     cover: "/work/omni-swarm.webp",
-    hue: ["#2f8cff", "#060a14"],
+    hue: ["#7A0606", "#050505"],
     flagship: true,
     challenge:
       "Swarm behaviour is hard to explain and harder to debug. We needed a way to see, steer and test collective movement long before hardware exists.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     status: "In production",
     stack: ["React 19", "TypeScript", "Vite", "Tailwind v4", "Supabase", "Zustand", "TanStack Query", "Capacitor"],
     repo: "https://github.com/TheSeifDev/dashboard-phantoms",
-    hue: ["#60a5fa", "#070b16"],
+    hue: ["#E10D0D", "#121216"],
     challenge:
       "A 25-person distributed team needs one place to assign work, review it fairly and see who is available — without spreadsheets and chat threads.",
     solution:
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "PostgreSQL", "Supabase", "Prisma"],
     url: "https://it-sum-seven.vercel.app/",
     cover: "/work/it-sum.webp",
-    hue: ["#7c3aed", "#0c0a18"],
+    hue: ["#7A0606", "#0d0d10"],
     challenge:
       "Course material, quizzes and results lived in scattered chats and files, with no way for staff to see progress.",
     solution:
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     url: "https://trakeup.vercel.app/",
     repo: "https://github.com/TheSeifDev/traking",
     cover: "/work/trackup.webp",
-    hue: ["#06b6d4", "#07121a"],
+    hue: ["#8B8B93", "#050505"],
     challenge: "Teams publish video but can't see how it's actually watched, or share that evidence safely.",
     solution: "Playback sessions are captured, scoped per team and presented as clear, provider-aware insight.",
     highlights: ["Real viewing sessions", "Scoped team access", "Provider-aware evidence"],
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     status: "Private preview",
     stack: ["Next.js", "React", "Prisma", "MySQL"],
     cover: "/work/nabd-masr.jpg",
-    hue: ["#e11d48", "#14070b"],
+    hue: ["#E10D0D", "#140505"],
     challenge: "Urgent blood requests travel through social posts — slowly and without verification.",
     solution: "Structured requests, real-time matching and a clear donor journey.",
     highlights: ["Real-time matching", "Donor and recipient flows", "Prisma + MySQL data model"],
@@ -165,7 +165,7 @@ export const services = [
     line: "Marketing sites, learning platforms, company websites and landing pages that look expensive and load fast.",
     items: ["Company & landing sites", "Learning & community platforms", "Dashboards and admin panels", "SEO, performance, accessibility"],
     stack: ["Next.js", "Tailwind", "GSAP", "Three.js"],
-    hue: ["#2f8cff", "#0b1840"],
+    hue: ["#E10D0D", "#050505"],
   },
   {
     n: "02",
@@ -175,7 +175,7 @@ export const services = [
     line: "Cross-platform mobile and desktop apps — offline-first when it matters, native-feeling always.",
     items: ["iOS & Android with Expo", "Desktop with Electron", "Realtime & offline sync", "Devices and IoT integration"],
     stack: ["React Native", "Expo", "Electron", "MQTT"],
-    hue: ["#60a5fa", "#0a1430"],
+    hue: ["#7A0606", "#050505"],
   },
   {
     n: "03",
@@ -185,7 +185,7 @@ export const services = [
     line: "Multi-tenant products with auth, billing-ready data models and the operational tooling to run them.",
     items: ["Auth, roles and tenancy", "Admin & analytics layers", "AI features & RAG", "API design and integrations"],
     stack: ["NestJS", "PostgreSQL", "Neon", "Supabase"],
-    hue: ["#1d4ed8", "#050b1c"],
+    hue: ["#8B8B93", "#050505"],
   },
 ];
 

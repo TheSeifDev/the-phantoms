@@ -55,7 +55,8 @@ export function HomeCapabilities() {
     if (i === active) return;
     setActive(i);
     if (prefersReducedMotion()) return;
-    const panel = root.current?.querySelectorAll("[data-panel]")[i];
+    const panels = gsap.utils.toArray<HTMLElement>("[data-panel]");
+    const panel = panels[i];
     if (!panel) return;
     gsap.fromTo(panel.querySelectorAll("[data-li]"), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.05, delay: 0.18 });
     gsap.fromTo(panel.querySelector("[data-glyph]"), { rotate: -8, scale: 0.85 }, { rotate: 0, scale: 1, duration: 1.1, ease: "expo.out" });
@@ -90,8 +91,8 @@ export function HomeCapabilities() {
               >
                 <div className="flex h-full flex-col p-6 sm:p-8">
                   <div className="flex items-start justify-between">
-                    <span className="mono text-[0.7rem] text-red">{s.n}</span>
-                    <span className={`grid h-10 w-10 place-items-center rounded-full border transition-all duration-500 ${on ? "rotate-45 border-red bg-red text-white" : "border-line"}`}>
+                    <span className="mono text-[0.7rem] text-muted">{s.n}</span>
+                    <span className={`grid h-10 w-10 place-items-center rounded-[var(--r-sm)] border transition-all duration-500 ${on ? "rotate-45 border-red bg-red text-white" : "border-line"}`}>
                       <ArrowUpRight size={16} />
                     </span>
                   </div>
@@ -111,7 +112,7 @@ export function HomeCapabilities() {
                         <ul className="space-y-2">
                           {s.items.map((it) => (
                             <li key={it} data-li className="flex items-center gap-3 text-sm font-medium">
-                              <span className="h-1.5 w-1.5 rounded-full bg-red" />
+                              <span className="h-1.5 w-1.5 bg-red" />
                               {it}
                             </li>
                           ))}
@@ -138,7 +139,7 @@ export function HomeCapabilities() {
           items={marqueeTech}
           duration={46}
           itemClass="font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-bold tracking-[-0.04em]"
-          separator={<span className="mono text-xs text-red">/</span>}
+          separator={<span className="mono text-xs text-muted">/</span>}
         />
       </div>
     </section>

@@ -57,7 +57,7 @@ export function HomeName() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">01</span>
+              <span className="mono text-[0.7rem] text-muted">01</span>
               <span className="label">The name</span>
             </div>
             <Reveal as="h2" className="font-display tight mt-7 text-[clamp(3.2rem,8.4vw,8.6rem)] font-extrabold">
@@ -82,7 +82,7 @@ export function HomeName() {
                 <span className="h-8 w-px bg-red" />
                 <Kanji className="text-lg text-[#1a1a1e]">影</Kanji>
               </div>
-              <span className="mono absolute bottom-5 left-5 rounded-full bg-[#e8ebf0]/80 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#080a0e] backdrop-blur">
+              <span className="mono absolute bottom-5 left-5 rounded-[var(--r-sm)] border border-[#050505]/15 bg-[#F4F4F6] px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.18em] text-[#050505]">
                 fig. 01 — the shadow
               </span>
             </div>
@@ -97,7 +97,7 @@ export function HomeName() {
             {facts.map((f, i) => (
               <div key={f.k} data-fact className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
                 <div className="mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">
-                  <span className="text-red">0{i + 1}</span> · {f.k}
+                  <span className="text-fg">0{i + 1}</span> · {f.k}
                 </div>
                 <div className="font-display mt-4 text-[clamp(1.9rem,3.4vw,3.2rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
                   {"v" in f ? <Counter to={f.v} from={f.v > 1000 ? f.v - 25 : 0} suffix={f.s} /> : f.t}
@@ -128,10 +128,10 @@ export function HomeName() {
             </div>
             <div data-promises className="grid gap-px overflow-hidden rounded-[var(--r)] border border-white/10 bg-white/10 sm:grid-cols-3 lg:col-span-8">
               {promises.map(([n, t, d]) => (
-                <article key={n} data-promise className="group relative bg-[#080a0e] p-6 transition-colors duration-500 hover:bg-[#10141b] sm:p-7">
+                <article key={n} data-promise className="group relative bg-[#050505] p-6 transition-colors duration-500 hover:bg-[#0d0d10] sm:p-7">
                   <div className="num-xl text-[4.2rem] text-white/[0.14] transition-colors duration-500 group-hover:text-red">{n}</div>
                   <h3 className="font-display mt-10 text-xl font-bold tracking-[-0.03em]">{t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#8a93a1]">{d}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#8B8B93]">{d}</p>
                   <span data-promise-line className="absolute inset-x-6 bottom-0 h-[2px] origin-left bg-red sm:inset-x-7" />
                 </article>
               ))}

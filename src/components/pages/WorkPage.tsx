@@ -54,7 +54,7 @@ function WorkCard({ p, index, all }: { p: Project; index: number; all: boolean }
 
         <div className="flex h-full flex-col px-3 pb-3 pt-5 sm:px-4 sm:pb-4 sm:pt-6">
           <div className="flex items-center justify-between gap-3">
-            <span className="mono text-[0.62rem] uppercase tracking-[0.17em] text-red">{p.flagship ? "Studio build" : "Selected build"}</span>
+            <span className="mono text-[0.62rem] uppercase tracking-[0.17em] text-muted">{p.flagship ? "Studio build" : "Selected build"}</span>
             <span className="mono text-[0.62rem] uppercase tracking-[0.15em] text-muted">{p.year}</span>
           </div>
           <div className="mt-3 flex items-start justify-between gap-3">
@@ -144,13 +144,13 @@ export function WorkPage() {
       <div className="wrap">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-6 border-y border-line py-5 sm:mb-9 sm:py-6">
           <div>
-            <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-red">Browse the archive</span>
+            <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">Browse the archive</span>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">Start with the kind of product closest to your brief. Each project opens into its challenge, approach and shipped details.</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:items-end">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by type">
               {FILTERS.map((f) => (
-                <button key={f} type="button" role="tab" aria-selected={type === f} data-active={type === f} onClick={() => pick(f)} className="chip glass gap-2">
+                <button key={f} type="button" role="tab" aria-selected={type === f} data-active={type === f} onClick={() => pick(f)} className="chip gap-2">
                   <span>{f}</span>
                   <span className="mono text-[0.58rem] opacity-60">{String(counts[f]).padStart(2, "0")}</span>
                 </button>
@@ -169,7 +169,7 @@ export function WorkPage() {
         <div data-stats className="mt-[clamp(4rem,8vw,7rem)] overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface/70">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line px-5 py-5 sm:px-7">
             <div>
-              <span className="mono text-[0.59rem] uppercase tracking-[0.2em] text-red">The range</span>
+              <span className="mono text-[0.59rem] uppercase tracking-[0.2em] text-muted">The range</span>
               <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.045em] sm:text-3xl">One team, several kinds of hard.</h2>
             </div>
             <Button href="/contact" variant="red">Start a project</Button>

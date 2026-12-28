@@ -94,16 +94,16 @@ export function MemberTile({
       data-wall-card
       data-roster-tile={roster ? "true" : undefined}
       aria-label={`Open Phantom ID for ${member.name}`}
-      className={`group relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/[0.10] bg-card text-left transition-[border-color,box-shadow,transform,filter] duration-700 hover:z-10 hover:-translate-y-1 hover:border-red/80 hover:shadow-[0_0_0_1px_rgba(47,140,255,.45),0_0_42px_-8px_rgba(47,140,255,.72)] ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
+      className={`group relative shrink-0 overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform,filter] duration-500 hover:z-10 hover:-translate-y-0.5 hover:border-red ${roster ? "aspect-[0.78] w-full" : UNIFORM_TILE}`}
     >
       <MemberVisual member={member} src={photo} className="absolute inset-0 h-full w-full brightness-[0.68] transition duration-700 group-hover:brightness-100" />
       <span aria-hidden className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08] transition group-hover:ring-red/50" />
       <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
         <span className="block font-display text-[1.05rem] font-bold leading-none tracking-[-0.04em] text-white">{member.name}</span>
         <span className="mt-1 block max-w-[15ch] truncate text-[0.63rem] font-medium text-white/70">{member.role}</span>
-        <span className="mono mt-2 block text-[0.58rem] tracking-wide text-red">{member.handle}</span>
+        <span className="mono mt-2 block text-[0.58rem] tracking-wide text-white/60">{member.handle}</span>
       </span>
-      {member.lead && <span className="absolute right-3 top-3 rounded-full border border-red/60 bg-red/85 px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white">Founder</span>}
+      {member.lead && <span className="absolute right-3 top-3 rounded-[2px] bg-red px-2 py-1 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-white">Founder</span>}
     </button>
   );
 }
@@ -135,15 +135,14 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
   if (!member) return null;
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-xl sm:p-8"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black/85 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={`${member.name} Phantom ID`}
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
-      <article className="edge-glow relative w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#0e0e12] text-white shadow-[0_30px_120px_-30px_rgba(47,140,255,.65)]">
-        <div aria-hidden className="aura -left-24 -top-24 h-72 w-72 opacity-50" />
-        <button type="button" onClick={onClose} aria-label="Close Phantom ID" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/25 text-white transition hover:border-red hover:bg-red">
+      <article className="relative w-full max-w-4xl overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-[#0d0d10] text-white">
+        <button type="button" onClick={onClose} aria-label="Close Phantom ID" className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-[var(--r-sm)] border border-white/20 bg-black/50 text-white transition hover:border-red hover:bg-red">
           <X size={17} />
         </button>
         <div className="grid md:grid-cols-[0.82fr_1.18fr]">
@@ -170,8 +169,8 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
               </div>
               <p className="mt-6 text-lg font-semibold text-white/90">{member.role}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <span className="mono rounded-full border border-red/50 bg-red/10 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-red">{member.squad}</span>
-                <span className="mono rounded-full border border-white/15 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white/60">{member.handle}</span>
+                <span className="mono rounded-[var(--r-sm)] border border-white/20 bg-white/10 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white">{member.squad}</span>
+                <span className="mono rounded-[var(--r-sm)] border border-white/15 px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-white/60">{member.handle}</span>
               </div>
               <p className="mt-8 max-w-md text-sm leading-relaxed text-white/60">{member.bio}</p>
             </div>
@@ -194,7 +193,7 @@ export function PhantomIdModal({ member, photo, onClose }: { member: Member | nu
                 <Barcode />
                 <div className="flex items-center gap-4">
                   <span className="mono text-[0.55rem] tracking-[0.16em]">{member.id} · ALEXANDRIA</span>
-                  <TLink href={`/team/${member.slug}`} onClick={onClose} className="inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-red transition hover:text-white">
+                  <TLink href={`/team/${member.slug}`} onClick={onClose} className="inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white transition hover:text-red">
                     View profile <ArrowUpRight size={13} />
                   </TLink>
                 </div>
@@ -237,7 +236,6 @@ export function TeamWall({ photos = {}, mode = "wall" }: { photos?: Record<strin
     <div ref={root} className="relative">
       {mode === "wall" ? (
         <div className="edge-fade-x relative mt-10 overflow-hidden py-3 sm:mt-14 sm:py-5">
-          <div aria-hidden className="aura left-1/2 top-1/2 h-[28rem] w-[65%] -translate-x-1/2 -translate-y-1/2 opacity-25" />
           <div className="space-y-3 sm:space-y-4">
             {desktopRows.map((row, rowIndex) => (
               <div key={`desktop-${rowIndex}`} className="hidden sm:block">
@@ -286,19 +284,19 @@ export function FounderSpotlight({ photos = {}, onSelect }: { photos?: Record<st
   return (
     <>
       <Fade>
-        <button type="button" onClick={() => choose(founder)} className="glow-card group relative w-full overflow-hidden rounded-[1.8rem] p-2 text-left">
-          <div className="grid min-h-[17rem] overflow-hidden rounded-[1.4rem] bg-surface/70 sm:grid-cols-[0.65fr_1.35fr]">
+        <button type="button" onClick={() => choose(founder)} className="card group relative w-full overflow-hidden p-2 text-left transition-colors hover:border-line-strong">
+          <div className="grid min-h-[17rem] overflow-hidden rounded-[var(--r)] bg-surface sm:grid-cols-[0.65fr_1.35fr]">
             <MemberVisual member={founder} src={photos[founder.slug]} className="min-h-[13rem] sm:min-h-[17rem]" />
             <div className="flex flex-col justify-between p-5 sm:p-7">
               <div>
-                <div className="mono text-[0.6rem] uppercase tracking-[0.2em] text-red">Founder / {founder.id}</div>
+                <div className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">Founder / {founder.id}</div>
                 <h3 className="font-display mt-4 text-3xl font-extrabold leading-[0.9] tracking-[-0.07em] sm:text-4xl">{founder.name}</h3>
                 <p className="mt-3 text-sm font-semibold text-fg/80">{founder.role}</p>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{founder.bio}</p>
               </div>
               <div className="mt-5 flex items-center justify-between gap-4">
                 <span className="mono text-[0.65rem] text-muted">{founder.handle} · {founder.squad}</span>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-red text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
+                <span className="grid h-9 w-9 place-items-center rounded-[var(--r-sm)] bg-red text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
               </div>
             </div>
           </div>

@@ -96,11 +96,11 @@ export function HomeProcess() {
         <div data-head className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">05</span>
+              <span className="mono text-[0.7rem] text-white/55">05</span>
               <span className="label">How we work</span>
             </div>
             <h2 className="font-display tight mt-5 text-[clamp(2.4rem,4.8vw,4.8rem)] font-extrabold">
-              Four moves. <span className="slant glow-ice-text">Every</span> time.
+              Four moves. <span className="slant text-red">Every</span> time.
             </h2>
           </div>
           <div className="flex items-center gap-4">
@@ -119,7 +119,7 @@ export function HomeProcess() {
         {/* signal rail — fills left → right, nodes are clickable */}
         <div className="relative mt-9 hidden lg:block" role="tablist" aria-label="Process steps">
           <div className="absolute left-[12.5%] right-[12.5%] top-[0.6rem] h-px bg-white/12">
-            <div data-fill className="h-full origin-left bg-ice shadow-[0_0_14px_var(--ice)]" style={{ transform: "scaleX(0)" }} />
+            <div data-fill className="h-full origin-left bg-red" style={{ transform: "scaleX(0)" }} />
           </div>
           <div className="relative grid grid-cols-4">
             {processSteps.map((s, i) => {
@@ -135,16 +135,16 @@ export function HomeProcess() {
                 >
                   <span
                     data-node
-                    className={`grid h-5 w-5 place-items-center rounded-full border transition-all duration-500 ${
-                      i === step ? "border-ice bg-ice/15 shadow-[0_0_18px_var(--ice)]" : on ? "border-ice/70 bg-[#080a0e]" : "border-white/25 bg-[#080a0e] group-hover:border-white/60"
+                    className={`grid h-5 w-5 place-items-center rounded-[2px] border transition-all duration-300 ${
+                      i === step ? "border-red bg-red/20" : on ? "border-red/70 bg-[#050505]" : "border-white/25 bg-[#050505] group-hover:border-white/60"
                     }`}
                   >
-                    <span className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${on ? "bg-ice" : "bg-white/30"}`} />
+                    <span className={`h-1.5 w-1.5 transition-colors duration-300 ${on ? "bg-red" : "bg-white/30"}`} />
                   </span>
                   <span className={`mono text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-500 ${i === step ? "text-white" : "text-white/40 group-hover:text-white/70"}`}>
                     {s.n} · {s.title}
                   </span>
-                  <span className={`mono -mt-2 text-[0.56rem] uppercase tracking-[0.16em] transition-colors duration-500 ${i === step ? "text-ice" : "text-white/25"}`}>{s.time}</span>
+                  <span className={`mono -mt-2 text-[0.56rem] uppercase tracking-[0.16em] transition-colors duration-500 ${i === step ? "text-white/80" : "text-white/30"}`}>{s.time}</span>
                 </button>
               );
             })}
@@ -155,7 +155,7 @@ export function HomeProcess() {
       <div className="relative mt-10 pb-[clamp(5rem,9vw,7rem)] lg:mt-9 lg:pb-0">
         {/* mobile vertical rail */}
         <div aria-hidden className="absolute bottom-[clamp(5rem,9vw,7rem)] left-[clamp(1.1rem,3.4vw,3.2rem)] top-0 w-px bg-white/10 lg:hidden">
-          <div data-vfill className="h-full w-full origin-top bg-ice shadow-[0_0_10px_var(--ice)]" />
+          <div data-vfill className="h-full w-full origin-top bg-red" />
         </div>
         <div
           ref={track}
@@ -166,15 +166,15 @@ export function HomeProcess() {
               key={s.n}
               data-step
               data-on={i === step}
-              className="edge-ice group relative grid origin-center overflow-hidden rounded-[var(--r-lg)] border border-white/10 bg-white/[0.035] backdrop-blur-xl lg:h-[min(54vh,31rem)] lg:w-[min(62vw,58rem)] lg:grid-cols-[1.05fr_1fr]"
+              className="group relative grid origin-center overflow-hidden rounded-[var(--r-lg)] border border-white/12 bg-[#0d0d10] lg:h-[min(54vh,31rem)] lg:w-[min(62vw,58rem)] lg:grid-cols-[1.05fr_1fr]"
             >
               <div className="relative flex flex-col justify-between gap-8 p-6 sm:p-8">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">
-                      Step <span className="text-ice">{s.n}</span> / 0{N}
+                      Step <span className="text-white">{s.n}</span> / 0{N}
                     </span>
-                    <span className="mono rounded-full border border-white/12 px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white/60">{s.time}</span>
+                    <span className="mono rounded-[var(--r-sm)] border border-white/12 px-3 py-1 text-[0.56rem] uppercase tracking-[0.16em] text-white/60">{s.time}</span>
                   </div>
                   <h3 className="font-display mt-6 text-[clamp(2.4rem,3.6vw,3.6rem)] font-extrabold leading-none tracking-[-0.05em]">{s.title}</h3>
                   <p className="ar mt-2 text-lg font-semibold text-white/50">{s.ar}</p>
@@ -184,8 +184,8 @@ export function HomeProcess() {
                   <div className="mono mb-3 text-[0.56rem] uppercase tracking-[0.2em] text-white/40">You get</div>
                   <ul className="flex flex-wrap gap-2">
                     {s.out.map((o) => (
-                      <li key={o} className="mono flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.12em] text-white/85">
-                        <span className="ice-dot !h-1.5 !w-1.5" /> {o}
+                      <li key={o} className="mono flex items-center gap-2 rounded-[var(--r-sm)] border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.12em] text-white/85">
+                        <span className="h-1.5 w-1.5 bg-red" /> {o}
                       </li>
                     ))}
                   </ul>
@@ -202,7 +202,7 @@ export function HomeProcess() {
                   className="absolute inset-0 h-full w-[116%] max-w-none -translate-x-[7%] object-cover"
                 />
                 <Hud className="!inset-4" />
-                <span className="num-xl absolute bottom-4 right-5 text-[clamp(4.5rem,7vw,7rem)] text-white/90 [text-shadow:0_0_40px_var(--glow)]">{s.n}</span>
+                <span className="num-xl absolute bottom-4 right-5 text-[clamp(4.5rem,7vw,7rem)] text-white/90">{s.n}</span>
               </div>
             </article>
           ))}
@@ -212,7 +212,7 @@ export function HomeProcess() {
             <span className="text-white">0{step + 1}</span> / 0{N}
           </span>
           <span className="mono flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.18em] text-white/40">
-            Scroll <ArrowRight size={12} className="text-ice" />
+            Scroll <ArrowRight size={12} className="text-red" />
           </span>
         </div>
       </div>

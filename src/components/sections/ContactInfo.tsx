@@ -23,7 +23,7 @@ export function ContactInfo() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      window.location.href = `mailto:${site.email}`;
+      window.location.assign(`mailto:${site.email}`);
     }
   }
 
@@ -36,13 +36,13 @@ export function ContactInfo() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3"><span className="glow-dot h-2 w-2 animate-pulse" /><span className="rounded-full border border-red/30 bg-red/10 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-red">Booking projects for Q1</span></div>
+      <div className="flex flex-wrap items-center gap-3"><span className="status-dot pulse-dot" /><span className="rounded-[var(--r-sm)] border border-line-strong bg-surface px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-fg">Booking projects</span></div>
       <p className="mt-4 text-sm text-muted">Usually replying within one working day.</p>
-      <div className="mt-8 rounded-[1.4rem] border border-line bg-surface/50 p-5"><div className="flex items-center justify-between"><span className="label">Alexandria local time</span><span className="h-1.5 w-1.5 rounded-full bg-[#2bd96b] shadow-[0_0_10px_#2bd96b]" /></div><div className="mt-3 flex items-end justify-between"><span className="font-display text-4xl font-extrabold tracking-[-0.06em]">{site.location}</span><Clock /></div></div>
+      <div className="mt-8 rounded-[var(--r)] border border-line bg-surface p-5"><div className="flex items-center justify-between"><span className="label">Alexandria local time</span><span className="status-dot" /></div><div className="mt-3 flex items-end justify-between"><span className="font-display text-4xl font-extrabold tracking-[-0.06em]">{site.location}</span><Clock /></div></div>
       <div className="mt-3 space-y-2">
         {cards.map(({ label, value, icon: Icon, href, action, actionLabel }) => {
-          const content = <><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-red/10 text-red"><Icon size={17} /></span><span className="min-w-0"><span className="label block">{label}</span><span className="mt-1 block truncate text-sm font-semibold">{value}</span></span>{action && <button type="button" onClick={action} className="ml-auto inline-flex items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-muted transition hover:text-red">{copied ? <Check size={13} /> : <Copy size={13} />}{actionLabel}</button>}</>;
-          return href ? <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="glow-card flex items-center gap-3 rounded-[1.2rem] p-3.5">{content}</a> : <div key={label} className="glow-card flex items-center gap-3 rounded-[1.2rem] p-3.5">{content}</div>;
+          const content = <><span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--r-sm)] border border-line bg-surface text-fg"><Icon size={17} /></span><span className="min-w-0"><span className="label block">{label}</span><span className="mt-1 block truncate text-sm font-semibold">{value}</span></span>{action && <button type="button" onClick={action} className="ml-auto inline-flex items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-muted transition hover:text-fg">{copied ? <Check size={13} /> : <Copy size={13} />}{actionLabel}</button>}</>;
+          return href ? <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="card flex items-center gap-3 p-3.5 transition-colors hover:border-line-strong">{content}</a> : <div key={label} className="card flex items-center gap-3 p-3.5">{content}</div>;
         })}
       </div>
     </div>

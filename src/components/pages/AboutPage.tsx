@@ -24,9 +24,11 @@ const notes = [
   ["C", "A structure that holds", "The hexagon is a frame for many tracks working as one: sturdy, repeatable and made to connect."],
 ];
 const colors = [
-  ["#2f8cff", "Signal", "A mark that moves."],
-  ["#080a0e", "Ink", "A place for focused work."],
-  ["#e8ebf0", "Concrete", "A signal you can read."],
+  ["#E10D0D", "Phantom Red", "Action, signal, and pulse."],
+  ["#7A0606", "Deep Red", "Structural depth inside the mark."],
+  ["#050505", "Ink", "Primary dark ground for focused work."],
+  ["#F4F4F6", "Bone", "Primary light ground and crisp text."],
+  ["#8B8B93", "Ash", "Secondary technical metadata."],
 ];
 const reasons = [
   ["01", "You get the actual team", "No sales layer between the brief and the people shaping the product. You talk to the builders, see the work and make decisions together."],
@@ -42,7 +44,7 @@ function Manifesto() {
       <div className="wrap grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <div className="flex items-center gap-4">
-            <span className="mono text-[0.7rem] text-red">01</span>
+            <span className="mono text-[0.7rem] text-muted">01</span>
             <span className="label">Manifesto</span>
           </div>
           <Caption className="mt-10 hidden lg:flex" lines={["Make", "it", "obvious"]} />
@@ -84,7 +86,7 @@ function PhantomCode() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">02</span>
+              <span className="mono text-[0.7rem] text-white/55">02</span>
               <span className="label">The Phantom code</span>
             </div>
             <h2 className="font-display tight mt-6 text-[clamp(2.6rem,5.4vw,5.4rem)] font-extrabold">
@@ -111,7 +113,7 @@ function PhantomCode() {
           {code.map(([n, t, d], i) => (
             <article key={n} data-code className={`border-t border-white/12 py-10 transition-opacity duration-500 lg:min-h-[52vh] lg:py-16 ${active === i ? "opacity-100" : "lg:opacity-30"}`}>
               <div className="flex items-baseline gap-5">
-                <span className="mono text-[0.7rem] text-red">{n}</span>
+                <span className="mono text-[0.7rem] text-white/55">{n}</span>
                 <h3 className="font-display text-[clamp(1.9rem,3.4vw,3.2rem)] font-extrabold tracking-[-0.045em]">{t}</h3>
               </div>
               <p className="mt-5 max-w-md pl-10 text-[1.05rem] leading-relaxed text-white/60">{d}</p>
@@ -160,7 +162,7 @@ function Milestones() {
               <article key={t} data-ms className="relative max-w-[26rem] lg:w-[min(34vw,30rem)] lg:pr-16">
                 <span data-mdot className="relative z-10 block h-[15px] w-[15px] rounded-full border-4 border-bg bg-red" />
                 <div data-mbody className="mt-8">
-                  <span className="mono text-[0.66rem] uppercase tracking-[0.18em] text-red">
+                  <span className="mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                     {String(i + 1).padStart(2, "0")} · {y}
                   </span>
                   <h3 className="font-display mt-4 text-[clamp(1.8rem,2.8vw,2.7rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">{t}</h3>
@@ -214,8 +216,9 @@ function MarkBook() {
           ))}
         </div>
         <div data-sws className="mt-3 grid gap-3 sm:grid-cols-3">
+          {/* Five core brand tokens */}
           {colors.map(([c, t, l]) => (
-            <div key={c} data-sw className="relative flex aspect-[16/9] flex-col justify-between rounded-[var(--r)] border border-line p-6" style={{ background: c, color: c === "#e8ebf0" ? "#080a0e" : "#e8ebf0" }}>
+            <div key={c} data-sw className="relative flex aspect-[16/9] flex-col justify-between rounded-[var(--r)] border border-line p-6" style={{ background: c, color: c === "#F4F4F6" || c === "#8B8B93" ? "#050505" : "#F4F4F6" }}>
               <span className="mono text-[0.66rem] uppercase tracking-[0.18em] opacity-70">{c}</span>
               <div>
                 <div className="font-display text-[1.8rem] font-extrabold tracking-[-0.04em]">{t}</div>
@@ -248,7 +251,7 @@ function WhyClients() {
           {reasons.map(([n, t, d]) => (
             <article key={n} data-why className="group relative grid gap-4 overflow-hidden border-t border-line px-2 py-8 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-10">
               <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 rounded-[var(--r)] bg-fg transition-transform duration-700 [transition-timing-function:var(--ease)] group-hover:scale-y-100" />
-              <span className="mono relative text-[0.7rem] text-red lg:col-span-1">{n}</span>
+              <span className="mono relative text-[0.7rem] text-muted transition-colors duration-500 group-hover:text-bg/70 lg:col-span-1">{n}</span>
               <h3 className="font-display relative text-[clamp(1.7rem,3.2vw,3rem)] font-extrabold tracking-[-0.045em] transition-colors duration-500 group-hover:text-bg lg:col-span-6">{t}</h3>
               <p className="relative max-w-md leading-relaxed text-muted transition-colors duration-500 group-hover:text-bg/70 lg:col-span-5">{d}</p>
             </article>

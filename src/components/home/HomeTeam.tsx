@@ -16,16 +16,16 @@ function Chip({ m, photo }: { m: Member; photo?: string }) {
     <TLink
       href={`/team/${m.slug}`}
       tabIndex={-1}
-      className="group flex shrink-0 items-center gap-3 rounded-full border border-line bg-surface py-2 pl-2 pr-6 transition-colors duration-300 hover:border-red"
+      className="group flex shrink-0 items-center gap-3 rounded-[var(--r)] border border-line bg-surface py-2 pl-2 pr-6 transition-colors duration-200 hover:border-red"
     >
-      <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-[#080a0e] text-[0.62rem] font-bold text-white">
+      <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-[var(--r-sm)] bg-[#050505] text-[0.62rem] font-bold text-white">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />
         ) : (
           <span className="mono">{m.id.slice(3)}</span>
         )}
-        <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-red" />
+        <span className="absolute right-1 top-1 h-1.5 w-1.5 bg-red" />
       </span>
       <span className="leading-tight">
         <span className="block whitespace-nowrap text-sm font-bold tracking-[-0.01em] group-hover:text-red">{m.name}</span>
@@ -105,9 +105,9 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
         />
 
         <div data-founder className="mt-14 grid gap-3 sm:mt-20 lg:grid-cols-12">
-          <div data-f className="frame relative grid aspect-[4/3] place-items-center bg-[#dde2e9] lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
+          <div data-f className="frame relative grid aspect-[4/3] place-items-center bg-surface lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
             <span aria-hidden className="sun absolute right-[18%] top-[16%] h-12 w-12" />
-            <Orbit className="h-[62%] w-auto aspect-square text-[#080a0e]" inset="18%">
+            <Orbit className="h-[62%] w-auto aspect-square text-fg/80" inset="18%">
               {photos[founder.slug] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photos[founder.slug]} alt={founder.name} className="h-full w-full rounded-full object-cover" />
@@ -116,7 +116,7 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
               )}
             </Orbit>
             <Hud />
-            <span className="mono absolute bottom-5 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-[#4f5663]">{founder.id} · founder</span>
+            <span className="mono absolute bottom-5 left-5 text-[0.6rem] uppercase tracking-[0.18em] text-muted">{founder.id} · founder</span>
           </div>
           <div data-f className="card flex flex-col justify-between gap-10 p-6 sm:p-9 lg:col-span-7">
             <div className="flex items-start justify-between gap-6">

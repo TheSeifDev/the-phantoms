@@ -109,9 +109,9 @@ function Switcher() {
     <section ref={root} data-section="Products" className="relative overflow-hidden lg:h-screen">
       {/* desktop pinned stage */}
       <div className="absolute inset-0 hidden lg:block">
-        <div className="absolute inset-0 bg-[#dde6f2] dark:bg-[#111925]">
+        <div className="absolute inset-0 bg-surface">
           <div data-face className="absolute right-[8%] top-1/2 aspect-square w-[min(40vw,36rem)] -translate-y-1/2">
-            <Orbit className="h-full w-full text-[#0d1a33] dark:text-white/80" inset="14%">
+            <Orbit className="h-full w-full text-fg/80" inset="14%">
               <RafiqSvgFace className="h-full w-full" interactive label="RAFIQ face — click to change mood" />
             </Orbit>
           </div>
@@ -124,7 +124,7 @@ function Switcher() {
         {/* product rail */}
         <div className="absolute left-[clamp(1.1rem,3.4vw,3.2rem)] top-1/2 z-10 flex -translate-y-1/2 gap-4">
           <div className="relative w-px bg-current/15 opacity-60">
-            <div data-bar className="absolute inset-0 origin-top bg-ice shadow-[0_0_12px_var(--ice)]" />
+            <div data-bar className="absolute inset-0 origin-top bg-red" />
           </div>
           <ul className="space-y-10 py-2">
             {showcase.map((s, i) => (
@@ -140,13 +140,13 @@ function Switcher() {
         {showcase.map((s, i) => (
           <div key={s.n} data-copy={i} className={`absolute left-[calc(clamp(1.1rem,3.4vw,3.2rem)+7rem)] top-1/2 z-10 w-[min(40vw,34rem)] -translate-y-1/2 ${i === 1 ? "ink !bg-transparent" : ""}`} style={i === 1 ? { opacity: 0 } : undefined}>
             <span className={`mono text-[0.62rem] uppercase tracking-[0.2em] ${i === 1 ? "text-white/55" : "text-muted"}`}>
-              Flagship <span className="text-red">{s.n}</span> · {s.kind}
+              Flagship {s.n} · {s.kind}
             </span>
             <h2 className="num-xl slant mt-5 text-[clamp(5rem,10vw,10rem)]">{s.p.title}</h2>
             <p className="mt-6 max-w-md text-[clamp(1.05rem,1.4vw,1.3rem)] leading-snug">{s.line}</p>
             <dl className="mt-8 grid max-w-md grid-cols-2 gap-2">
               {s.specs.map(([k, v]) => (
-                <div key={k} className="glass !rounded-[var(--r-sm)] px-4 py-3">
+                <div key={k} className="card px-4 py-3">
                   <dt className={`mono text-[0.54rem] uppercase tracking-[0.16em] ${i === 1 ? "text-white/50" : "text-muted"}`}>{k}</dt>
                   <dd className="mt-1 text-[0.95rem] font-bold">
                     <Scramble text={v} />
@@ -177,10 +177,10 @@ function Switcher() {
       {/* mobile / reduced: stacked */}
       <div className="wrap space-y-3 py-16 lg:hidden">
         {showcase.map((s, i) => (
-          <article key={s.n} className={`overflow-hidden rounded-[var(--r-lg)] border ${i === 1 ? "ink border-white/10" : "border-line bg-[#dde6f2] dark:bg-[#111925]"}`}>
+          <article key={s.n} className={`overflow-hidden rounded-[var(--r-lg)] border ${i === 1 ? "ink border-white/12" : "border-line bg-surface"}`}>
             <div className="relative grid h-72 place-items-center overflow-hidden">
               {i === 0 ? (
-                <Orbit className="aspect-square w-[min(70%,18rem)] text-[#0d1a33] dark:text-white/80" inset="14%">
+                <Orbit className="aspect-square w-[min(70%,18rem)] text-fg/80" inset="14%">
                   <RafiqSvgFace className="h-full w-full" interactive label="RAFIQ face" />
                 </Orbit>
               ) : (
@@ -190,13 +190,13 @@ function Switcher() {
             </div>
             <div className="p-6">
               <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-                Flagship <span className="text-red">{s.n}</span> · {s.kind}
+                Flagship {s.n} · {s.kind}
               </span>
               <h2 className="num-xl slant mt-4 text-[4.5rem]">{s.p.title}</h2>
               <p className="mt-4 text-[1.02rem] leading-snug">{s.line}</p>
               <dl className="mt-6 grid grid-cols-2 gap-2">
                 {s.specs.map(([k, v]) => (
-                  <div key={k} className="glass !rounded-[var(--r-sm)] px-3 py-2.5">
+                  <div key={k} className="card px-3 py-2.5">
                     <dt className="mono text-[0.52rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
                     <dd className="mt-1 text-[0.9rem] font-bold">{v}</dd>
                   </div>
@@ -242,7 +242,7 @@ function Chapter({ i }: { i: number }) {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
-              Chapter <span className="text-red">{s.n}</span> / 02
+              Chapter {s.n} / 02
             </span>
             <h2 className="num-xl slant mt-5 text-[clamp(4.5rem,9vw,9rem)]">{s.p.title}</h2>
             <p className="mt-5 max-w-sm text-[1.05rem] leading-snug">{s.p.tagline}</p>
@@ -250,7 +250,7 @@ function Chapter({ i }: { i: number }) {
               <div className="flex justify-between border-t border-line py-2.5">
                 <span className="text-muted">Status</span>
                 <span className="flex items-center gap-2 font-semibold">
-                  <span className={i === 0 ? "status-dot" : "ice-dot"} /> {s.p.status.replace("Flagship · ", "")}
+                  <span className="status-dot" /> {s.p.status.replace("Flagship · ", "")}
                 </span>
               </div>
               <div className="flex justify-between border-t border-line py-2.5">
@@ -277,7 +277,7 @@ function Chapter({ i }: { i: number }) {
             <article key={k} data-blk className="card p-7 sm:p-9">
               <div className="flex items-center justify-between">
                 <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">{k}</span>
-                <span className="mono text-[0.6rem] text-ice">0{b + 1}</span>
+                <span className="mono text-[0.6rem] text-muted">0{b + 1}</span>
               </div>
               <p className="font-display mt-6 text-[clamp(1.4rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.03em]">{v}</p>
             </article>
@@ -285,12 +285,12 @@ function Chapter({ i }: { i: number }) {
           <article data-blk data-hls className="card p-7 sm:p-9">
             <div className="flex items-center justify-between">
               <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">What it proves</span>
-              <span className="mono text-[0.6rem] text-ice">03</span>
+              <span className="mono text-[0.6rem] text-muted">03</span>
             </div>
             <ul className="mt-6 divide-y divide-[var(--line)]">
               {s.p.highlights.map((h) => (
                 <li key={h} data-hl className="flex items-start gap-4 py-4 text-[1rem]">
-                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-ice" /> {h}
+                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-red" /> {h}
                 </li>
               ))}
             </ul>
@@ -326,13 +326,13 @@ function Compare() {
           <div>
             <span className="label">Side by side</span>
             <h2 className="font-display tight mt-5 text-[clamp(2.4rem,4.8vw,4.6rem)] font-extrabold">
-              Two problems. <span className="slant glow-ice-text">One</span> team.
+              Two problems. <span className="slant text-red">One</span> team.
             </h2>
           </div>
           <p className="max-w-sm text-[0.92rem] leading-relaxed text-muted">Different industries, the same habits: start from the hardest constraint, prototype early, and stay honest about what works.</p>
         </div>
-        <div className="glass relative mt-12 overflow-hidden">
-          <div aria-hidden data-col-hl className="absolute inset-y-0 left-[34%] hidden w-[33%] origin-top bg-ice-soft sm:block" />
+        <div className="card relative mt-12 overflow-hidden">
+          <div aria-hidden data-col-hl className="absolute inset-y-0 left-[34%] hidden w-[33%] origin-top bg-surface sm:block" />
           <div className="relative grid grid-cols-[1fr_1fr_1fr] border-b border-line px-5 py-5 text-[0.66rem] font-bold uppercase tracking-[0.18em] sm:px-8">
             <span className="text-muted" />
             <span>RAFIQ</span>
@@ -368,7 +368,7 @@ function Transfer() {
           <div className="lg:col-span-7">
             <span className="label">What this means for you</span>
             <h2 className="font-display tight mt-5 max-w-[15ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-extrabold">
-              We already paid for the <span className="slant glow-ice-text">hard</span> lessons.
+              We already paid for the <span className="slant text-red">hard</span> lessons.
             </h2>
           </div>
           <p className="max-w-md text-[0.95rem] leading-relaxed text-white/60 lg:col-span-5">
@@ -377,10 +377,10 @@ function Transfer() {
         </div>
         <div className="mt-14 grid gap-3 [perspective:1000px] sm:grid-cols-2 lg:grid-cols-4">
           {transfers.map((t) => (
-            <article key={t.title} data-tr className="edge-ice glass-ice flex min-h-[18rem] flex-col justify-between p-6">
+            <article key={t.title} data-tr className="flex min-h-[18rem] flex-col justify-between rounded-[var(--r)] border border-white/12 bg-[#0d0d10] p-6">
               <div className="flex items-center justify-between">
-                <t.icon size={22} strokeWidth={1.6} className="text-ice" />
-                <span className="mono rounded-full border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-white/55">from {t.from}</span>
+                <t.icon size={22} strokeWidth={1.6} className="text-red" />
+                <span className="mono rounded-[var(--r-sm)] border border-white/12 px-2.5 py-1 text-[0.54rem] uppercase tracking-[0.16em] text-white/55">from {t.from}</span>
               </div>
               <div>
                 <h3 className="font-display text-[1.5rem] font-extrabold leading-tight tracking-[-0.04em]">{t.title}</h3>
@@ -428,12 +428,12 @@ function Roadmap() {
         </h2>
         <div className="relative mt-14">
           <div className="absolute left-0 right-0 top-[0.55rem] hidden h-px bg-line md:block">
-            <div data-line className="h-full w-[66%] origin-left bg-ice shadow-[0_0_12px_var(--ice)]" />
+            <div data-line className="h-full w-[66%] origin-left bg-red" />
           </div>
           <ol className="grid gap-6 md:grid-cols-5">
             {roadmap.map((m) => (
               <li key={m.what} data-ms className="relative">
-                <span className={`block h-[1.1rem] w-[1.1rem] rounded-full border-2 ${m.done ? "border-ice bg-ice shadow-[0_0_14px_var(--ice)]" : "border-line-strong bg-bg"}`} style={m.done ? undefined : { borderColor: "var(--line-strong)" }} />
+                <span className={`block h-[1.1rem] w-[1.1rem] rounded-[2px] border-2 ${m.done ? "border-red bg-red" : "border-line-strong bg-bg"}`} style={m.done ? undefined : { borderColor: "var(--line-strong)" }} />
                 <div className="mono mt-5 text-[0.6rem] uppercase tracking-[0.18em] text-muted">{m.when}</div>
                 <div className="font-display mt-2 text-[1.35rem] font-extrabold tracking-[-0.03em]">{m.what}</div>
                 <div className="mt-1 text-[0.85rem] text-muted">{m.note}</div>

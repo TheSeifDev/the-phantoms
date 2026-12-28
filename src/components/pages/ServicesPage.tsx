@@ -83,7 +83,7 @@ function Lanes() {
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">01</span>
+              <span className="mono text-[0.7rem] text-muted">01</span>
               <span className="label">Three lanes</span>
             </div>
             <nav className="mt-8 hidden flex-col gap-1 lg:flex" aria-label="Service lanes">
@@ -112,7 +112,7 @@ function Lanes() {
             return (
               <article key={s.key} id={`lane-${i}`} data-lane className={`relative scroll-mt-24 overflow-hidden rounded-[var(--r-lg)] p-7 sm:p-10 lg:min-h-[78vh] ${i === 0 ? "ink text-[#e8ebf0]" : "card"}`}>
                 <div className="flex items-start justify-between gap-6">
-                  <span className="mono text-[0.66rem] text-red">{s.n} / Lane</span>
+                  <span className="mono text-[0.66rem] text-muted">{s.n} / Lane</span>
                   <Kanji className={`text-[2rem] ${i === 0 ? "text-white/20" : "text-fg/20"}`}>{d.jp}</Kanji>
                 </div>
                 <div data-lt className="mt-6">
@@ -185,12 +185,12 @@ function Engagements() {
         <SectionHead index="02" label="Ways to work" title={<>Pick the <span className="slant text-red">shape</span> of the deal.</>} aside={<p>Same team, same standard. Only the shape of the commitment changes.</p>} />
         <div className="mt-14 grid gap-3 [perspective:1200px] md:grid-cols-3">
           {engagements.map(({ title, note, icon: Icon, tag }, i) => (
-            <article key={title} data-eng onPointerMove={tilt} onPointerLeave={reset} className={`group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[var(--r-lg)] p-7 [transform-style:preserve-3d] sm:p-8 ${i === 0 ? "bg-red text-white" : "glass border border-line"}`}>
+            <article key={title} data-eng onPointerMove={tilt} onPointerLeave={reset} className={`group relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[var(--r-lg)] p-7 [transform-style:preserve-3d] sm:p-8 ${i === 0 ? "bg-red text-white" : "card"}`}>
               <div className="flex items-start justify-between">
-                <span className={`grid h-12 w-12 place-items-center rounded-full ${i === 0 ? "bg-white/15" : "bg-fg text-bg"}`}>
+                <span className={`grid h-12 w-12 place-items-center rounded-[var(--r-sm)] ${i === 0 ? "bg-white/15" : "bg-fg text-bg"}`}>
                   <Icon size={20} />
                 </span>
-                <span className={`mono rounded-full px-3 py-1 text-[0.58rem] uppercase tracking-[0.16em] ${i === 0 ? "bg-black/20" : "border border-line"}`}>{tag}</span>
+                <span className={`mono rounded-[var(--r-sm)] px-3 py-1 text-[0.58rem] uppercase tracking-[0.16em] ${i === 0 ? "bg-black/20" : "border border-line"}`}>{tag}</span>
               </div>
               <div style={{ transform: "translateZ(40px)" }}>
                 <span className="mono text-[0.62rem] opacity-60">0{i + 1}</span>
@@ -225,7 +225,7 @@ function Rhythm() {
     <section ref={root} className="ink relative overflow-hidden text-[#e8ebf0]">
       <div className="wrap py-[clamp(5rem,10vw,9rem)]">
         <div className="flex items-center gap-4">
-          <span className="mono text-[0.7rem] text-red">03</span>
+          <span className="mono text-[0.7rem] text-white/55">03</span>
           <span className="label">The rhythm</span>
         </div>
         <h2 className="font-display tight mt-6 max-w-[14ch] text-[clamp(2.6rem,5.6vw,5.6rem)] font-extrabold">
@@ -240,7 +240,7 @@ function Rhythm() {
               <article key={n} data-step className="relative border-l border-white/12 pl-6 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-8">
                 <span data-sdot className="absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full bg-red lg:-top-[5px] lg:left-0" />
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="mono text-[0.66rem] text-red">{n}</span>
+                  <span className="mono text-[0.66rem] text-white/55">{n}</span>
                   <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">{w}</span>
                 </div>
                 <h3 className="num-xl slant mt-5 text-[clamp(2.6rem,4vw,3.8rem)]">{t}</h3>
@@ -315,7 +315,7 @@ function FAQ() {
       <div className="wrap grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-4">
-            <span className="mono text-[0.7rem] text-red">05</span>
+            <span className="mono text-[0.7rem] text-muted">05</span>
             <span className="label">FAQ</span>
           </div>
           <h2 className="font-display tight mt-6 text-[clamp(2.6rem,5vw,4.6rem)] font-extrabold">
@@ -334,11 +334,11 @@ function FAQ() {
             return (
               <div key={f.q} className={`relative mb-2 overflow-hidden rounded-[var(--r)] border transition-colors duration-500 ${isOpen ? "border-transparent bg-surface" : "border-line"}`}>
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center gap-5 px-5 py-5 text-left sm:px-7">
-                  <span className="mono text-[0.62rem] text-red">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mono text-[0.62rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
                   <span className={`flex-1 text-[1.08rem] font-bold tracking-[-0.01em] ${ar ? "ar text-right" : ""}`} dir={ar ? "rtl" : undefined}>
                     {f.q}
                   </span>
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-500 ${isOpen ? "rotate-180 bg-red text-white" : "border border-line"}`}>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[var(--r-sm)] transition duration-500 ${isOpen ? "rotate-180 bg-red text-white" : "border border-line"}`}>
                     {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                   </span>
                 </button>

@@ -170,7 +170,7 @@ function Roster({ photos }: { photos: Record<string, string> }) {
               aria-selected={squad === s}
               data-active={squad === s}
               onClick={() => pick(s)}
-              className="chip glass gap-2"
+              className="chip gap-2"
             >
               <span>{s}</span>
               <span className="mono text-[0.6rem] opacity-60">{s === "All" ? crew.length : counts[s]}</span>
@@ -214,7 +214,7 @@ function Squads() {
         <div className="wrap flex items-end justify-between gap-6">
           <div>
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">03</span>
+              <span className="mono text-[0.7rem] text-white/55">03</span>
               <span className="label">Six squads</span>
             </div>
             <h2 className="font-display tight mt-5 text-[clamp(2.6rem,5.6vw,5.6rem)] font-extrabold">
@@ -230,9 +230,9 @@ function Squads() {
           {squads.map((s, i) => {
             const ms = crew.filter((m) => m.squad === s.name);
             return (
-              <article key={s.name} data-sq className="glass relative flex flex-col justify-between overflow-hidden rounded-[var(--r-lg)] border border-white/10 p-7 lg:h-[min(62vh,30rem)] lg:w-[min(34vw,27rem)]" style={{ background: "rgba(255,255,255,.035)" }}>
+              <article key={s.name} data-sq className="relative flex flex-col justify-between overflow-hidden rounded-[var(--r-lg)] border border-white/12 bg-[#0d0d10] p-7 lg:h-[min(62vh,30rem)] lg:w-[min(34vw,27rem)]">
                 <div className="flex items-start justify-between">
-                  <span className="mono text-[0.66rem] text-red">0{i + 1}</span>
+                  <span className="mono text-[0.66rem] text-white/55">0{i + 1}</span>
                   <span className="jp text-[2.6rem] leading-none text-white/15">{SQUAD_JP[s.name]}</span>
                 </div>
                 <div className="relative mt-16 lg:mt-0">
@@ -281,7 +281,7 @@ function MemoriesBand({ photos }: { photos: string[] }) {
         <TLink href="/memories" className="group card relative flex flex-col gap-10 overflow-hidden p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between" data-cursor="OPEN">
           <div>
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">04</span>
+              <span className="mono text-[0.7rem] text-muted">04</span>
               <span className="label">Memories</span>
             </div>
             <h2 className="font-display tight mt-5 max-w-[11ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-extrabold">

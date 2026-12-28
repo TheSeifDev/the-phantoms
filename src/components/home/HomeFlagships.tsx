@@ -68,11 +68,11 @@ export function HomeFlagships() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div data-h className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-red">02</span>
+              <span className="mono text-[0.7rem] text-muted">02</span>
               <span className="label">Flagship products</span>
             </div>
             <h2 data-h className="font-display tight mt-6 max-w-[13ch] text-[clamp(2.6rem,5.6vw,5.6rem)] font-extrabold">
-              Our own bets, <span className="slant glow-ice-text">built</span> to the end.
+              Our own bets, <span className="slant text-red">built</span> to the end.
             </h2>
           </div>
           <div data-h className="lg:col-span-5">
@@ -83,13 +83,13 @@ export function HomeFlagships() {
               <span className="roll" data-text="Explore both products">
                 <span>Explore both products</span>
               </span>
-              <ArrowUpRight size={15} className="text-ice" />
+              <ArrowUpRight size={15} className="text-red" />
             </TLink>
           </div>
         </div>
 
         <div data-console className="relative mt-14 flex flex-col gap-3 sm:mt-20 lg:h-[min(76vh,42rem)] lg:flex-row">
-          <span data-seam aria-hidden className="pointer-events-none absolute left-1/2 top-0 z-20 hidden h-full w-px origin-center bg-ice shadow-[0_0_24px_var(--ice)] lg:block" style={{ opacity: 0 }} />
+          <span data-seam aria-hidden className="pointer-events-none absolute left-1/2 top-0 z-20 hidden h-full w-px origin-center bg-red lg:block" style={{ opacity: 0 }} />
           {products.map((p, i) => {
             const on = active === i;
             const dark = p.key === "omni";
@@ -100,15 +100,15 @@ export function HomeFlagships() {
                 data-on={on}
                 onMouseEnter={() => setActive(i)}
                 onFocusCapture={() => setActive(i)}
-                className={`edge-ice group relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border transition-[flex-grow] duration-[900ms] [transition-timing-function:var(--ease)] lg:min-h-0 ${
+                className={`group relative flex flex-col overflow-hidden rounded-[var(--r-lg)] border transition-[flex-grow] duration-[900ms] [transition-timing-function:var(--ease)] lg:min-h-0 ${
                   on ? "lg:grow-[1.75]" : "lg:grow"
-                } lg:basis-0 ${dark ? "ink border-white/10" : "border-line bg-[#dde6f2] dark:bg-[#121a26]"}`}
+                } lg:basis-0 ${dark ? "ink border-white/12" : "border-line bg-surface"}`}
               >
                 {/* visual */}
                 <div className="relative h-72 overflow-hidden sm:h-80 lg:absolute lg:inset-0 lg:h-auto">
                   {p.key === "rafiq" ? (
                     <div className={`absolute inset-y-0 left-0 right-0 grid place-items-center transition-[left] duration-[900ms] [transition-timing-function:var(--ease)] ${on ? "lg:left-[min(36vw,30rem)]" : "lg:left-0"}`}>
-                      <Orbit className="aspect-square h-auto w-[min(70%,22rem)] text-[#0d1a33] dark:text-white/80 lg:w-[min(80%,24rem)]" inset="14%">
+                      <Orbit className="aspect-square h-auto w-[min(70%,22rem)] text-fg/80 lg:w-[min(80%,24rem)]" inset="14%">
                         <RafiqSvgFace className="h-full w-full" interactive label="RAFIQ face — click to change mood" />
                       </Orbit>
                     </div>
@@ -132,7 +132,7 @@ export function HomeFlagships() {
                 >
                   <span className="mono text-[0.6rem] tracking-[0.18em] text-muted">0{i + 1}</span>
                   <span className="font-display text-[2.6rem] font-extrabold tracking-[-0.05em] [writing-mode:vertical-rl] rotate-180">{p.name}</span>
-                  <span className="ice-dot breathe" />
+                  <span className="status-dot breathe" />
                 </div>
 
                 {/* brief */}
@@ -143,10 +143,10 @@ export function HomeFlagships() {
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-                      Flagship <span className="text-red">0{i + 1}</span> · {p.kind}
+                      Flagship 0{i + 1} · {p.kind}
                     </span>
-                    <span className="glass mono flex items-center gap-2 !rounded-full px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.16em]">
-                      <span className={i === 0 ? "status-dot pulse-dot" : "ice-dot pulse-dot"} />
+                    <span className="card mono flex items-center gap-2 px-3 py-1.5 text-[0.58rem] uppercase tracking-[0.16em]">
+                      <span className="status-dot pulse-dot" />
                       {p.status}
                     </span>
                   </div>
@@ -158,7 +158,7 @@ export function HomeFlagships() {
                     <p className="mt-5 max-w-sm text-[clamp(1.02rem,1.4vw,1.25rem)] leading-snug">{p.pitch}</p>
                     <dl className="mt-7 grid max-w-sm grid-cols-3 gap-2">
                       {p.metrics.map(([v, k]) => (
-                        <div key={k} className="glass !rounded-[var(--r-sm)] px-3 py-3">
+                        <div key={k} className="card px-3 py-3">
                           <dt className="mono text-[0.52rem] uppercase tracking-[0.16em] text-muted">{k}</dt>
                           <dd className="font-display mt-1 text-lg font-extrabold tracking-[-0.03em]">
                             <Scramble text={v} />
@@ -187,7 +187,7 @@ export function HomeFlagships() {
         </div>
 
         {/* client bridge */}
-        <div data-h className="glass mt-4 flex flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
+        <div data-h className="card mt-4 flex flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
           <p className="text-[0.92rem]">
             <span className="font-bold">Want something like this for your company?</span>{" "}
             <span className="text-muted">The same team builds client products with the same stack.</span>
