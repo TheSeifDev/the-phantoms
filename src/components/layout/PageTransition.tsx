@@ -5,51 +5,89 @@ import {
   useContext,
   useEffect,
   useRef,
+  useState,
   type AnchorHTMLAttributes,
   type MouseEvent,
   type ReactNode,
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { prefersReducedMotion } from "@/lib/gsap";
-import { fieldSweep } from "@/lib/fieldTransition";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { HeroField } from "@/components/home/HeroField";
 
 type Ctx = { go: (href: string) => void };
 const TransitionContext = createContext<Ctx>({ go: () => {} });
 export const usePageTransition = () => useContext(TransitionContext);
 
-/** Hero-backdrop page veil: crimson bloom + dot matrix fade in, the route swaps, then the field dissolves. */
+/** Hero-backdrop page veil: the exact hero dot field + crimson bloom sweeps down from the top, the route swaps, then it carries on down and out. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const resolver = useRef<(() => void) | null>(null);
+  const veil = useRef<HTMLDivElement>(null);
+  const [veiled, setVeiled] = useState(false);
+  const fromPath = useRef(pathname);
 
   useEffect(() => {
-    if (!resolver.current) return;
+    if (!veil.current || !veiled || pathname === fromPath.current) return;
     window.scrollTo(0, 0);
-    const r = resolver.current;
-    resolver.current = null;
-    const t = setTimeout(r, 140);
-    return () => clearTimeout(t);
-  }, [pathname]);
+    gsap.to(veil.current, {
+      yPercent: 100,
+      duration: 0.55,
+      ease: "expo.inOut",
+      overwrite: true,
+      onComplete: () => setVeiled(false),
+    });
+  }, [pathname, veiled]);
 
   const go = useCallback(
     (href: string) => {
       const target = href.split("#")[0].split("?")[0] || "/";
-      if (target === pathname || prefersReducedMotion()) {
+      if (target === pathname || prefersReducedMotion() || veiled) {
         router.push(href);
         return;
       }
-      fieldSweep({
-        onCovered: () => router.push(href),
-        ready: () => new Promise<void>((res) => (resolver.current = res)),
-      });
+      fromPath.current = pathname;
+      setVeiled(true);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!veil.current) return router.push(href);
+          gsap.fromTo(
+            veil.current,
+            { yPercent: -100 },
+            {
+              yPercent: 0,
+              duration: 0.45,
+              ease: "expo.out",
+              overwrite: true,
+              onComplete: () => router.push(href),
+            },
+          );
+        }),
+      );
     },
-    [pathname, router],
+    [pathname, router, veiled],
   );
 
-  return <TransitionContext.Provider value={{ go }}>{children}</TransitionContext.Provider>;
+  return (
+    <TransitionContext.Provider value={{ go }}>
+      {children}
+      {veiled && (
+        <div
+          ref={veil}
+          aria-hidden="true"
+          className="pointer-events-auto fixed inset-0 z-[200] overflow-hidden bg-bg will-change-transform"
+        >
+          <HeroField className="!-z-0" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 -bottom-[1px] h-28 translate-y-full bg-gradient-to-b from-bg to-transparent"
+          />
+        </div>
+      )}
+    </TransitionContext.Provider>
+  );
 }
+
 
 type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
