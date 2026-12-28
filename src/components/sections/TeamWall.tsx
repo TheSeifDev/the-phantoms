@@ -109,7 +109,6 @@ export function MemberTile({
       data-cursor="ID"
       data-wall-card
       data-roster-tile={roster ? "true" : undefined}
-      aria-label={`Open Phantom ID for ${member.name}`}
       className={`group relative shrink-0 overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform,filter] duration-500 hover:z-10 hover:-translate-y-0.5 hover:border-red ${
         roster ? "aspect-[0.78] w-full" : UNIFORM_TILE
       }`}
@@ -127,6 +126,7 @@ export function MemberTile({
         <span className="block font-display text-[1.05rem] font-bold leading-none tracking-[-0.04em] text-[#F4F4F6]">
           {member.name}
         </span>
+        <span className="sr-only"> — Open Phantom ID</span>
         <span className="mt-1 block max-w-[15ch] truncate text-[0.63rem] font-medium text-[#F4F4F6]/70">
           {member.role}
         </span>

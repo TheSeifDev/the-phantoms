@@ -7,6 +7,7 @@ import type { PhantomMoonHandle } from "@/lib/visuals/phantom-moon-scene";
 type Props = {
   moonStateRef: MutableRefObject<MoonState>;
   handleRef: MutableRefObject<PhantomMoonHandle | null>;
+  bootRef?: MutableRefObject<(() => void) | null>;
   className?: string;
 };
 
@@ -17,7 +18,7 @@ type Props = {
  * The GSAP timeline drives `rise` and `exit` directly via `handleRef`; subtle
  * pointer parallax adds tactile depth without adding an idle animation loop.
  */
-export function BloodMoon3D({ moonStateRef, handleRef, className }: Props) {
+export function BloodMoon3D({ moonStateRef, handleRef, bootRef, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
 
@@ -26,12 +27,75 @@ export function BloodMoon3D({ moonStateRef, handleRef, className }: Props) {
     if (!host) return;
 
     let cancelled = false;
+    let bootStarted = false;
     let instance: PhantomMoonHandle | null = null;
 
     const ro = new ResizeObserver(() => {
       instance?.resize();
     });
     ro.observe(host);
+
+    const boot = () => {
+      if (bootStarted || cancelled) return;
+      bootStarted = true;
+      void (async () => {
+        const { createPhantomMoon } = await import("@/lib/visuals/phantom-moon-scene");
+        if (cancelled) return;
+
+        const handle = await createPhantomMoon(host, {
+          onReady: () => {
+            if (!cancelled) setStatus("ready");
+          },
+          onFailure: () => {
+            if (!cancelled) setStatus("fallback");
+          },
+        });
+
+        if (cancelled) {
+          handle?.dispose();
+          return;
+        }
+
+        if (!handle) {
+          setStatus("fallback");
+          return;
+        }
+
+        instance = handle;
+        handleRef.current = handle;
+        handle.setVisible(true);
+        handle.setState(moonStateRef.current);
+        handle.resize();
+      })();
+    };
+
+    if (bootRef) bootRef.current = boot;
+
+    const bootObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          bootObserver.disconnect();
+          boot();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    const sectionTarget = host.closest("section") ?? host;
+    bootObserver.observe(sectionTarget);
+
+    const onFirstScroll = () => {
+      window.removeEventListener("scroll", onFirstScroll);
+      window.removeEventListener("wheel", onFirstScroll);
+      window.removeEventListener("touchmove", onFirstScroll);
+      bootObserver.disconnect();
+      boot();
+    };
+    window.addEventListener("scroll", onFirstScroll, { passive: true });
+    window.addEventListener("wheel", onFirstScroll, { passive: true });
+    window.addEventListener("touchmove", onFirstScroll, { passive: true });
+    if (window.scrollY > 40) {
+      onFirstScroll();
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -56,39 +120,17 @@ export function BloodMoon3D({ moonStateRef, handleRef, className }: Props) {
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    void (async () => {
-      const { createPhantomMoon } = await import("@/lib/visuals/phantom-moon-scene");
-      if (cancelled) return;
-
-      const handle = await createPhantomMoon(host, {
-        onReady: () => {
-          if (!cancelled) setStatus("ready");
-        },
-        onFailure: () => {
-          if (!cancelled) setStatus("fallback");
-        },
-      });
-
-      if (cancelled) {
-        handle?.dispose();
-        return;
-      }
-
-      if (!handle) {
-        setStatus("fallback");
-        return;
-      }
-
-      instance = handle;
-      handleRef.current = handle;
-      handle.setState(moonStateRef.current);
-      handle.resize();
-    })();
-
     return () => {
       cancelled = true;
       ro.disconnect();
+      bootObserver.disconnect();
       io.disconnect();
+      window.removeEventListener("scroll", onFirstScroll);
+      window.removeEventListener("wheel", onFirstScroll);
+      window.removeEventListener("touchmove", onFirstScroll);
+      if (bootRef && bootRef.current === boot) {
+        bootRef.current = null;
+      }
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointerMove);
       if (handleRef.current === instance) {
@@ -97,7 +139,7 @@ export function BloodMoon3D({ moonStateRef, handleRef, className }: Props) {
       instance?.dispose();
       instance = null;
     };
-  }, [handleRef, moonStateRef]);
+  }, [bootRef, handleRef, moonStateRef]);
 
   return (
     <div

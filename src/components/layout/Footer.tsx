@@ -126,15 +126,22 @@ export function Footer() {
         </div>
 
         <div aria-hidden className="relative mt-16 select-none sm:mt-24">
-          <div
-            className="font-display slant relative z-[1] w-full text-center font-extrabold leading-[0.78] tracking-[-0.07em] text-[#141418]"
-            style={{ fontSize: "clamp(4rem,17.6vw,22rem)" }}
+          <svg
+            aria-hidden="true"
+            role="presentation"
+            viewBox="0 0 1200 185"
+            className="relative z-[1] block h-auto w-full overflow-visible fill-[#16161b]"
           >
-            PHANTOMS
-          </div>
-          <span className="jp vertical absolute right-0 top-2 text-sm text-[#8B8B93]/40">
-            幽霊
-          </span>
+            <text
+              x="600"
+              y="162"
+              textAnchor="middle"
+              className="font-display font-extrabold"
+              style={{ fontSize: "212px", letterSpacing: "-0.06em", fontStyle: "italic" }}
+            >
+              PHANTOMS
+            </text>
+          </svg>
         </div>
         <div className="mono flex flex-col items-center justify-between gap-3 border-t border-white/12 py-5 text-[0.64rem] uppercase tracking-[0.16em] text-[#8B8B93] sm:flex-row">
           <span>© {new Date().getFullYear()} Phantoms · All rights reserved</span>

@@ -207,17 +207,20 @@ function Lanes() {
                         {s.fit}
                       </dd>
                     </div>
-                    <div data-li className="flex flex-wrap gap-2">
-                      {s.stack.map((t) => (
-                        <span
-                          key={t}
-                          className={`mono rounded-full border px-3 py-1 text-[0.6rem] uppercase tracking-[0.14em] ${
-                            darkCard ? "border-white/15" : "border-line"
-                          }`}
-                        >
-                          {t}
-                        </span>
-                      ))}
+                    <div data-li>
+                      <dt className="sr-only">Technology stack</dt>
+                      <dd className="flex flex-wrap gap-2">
+                        {s.stack.map((t) => (
+                          <span
+                            key={t}
+                            className={`mono rounded-full border px-3 py-1 text-[0.6rem] uppercase tracking-[0.14em] ${
+                              darkCard ? "border-white/15" : "border-line"
+                            }`}
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </dd>
                     </div>
                   </dl>
                 </div>
@@ -359,7 +362,7 @@ function Process() {
       el.querySelectorAll<HTMLElement>("[data-step]").forEach((s, i) => {
         tl.fromTo(
           s,
-          { opacity: 0.22, y: 34 },
+          { opacity: 0.72, y: 26 },
           { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" },
           i * 0.24,
         );
@@ -422,25 +425,25 @@ function Process() {
                   className="absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full bg-red lg:-top-[5px] lg:left-0"
                 />
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="mono text-[0.66rem] text-[#F4F4F6]/55">{step.n}</span>
-                  <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-[#F4F4F6]/45">
+                  <span className="mono text-[0.66rem] text-[#F4F4F6]/80">{step.n}</span>
+                  <span className="mono text-[0.6rem] uppercase tracking-[0.18em] text-[#F4F4F6]/75">
                     {step.time}
                   </span>
                 </div>
                 <h3 className="num-xl slant mt-5 text-[clamp(2.4rem,3.8vw,3.5rem)]">
                   {step.title}
                 </h3>
-                <p className="ar mt-2 text-base font-medium text-[#F4F4F6]/65" dir="rtl">
+                <p className="ar mt-2 text-base font-medium text-[#F4F4F6]/85" dir="rtl">
                   {step.ar}
                 </p>
-                <p className="mt-4 max-w-xs text-[0.94rem] leading-relaxed text-[#F4F4F6]/65">
+                <p className="mt-4 max-w-xs text-[0.94rem] leading-relaxed text-[#F4F4F6]/80">
                   {step.line}
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-1.5">
                   {step.out.map((item) => (
                     <li
                       key={item}
-                      className="mono rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.12em] text-[#F4F4F6]/75"
+                      className="mono rounded-full border border-white/18 bg-white/[0.05] px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.12em] text-[#F4F4F6]/90"
                     >
                       {item}
                     </li>

@@ -16,11 +16,13 @@ export function HeroField({ className = "" }: { className?: string }) {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0;
     let h = 0;
     let gap = 28;
     let raf = 0;
+    let startTimer = 0;
     let visible = true;
     let last = 0;
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
@@ -30,7 +32,7 @@ export function HeroField({ className = "" }: { className?: string }) {
       const r = cv.getBoundingClientRect();
       w = r.width;
       h = r.height;
-      gap = w < 640 ? 24 : 28;
+      gap = w < 640 ? 32 : 28;
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -75,6 +77,8 @@ export function HeroField({ className = "" }: { className?: string }) {
       const ox = (w - (cols - 1) * gap) / 2;
       const oy = (h - (rows - 1) * gap) / 2;
       const R = 195;
+      const bands: Array<Array<[number, number]>> = [[], [], [], []];
+      const bandAlphas = light ? [0.05, 0.1, 0.15, 0.2] : [0.045, 0.09, 0.14, 0.19];
 
       for (let j = 0; j < rows; j++) {
         const y = oy + j * gap;
@@ -100,12 +104,23 @@ export function HeroField({ className = "" }: { className?: string }) {
             ctx.arc(x, y, r, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            ctx.fillStyle = `rgba(${base},${baseAlpha * v})`;
-            ctx.beginPath();
-            ctx.arc(x, y, 1.05, 0, Math.PI * 2);
-            ctx.fill();
+            const bucket = Math.min(3, Math.floor(v * (0.65 + wave * 0.35) * 4));
+            bands[bucket].push([x, y]);
           }
         }
+      }
+
+      for (let b = 0; b < 4; b++) {
+        const pts = bands[b];
+        if (!pts.length) continue;
+        ctx.fillStyle = `rgba(${base},${bandAlphas[b]})`;
+        ctx.beginPath();
+        for (let k = 0; k < pts.length; k++) {
+          const [px, py] = pts[k];
+          ctx.moveTo(px + 1.05, py);
+          ctx.arc(px, py, 1.05, 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
     };
 
@@ -147,13 +162,16 @@ export function HeroField({ className = "" }: { className?: string }) {
     const mo = new MutationObserver(() => draw(performance.now()));
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    if (!reduce) {
-      raf = requestAnimationFrame(loop);
+    if (!reduce && !coarse) {
+      startTimer = window.setTimeout(() => {
+        raf = requestAnimationFrame(loop);
+      }, 150);
       window.addEventListener("pointermove", move, { passive: true });
       document.addEventListener("pointerleave", leave);
     }
 
     return () => {
+      window.clearTimeout(startTimer);
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

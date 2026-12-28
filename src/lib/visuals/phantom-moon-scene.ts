@@ -37,8 +37,8 @@ type Callbacks = {
 };
 
 const MAX_DPR = 1.75;
-const SLOW_FRAME_MS = 38;
-const SLOW_FRAME_LIMIT = 4;
+const SLOW_FRAME_MS = 90;
+const SLOW_FRAME_LIMIT = 8;
 
 const HALF_FOV = (PHANTOM_MOON.fov * Math.PI) / 360;
 const END_DISTANCE = 1 / (PHANTOM_MOON.screenFraction * Math.tan(HALF_FOV));
@@ -65,9 +65,11 @@ function seeded(seed: number) {
 }
 
 /** Equirectangular albedo: soft ash maria, 220 craters & fine film grain (zero blue). */
-function paintSurface(): HTMLCanvasElement {
-  const width = 1024;
-  const height = 512;
+function paintSurface(compact: boolean): HTMLCanvasElement {
+  const width = compact ? 512 : 1024;
+  const height = compact ? 256 : 512;
+  const scale = compact ? 0.5 : 1;
+  const craterCount = compact ? 120 : 220;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -81,7 +83,7 @@ function paintSurface(): HTMLCanvasElement {
   for (let i = 0; i < 9; i += 1) {
     const x = rand() * width;
     const y = height * (0.25 + rand() * 0.5);
-    const rx = 60 + rand() * 140;
+    const rx = (60 + rand() * 140) * scale;
     const squash = 0.5 + rand() * 0.4;
     const gradient = ctx.createRadialGradient(x, y, 0, x, y, rx);
     gradient.addColorStop(0, "rgba(92, 88, 96, 0.44)");
@@ -98,10 +100,10 @@ function paintSurface(): HTMLCanvasElement {
     ctx.restore();
   }
 
-  for (let i = 0; i < 220; i += 1) {
+  for (let i = 0; i < craterCount; i += 1) {
     const x = rand() * width;
     const y = height * (0.08 + rand() * 0.84);
-    const r = 2 + Math.pow(rand(), 3) * 22;
+    const r = (2 + Math.pow(rand(), 3) * 22) * scale;
     const gradient = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, 0, x, y, r);
     gradient.addColorStop(0, "rgba(74, 70, 78, 0.32)");
     gradient.addColorStop(0.75, "rgba(88, 84, 92, 0.13)");
@@ -345,8 +347,6 @@ export async function createPhantomMoon(
           degraded = true;
           slowFrames = 0;
           resizeNow();
-        } else {
-          fail();
         }
       }
     } else {
@@ -380,16 +380,17 @@ export async function createPhantomMoon(
     camera.position.set(0, 0, START_DISTANCE);
     camera.lookAt(0, 0, 0);
 
-    const surface = new THREE.CanvasTexture(paintSurface());
+    const compact = window.innerWidth < 768;
+    const surface = new THREE.CanvasTexture(paintSurface(compact));
     surface.colorSpace = THREE.SRGBColorSpace;
     surface.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     const haloTexture = new THREE.CanvasTexture(paintHalo());
     haloTexture.colorSpace = THREE.SRGBColorSpace;
     textures.push(surface, haloTexture);
 
-    const sphere = new THREE.SphereGeometry(1, 128, 96);
+    const sphere = new THREE.SphereGeometry(1, compact ? 64 : 128, compact ? 48 : 96);
     deform(sphere);
-    const shell = new THREE.SphereGeometry(1.14, 64, 48);
+    const shell = new THREE.SphereGeometry(1.14, compact ? 36 : 64, compact ? 28 : 48);
     const plane = new THREE.PlaneGeometry(4.4, 4.4);
     geometries.push(sphere, shell, plane);
 

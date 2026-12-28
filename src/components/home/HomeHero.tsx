@@ -27,31 +27,31 @@ export function HomeHero() {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
       const q = gsap.utils.selector(el);
-      const split = SplitText.create(q("[data-word]"), { type: "chars" });
+      const split = SplitText.create(q("[data-word]"), { type: "chars", aria: "none" });
 
       gsap.set(split.chars, { yPercent: 68, opacity: 0, rotateX: -24 });
       gsap.set(q("[data-logo]"), { scale: 0.68, opacity: 0, y: 16 });
-      gsap.set(q("[data-script]"), { clipPath: "inset(0 100% 0 0)" });
+      gsap.set(q("[data-script]"), { opacity: 0, y: 14 });
       gsap.set(q("[data-swash]"), { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.set(q("[data-in]"), { opacity: 0, y: 20 });
       gsap.set(q("[data-art]"), { opacity: 0, scale: 1.06 });
 
       tl.current = gsap
         .timeline({ paused: true, defaults: { ease: "expo.out" } })
-        .to(q("[data-art]"), { opacity: 1, scale: 1, duration: 1.15, ease: "power2.out" }, 0)
-        .to(q("[data-logo]"), { scale: 1, opacity: 1, y: 0, duration: 0.9 }, 0.08)
+        .to(q("[data-art]"), { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, 0)
+        .to(q("[data-logo]"), { scale: 1, opacity: 1, y: 0, duration: 0.75 }, 0.04)
         .to(
           split.chars,
-          { yPercent: 0, opacity: 1, rotateX: 0, duration: 0.88, stagger: 0.028 },
-          0.16,
+          { yPercent: 0, opacity: 1, rotateX: 0, duration: 0.72, stagger: 0.022 },
+          0.1,
         )
         .to(
           q("[data-script]"),
-          { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "power2.inOut" },
-          0.4,
+          { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" },
+          0.24,
         )
-        .to(q("[data-swash]"), { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" }, 0.8)
-        .to(q("[data-in]"), { opacity: 1, y: 0, duration: 0.72, stagger: 0.05 }, 0.36);
+        .to(q("[data-swash]"), { strokeDashoffset: 0, duration: 0.48, ease: "power2.inOut" }, 0.56)
+        .to(q("[data-in]"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.04 }, 0.24);
 
       // Connected multi-layer scroll exit into `01 — The name` (`theseif.com` hero-overlap feel)
       gsap

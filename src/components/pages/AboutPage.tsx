@@ -250,7 +250,7 @@ function PhantomCode() {
               key={n}
               data-code
               className={`border-t border-white/12 py-10 transition-opacity duration-500 lg:min-h-[52vh] lg:py-16 ${
-                active === i ? "opacity-100" : "lg:opacity-30"
+                active === i ? "opacity-100" : "lg:opacity-65"
               }`}
             >
               <div className="flex items-baseline gap-5">
@@ -305,7 +305,7 @@ function Milestones() {
           );
           tl.fromTo(
             m.querySelector("[data-mbody]"),
-            { opacity: 0.25, y: 20 },
+            { opacity: 0.65, y: 20 },
             { opacity: 1, y: 0, duration: 0.12 },
             (i / all.length) * 0.95,
           );
@@ -385,10 +385,10 @@ function MarkBook() {
         { clipPath: "inset(100% 0 0 0 round 22px)" },
         {
           clipPath: "inset(0% 0 0 0 round 22px)",
-          duration: 1.15,
-          ease: "expo.inOut",
-          stagger: 0.08,
-          scrollTrigger: { trigger: el.querySelector("[data-sws]"), start: "top 86%", once: true },
+          duration: 0.72,
+          ease: "expo.out",
+          stagger: 0.05,
+          scrollTrigger: { trigger: el.querySelector("[data-sws]"), start: "top 96%", once: true },
         },
       );
       gsap.fromTo(

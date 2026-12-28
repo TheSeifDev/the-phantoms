@@ -270,7 +270,7 @@ export function WorkPage() {
                   className="chip gap-2"
                 >
                   <span>{FILTER_LABELS[f]}</span>
-                  <span className="mono text-[0.58rem] opacity-60">
+                  <span className="mono text-[0.58rem] opacity-85">
                     {String(counts[f]).padStart(2, "0")}
                   </span>
                 </button>

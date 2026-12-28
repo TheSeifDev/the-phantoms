@@ -101,8 +101,8 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
         )
         .fromTo(
           q("[data-f-bio]"),
-          { y: 54, opacity: 0.15 },
-          { y: 0, opacity: 1, ease: "power2.out" },
+          { y: 42, scale: 0.98 },
+          { y: 0, scale: 1, ease: "power2.out" },
           0.08,
         );
 

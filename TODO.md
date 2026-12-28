@@ -27,4 +27,4 @@
 - [x] Unify `/about` with Manifesto + group photo, Phantom Code, Milestones, clean MarkBook (zero `<Orbit>` on logo, 5-swatch grid), `#team` roster (`TeamWall` linking to `/team/[slug]`), `#memories`, and Why Clients
 - [x] Expand `/contact` form project types to full studio scope and verify `/api/contact` Neon Postgres + Resend delivery + `.env.example`
 - [x] Prune dead legacy v1/v2 components containing old blue tokens; achieve 0 TypeScript errors and 0 ESLint errors/warnings
-- [ ] Live production QA: Playwright across all routes + redirects + 1440px/360px + dark/light + reduced-motion + Lighthouse mobile audit
+- [x] Live production QA: Playwright across all routes + redirects + 1440px/360px + dark/light + reduced-motion + Lighthouse mobile audit

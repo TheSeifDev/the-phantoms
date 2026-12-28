@@ -37,15 +37,15 @@ const script = Mrs_Saint_Delafield({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Phantoms — Software & Hardware Studio",
+    default: "Phantoms — Multidisciplinary Engineering Studio",
     template: "%s — Phantoms",
   },
   description: site.description,
   openGraph: {
-    title: "Phantoms — Software & Hardware Studio · Alexandria",
+    title: "Phantoms — Multidisciplinary Engineering Studio · Alexandria",
     description: site.description,
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Phantoms — Software & Hardware Studio" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Phantoms — Multidisciplinary Engineering Studio" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   icons: {

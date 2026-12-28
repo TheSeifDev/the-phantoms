@@ -201,6 +201,7 @@ export function HomePoint() {
 
   const moonStateRef = useRef<MoonState>({ rise: 1, exit: 0 });
   const moonHandleRef = useRef<PhantomMoonHandle | null>(null);
+  const moonBootRef = useRef<(() => void) | null>(null);
   const userLockedRef = useRef(false);
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -266,6 +267,9 @@ export function HomePoint() {
             moonStateRef.current = { rise: moon.rise, exit: moon.exit };
             el.dataset.moonRise = moon.rise.toFixed(4);
             el.dataset.moonExit = moon.exit.toFixed(4);
+            if (moon.rise > 0.001) {
+              moonBootRef.current?.();
+            }
             moonHandleRef.current?.setState(moonStateRef.current);
           };
           publishMoon();
@@ -290,6 +294,9 @@ export function HomePoint() {
               scrub: 0.55,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              onEnter: () => {
+                moonBootRef.current?.();
+              },
               onUpdate: (self) => {
                 if (!userLockedRef.current && self.progress >= 0.44 && self.progress <= 0.8) {
                   const norm = (self.progress - 0.44) / (0.8 - 0.44);
@@ -556,10 +563,11 @@ export function HomePoint() {
             className="pointer-events-auto will-change-transform lg:col-span-4 lg:mt-14"
           >
             <div className="flex items-center gap-3">
-              <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-red">
+              <span className="h-1.5 w-1.5 rounded-full bg-red" />
+              <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-[#F4F4F6]">
                 01
               </span>
-              <span className="mono text-[0.64rem] uppercase tracking-[0.22em] text-[#8B8B93]">
+              <span className="mono text-[0.64rem] uppercase tracking-[0.22em] text-[#a8a8b2]">
                 The System · {active.label}
               </span>
             </div>
@@ -580,12 +588,12 @@ export function HomePoint() {
                     className="flex flex-col gap-1 rounded-[var(--r-sm)] border border-white/10 bg-white/[0.03] px-3.5 py-2.5 backdrop-blur-sm transition-colors duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                   >
                     <div className="flex shrink-0 items-center gap-2.5">
-                      <span className="mono text-[0.58rem] text-red">0{i + 1}</span>
+                      <span className="mono text-[0.58rem] text-[#F4F4F6]/65">0{i + 1}</span>
                       <span className="text-[0.8rem] font-semibold text-[#F4F4F6]">
                         {layer.role}
                       </span>
                     </div>
-                    <span className="mono text-[0.62rem] tracking-[0.04em] text-[#8B8B93] sm:text-right">
+                    <span className="mono text-[0.62rem] tracking-[0.04em] text-[#a8a8b2] sm:text-right">
                       {layer.tech}
                     </span>
                   </div>
@@ -604,6 +612,7 @@ export function HomePoint() {
               <BloodMoon3D
                 moonStateRef={moonStateRef}
                 handleRef={moonHandleRef}
+                bootRef={moonBootRef}
                 className="h-full w-full"
               />
             </div>
@@ -611,11 +620,11 @@ export function HomePoint() {
             {/* Vertical Shutter Slit revealing the 8-Layer Phantom Mark in front of the 3D Moon */}
             <div
               data-slit
-              className="relative z-10 grid h-[clamp(14rem,23vw,18.5rem)] w-[clamp(14rem,23vw,18.5rem)] place-items-center will-change-transform"
+              className="relative z-10 grid h-[clamp(18.5rem,30vw,24.5rem)] w-[clamp(18.5rem,30vw,24.5rem)] place-items-center will-change-transform"
             >
               <div
                 data-mark-wrap
-                className="h-[78%] w-[78%] translate-y-2 will-change-transform"
+                className="h-[58%] w-[58%] translate-y-1 will-change-transform"
               >
                 <PhantomMark
                   decorative
@@ -631,10 +640,11 @@ export function HomePoint() {
             className="pointer-events-auto will-change-transform lg:col-span-4 lg:mt-16 lg:pl-6"
           >
             <div className="flex items-center gap-3">
-              <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-red">
+              <span className="h-1.5 w-1.5 rounded-full bg-red" />
+              <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-[#F4F4F6]">
                 02
               </span>
-              <span className="mono text-[0.64rem] uppercase tracking-[0.22em] text-[#8B8B93]">
+              <span className="mono text-[0.64rem] uppercase tracking-[0.22em] text-[#a8a8b2]">
                 The Craft · Live Blueprint
               </span>
             </div>

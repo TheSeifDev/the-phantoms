@@ -13,7 +13,8 @@ export function Preloader() {
 
   useEffect(() => {
     const seen = sessionStorage.getItem("ph-seen");
-    if (pathname !== "/" || seen || prefersReducedMotion()) {
+    const isMobile = window.innerWidth < 768;
+    if (pathname !== "/" || seen || isMobile || prefersReducedMotion()) {
       sessionStorage.setItem("ph-seen", "1");
       signalReady();
       const id = window.requestAnimationFrame(() => setDone(true));
@@ -96,7 +97,7 @@ export function Preloader() {
         </div>
       </div>
       <div className="wrap mono absolute inset-x-0 bottom-6 flex items-end justify-between text-[0.64rem] uppercase tracking-[0.2em] text-[#8B8B93]">
-        <span>Alexandria · Software &amp; Hardware</span>
+        <span>Alexandria · Multidisciplinary Engineering</span>
         <span className="font-display text-3xl font-extrabold tracking-[-0.04em] text-[#F4F4F6]">
           <span data-num>000</span>
           <span className="text-[#E10D0D]">%</span>
