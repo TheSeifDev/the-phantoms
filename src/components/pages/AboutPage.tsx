@@ -54,7 +54,7 @@ function Manifesto({ groupPhoto }: { groupPhoto?: string | null }) {
   );
 
   return (
-    <section ref={root} className="sec-pad relative">
+    <section ref={root} className="sec-pad relative pt-[clamp(2.5rem,5vw,4rem)]">
       <div className="wrap grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <div className="flex items-center gap-4">

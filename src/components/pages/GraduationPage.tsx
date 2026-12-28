@@ -75,17 +75,20 @@ export function GraduationPage() {
   return (
     <div className="bg-bg text-fg">
       {/* ───────── 1. INTERACTIVE LIVE IMPORTED VIEW HUB ("استوراد VIEW") ───────── */}
-      <section id="live-showcase" data-section="Live Showcase" className="border-y border-line bg-surface py-16 sm:py-24">
+      <section id="live-showcase" data-section="Live Showcase" className="border-b border-line bg-bg pb-16 pt-28 sm:pb-24 sm:pt-32">
         <div className="wrap">
           {/* Header + Flagship Switcher */}
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <span className="label">Interactive Live Views</span>
-              <h2 className="font-display tight mt-4 text-[clamp(2.2rem,5vw,4.4rem)] font-extrabold">
-                Inspect both builds <span className="slant text-red">live.</span>
-              </h2>
-              <p className="ar mt-2 text-base font-semibold text-muted">
-                استعراض مباشر للنسخة الفعلية من رفيق ومحاكي OMNI التفاعلي ثلاثي الأبعاد.
+              <div className="flex items-center gap-3">
+                <span className="mono text-[0.64rem] text-muted">P/03</span>
+                <span className="label">Graduation projects / 02</span>
+              </div>
+              <h1 className="font-display tight mt-3.5 text-[clamp(2.35rem,5.2vw,4.35rem)] font-extrabold tracking-[-0.045em]">
+                Two builds. <span className="slant text-red">One</span> standard.
+              </h1>
+              <p className="ar mt-2 text-base font-semibold text-fg/80">
+                مشاريع تخرج بمستوى إنتاج حقيقي — استعراض مباشر لـ RAFIQ ومحاكي OMNI ثلاثي الأبعاد.
               </p>
             </div>
 
