@@ -12,13 +12,13 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { prefersReducedMotion } from "@/lib/gsap";
-import { hexWave } from "@/lib/hexwave";
+import { fieldSweep } from "@/lib/fieldTransition";
 
 type Ctx = { go: (href: string) => void };
 const TransitionContext = createContext<Ctx>({ go: () => {} });
 export const usePageTransition = () => useContext(TransitionContext);
 
-/** Same hexagon-block wave as the theme switch: floods from the top-centre, swaps the route underneath, dissolves. */
+/** Hero-backdrop page veil: crimson bloom + dot matrix fade in, the route swaps, then the field dissolves. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -40,10 +40,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         router.push(href);
         return;
       }
-      const bg = getComputedStyle(document.body).backgroundColor || "#050505";
-      hexWave({
-        origin: { x: window.innerWidth / 2, y: 0 },
-        cover: bg,
+      fieldSweep({
         onCovered: () => router.push(href),
         ready: () => new Promise<void>((res) => (resolver.current = res)),
       });
