@@ -70,7 +70,7 @@ function Polaroid({ frame, onOpen }: { frame: Frame; onOpen: (index: number) => 
         )}
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 px-1">
-        <span className="serif-i text-[0.98rem] leading-none sm:text-[1.15rem]">{CAPTIONS[frame.index]}</span>
+        <span className="serif-i whitespace-nowrap text-[0.88rem] leading-none sm:text-[1.15rem]">{CAPTIONS[frame.index]}</span>
         <span className="mono text-[0.48rem] uppercase tracking-[0.15em] text-[#050505]/45">PH / 0{frame.index + 1}</span>
       </div>
       {frame.index === 2 && (
