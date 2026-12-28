@@ -9,7 +9,17 @@ const CAPTIONS = ["Night shift", "First demo", "RAFIQ v0.1", "Hackathon", "Team 
 const DATES = ["NOV 2025", "DEC 2025", "JAN 2026", "FEB 2026", "MAR 2026", "APR 2026"];
 const ROT = [-6.5, 3.8, -2.2, 5.4, -3.6, 2.8];
 
-export function HomeMemories({ photos }: { photos: string[] }) {
+export function HomeMemories({
+  photos,
+  index = "04",
+  showCta = true,
+  border = true,
+}: {
+  photos: string[];
+  index?: string;
+  showCta?: boolean;
+  border?: boolean;
+}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -71,13 +81,13 @@ export function HomeMemories({ photos }: { photos: string[] }) {
       ref={root}
       id="memories"
       data-section="Memories"
-      className="relative overflow-hidden border-t border-line sec-pad"
+      className={`relative scroll-mt-24 overflow-hidden sec-pad ${border ? "border-t border-line" : ""}`}
     >
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div data-m className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-muted">04</span>
+              <span className="mono text-[0.7rem] text-muted">{index}</span>
               <span className="label">Memories</span>
             </div>
             <h2
@@ -87,19 +97,24 @@ export function HomeMemories({ photos }: { photos: string[] }) {
               The frames between <span className="slant text-red">releases.</span>
             </h2>
           </div>
-          <div data-m className="flex items-end justify-between gap-6 lg:col-span-5">
+          <div
+            data-m
+            className={`flex items-end gap-6 lg:col-span-5 ${showCta ? "justify-between" : "lg:justify-end"}`}
+          >
             <p className="script text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
               Same vision, bigger impact.
             </p>
-            <TLink
-              href="/about#memories"
-              className="inline-flex shrink-0 items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.14em]"
-            >
-              <span className="roll" data-text="Open album">
-                <span>Open album</span>
-              </span>
-              <ArrowUpRight size={15} className="text-red" />
-            </TLink>
+            {showCta && (
+              <TLink
+                href="/about#memories"
+                className="inline-flex shrink-0 items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.14em]"
+              >
+                <span className="roll" data-text="Open album">
+                  <span>Open album</span>
+                </span>
+                <ArrowUpRight size={15} className="text-red" />
+              </TLink>
+            )}
           </div>
         </div>
 

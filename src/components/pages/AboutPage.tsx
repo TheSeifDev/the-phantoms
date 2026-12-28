@@ -1,13 +1,11 @@
 "use client";
-import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { TLink } from "@/components/layout/PageTransition";
-import { Logo } from "@/components/ui/Brand";
 import { WordScrub } from "@/components/ui";
-import { Caption, Kanji, Orbit, SectionHead } from "@/components/kit";
-import { FounderSpotlight, TeamWall } from "@/components/sections/TeamWall";
-import { Memories } from "@/components/sections/Memories";
+import { Caption, SectionHead } from "@/components/kit";
+import { FounderSpotlight } from "@/components/sections/TeamWall";
+import { LegacyRoster } from "@/components/sections/LegacyRoster";
+import { HomeMemories } from "@/components/home/HomeMemories";
 
 const milestones = [
   [
@@ -35,59 +33,6 @@ const milestones = [
     "35 engineers, one standard",
     "Six tracks spanning software, AI, hardware, security and design working under one promise: make the hard parts dependable.",
   ],
-];
-
-const code = [
-  [
-    "01",
-    "Quietly obsessive",
-    "We do the deep work backstage so the product can feel effortless in public.",
-    "静",
-  ],
-  [
-    "02",
-    "Own the whole stack",
-    "One team carries the interface, the API, the model, the firmware and the security boundary.",
-    "全",
-  ],
-  [
-    "03",
-    "Honest by default",
-    "Scope stays visible. Trade-offs get named. Promises stay small and real.",
-    "誠",
-  ],
-  [
-    "04",
-    "Alexandria-made, world-ready",
-    "Rooted in Alexandria, built with the standards and ambition to travel anywhere.",
-    "港",
-  ],
-];
-
-const notes = [
-  [
-    "A",
-    "A face, not a facade",
-    "The layered mask keeps the team slightly out of frame. The product, the people using it and the result come first.",
-  ],
-  [
-    "B",
-    "A flash of red",
-    "Phantom Red (#E10D0D) is the moment an idea stops being theoretical. Signal and action — never background noise.",
-  ],
-  [
-    "C",
-    "Eight engineered planes",
-    "Every bevel in the mark is a clean geometric plane: dark obsidian depth, deep crimson structure, and a focused center.",
-  ],
-];
-
-const colors = [
-  ["#E10D0D", "Phantom Red", "Action, signal, and pulse."],
-  ["#7A0606", "Deep Red", "Structural depth inside the mark."],
-  ["#050505", "Ink", "Primary dark ground for focused work."],
-  ["#F4F4F6", "Bone", "Primary light ground and crisp text."],
-  ["#8B8B93", "Ash", "Secondary technical metadata."],
 ];
 
 const reasons = [
@@ -181,95 +126,6 @@ function Manifesto({ groupPhoto }: { groupPhoto?: string | null }) {
   );
 }
 
-/* ───────── 02. Phantom Code: sticky stack that lights up ───────── */
-function PhantomCode() {
-  const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-  useGSAP(
-    () => {
-      const el = root.current;
-      if (!el) return;
-      const items = gsap.utils.toArray<HTMLElement>("[data-code]", el);
-      items.forEach((it, i) => {
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: it,
-            start: "top 62%",
-            end: "bottom 62%",
-            onToggle: (s) => s.isActive && setActive(i),
-          },
-        });
-      });
-      if (prefersReducedMotion()) return;
-      gsap.to("[data-code-glyph]", {
-        rotate: 90,
-        ease: "none",
-        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-      });
-    },
-    { scope: root },
-  );
-
-  return (
-    <section ref={root} className="ink relative text-[#F4F4F6]">
-      <div className="wrap grid gap-10 py-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-[#F4F4F6]/55">02</span>
-              <span className="label">The Phantom code</span>
-            </div>
-            <h2 className="font-display tight mt-6 text-[clamp(2.6rem,5.4vw,5.4rem)] font-extrabold">
-              Four rules we <span className="slant text-red">don&apos;t</span> bend.
-            </h2>
-            <div className="relative mt-12 hidden aspect-square w-[min(80%,20rem)] lg:block">
-              <div data-code-glyph className="absolute inset-0 text-[#F4F4F6]">
-                <Orbit className="h-full w-full" />
-              </div>
-              <div className="absolute inset-0 grid place-items-center">
-                {code.map(([n, , , jp], i) => (
-                  <span
-                    key={n}
-                    className={`jp absolute text-[clamp(4rem,7vw,6rem)] transition-all duration-700 [transition-timing-function:var(--ease)] ${
-                      active === i ? "scale-100 opacity-100" : "scale-75 opacity-0"
-                    }`}
-                  >
-                    {jp}
-                  </span>
-                ))}
-              </div>
-              <span className="mono absolute -bottom-8 left-0 text-[0.62rem] uppercase tracking-[0.18em] text-[#F4F4F6]/45">
-                Rule {code[active][0]} / 04
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          {code.map(([n, t, d], i) => (
-            <article
-              key={n}
-              data-code
-              className={`border-t border-white/12 py-10 transition-opacity duration-500 lg:min-h-[52vh] lg:py-16 ${
-                active === i ? "opacity-100" : "lg:opacity-65"
-              }`}
-            >
-              <div className="flex items-baseline gap-5">
-                <span className="mono text-[0.7rem] text-[#F4F4F6]/55">{n}</span>
-                <h3 className="font-display text-[clamp(1.9rem,3.4vw,3.2rem)] font-extrabold tracking-[-0.045em]">
-                  {t}
-                </h3>
-              </div>
-              <p className="mt-5 max-w-md pl-10 text-[1.05rem] leading-relaxed text-[#F4F4F6]/65">
-                {d}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ───────── 03. Milestones: pinned horizontal timeline ───────── */
 function Milestones() {
   const root = useRef<HTMLElement>(null);
@@ -321,7 +177,7 @@ function Milestones() {
       <div className="flex min-h-[100svh] flex-col justify-center py-20">
         <div className="wrap">
           <SectionHead
-            index="03"
+            index="02"
             label="Milestones"
             title={
               <>
@@ -361,123 +217,6 @@ function Milestones() {
   );
 }
 
-/* ───────── 04. Mark book (clean, zero Orbit ring on logo, 5-swatch grid) ───────── */
-function MarkBook() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      const el = root.current;
-      if (!el || prefersReducedMotion()) return;
-      gsap.fromTo(
-        el.querySelectorAll("[data-note]"),
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.1,
-          scrollTrigger: { trigger: el, start: "top 70%", once: true },
-        },
-      );
-      gsap.fromTo(
-        el.querySelectorAll("[data-sw]"),
-        { clipPath: "inset(100% 0 0 0 round 22px)" },
-        {
-          clipPath: "inset(0% 0 0 0 round 22px)",
-          duration: 0.72,
-          ease: "expo.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: el.querySelector("[data-sws]"), start: "top 96%", once: true },
-        },
-      );
-      gsap.fromTo(
-        "[data-mark]",
-        { y: 24, scale: 0.88 },
-        {
-          y: 0,
-          scale: 1,
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "center center", scrub: true },
-        },
-      );
-    },
-    { scope: root },
-  );
-
-  return (
-    <section ref={root} className="sec-pad">
-      <div className="wrap">
-        <SectionHead
-          index="04"
-          label="Mark book"
-          title={
-            <>
-              Why it <span className="slant text-red">looks</span> like this.
-            </>
-          }
-          aside={
-            <TLink
-              href="/brand"
-              className="mono inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-fg transition hover:text-red"
-            >
-              Inspect full brand kit <ArrowUpRight size={14} className="text-red" />
-            </TLink>
-          }
-        />
-        <div className="mt-14 grid gap-3 lg:grid-cols-12">
-          <div className="ink relative grid min-h-[24rem] place-items-center overflow-hidden rounded-[var(--r-lg)] border border-white/10 p-10 lg:col-span-5 lg:row-span-3">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(62% 58% at 50% 48%, rgba(225,13,13,0.22), rgba(122,6,6,0.08) 48%, transparent 76%)",
-              }}
-            />
-            <div data-mark className="relative z-10 flex flex-col items-center">
-              <Logo size={220} decorative className="drop-shadow-[0_24px_50px_rgba(225,13,13,0.28)]" />
-            </div>
-            <Kanji className="absolute right-6 top-6 text-[1.4rem] text-[#F4F4F6]/25">幽霊</Kanji>
-          </div>
-          {notes.map(([k, t, d]) => (
-            <article key={k} data-note className="card flex gap-6 p-7 sm:p-8 lg:col-span-7">
-              <span className="font-display slant text-[3rem] font-extrabold leading-none text-red">
-                {k}
-              </span>
-              <div>
-                <h3 className="font-display text-[1.6rem] font-extrabold tracking-[-0.04em]">{t}</h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-muted">{d}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div data-sws className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {colors.map(([c, t, l]) => (
-            <div
-              key={c}
-              data-sw
-              className="relative flex min-h-[11rem] flex-col justify-between rounded-[var(--r)] border border-line p-5"
-              style={{
-                background: c,
-                color: c === "#F4F4F6" || c === "#8B8B93" ? "#050505" : "#F4F4F6",
-              }}
-            >
-              <span className="mono text-[0.64rem] uppercase tracking-[0.18em] opacity-75">{c}</span>
-              <div>
-                <div className="font-display text-[1.45rem] font-extrabold tracking-[-0.04em]">
-                  {t}
-                </div>
-                <div className="mt-1 text-xs leading-snug opacity-75">{l}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ───────── 05. Team (#team) — unified into About ───────── */
 function TeamSection({ photos }: { photos: Record<string, string> }) {
   return (
@@ -488,7 +227,7 @@ function TeamSection({ photos }: { photos: Record<string, string> }) {
     >
       <div className="wrap">
         <SectionHead
-          index="05"
+          index="03"
           label="The team"
           title={
             <>
@@ -504,7 +243,7 @@ function TeamSection({ photos }: { photos: Record<string, string> }) {
         <div className="mt-12">
           <FounderSpotlight photos={photos} />
         </div>
-        <TeamWall photos={photos} mode="roster" />
+        <LegacyRoster photos={photos} />
       </div>
     </section>
   );
@@ -537,7 +276,7 @@ function WhyClients() {
     <section ref={root} className="sec-pad pt-0">
       <div className="wrap">
         <SectionHead
-          index="07"
+          index="05"
           label="Why clients stay"
           title={
             <>
@@ -585,13 +324,9 @@ export function AboutPage({
   return (
     <>
       <Manifesto groupPhoto={groupPhoto} />
-      <PhantomCode />
       <Milestones />
-      <MarkBook />
       <TeamSection photos={photos} />
-      <div className="border-t border-line pt-12">
-        <Memories photos={memories} full heading index="06" />
-      </div>
+      <HomeMemories photos={memories.slice(0, 6)} index="04" showCta={false} border={false} />
       <WhyClients />
     </>
   );

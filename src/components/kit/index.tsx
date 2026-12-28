@@ -111,7 +111,7 @@ export function Scramble({ text, className = "" }: { text: string; className?: s
     };
   }, [text]);
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className}>
       {text}
     </span>
   );
