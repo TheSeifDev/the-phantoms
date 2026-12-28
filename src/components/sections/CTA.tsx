@@ -68,7 +68,7 @@ export function CTA() {
       className="relative py-[clamp(3.5rem,7vw,6.5rem)]"
     >
       <div className="wrap">
-        <div className="ink relative overflow-hidden rounded-[var(--r-lg)] border border-white/12 bg-[#0a0a0d] px-6 py-[clamp(4rem,8vw,6.5rem)] sm:px-12 lg:px-16">
+        <div className="relative py-[clamp(2rem,4vw,3.5rem)]">
           <div className="relative z-10 grid gap-12 [perspective:1100px] lg:grid-cols-12 lg:items-end">
             {/* Left: Clean cinematic masked heading & CTAs */}
             <div className="min-w-0 lg:col-span-7">
