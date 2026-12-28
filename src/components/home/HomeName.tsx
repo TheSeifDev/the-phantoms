@@ -57,7 +57,7 @@ export function HomeName() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4">
-              <span className="mono text-[0.7rem] text-muted">01</span>
+              <span className="mono text-[0.7rem] text-muted">02</span>
               <span className="label">The name</span>
             </div>
             <Reveal as="h2" className="font-display tight mt-7 text-[clamp(3.2rem,8.4vw,8.6rem)] font-extrabold">

@@ -12,10 +12,10 @@
 - [x] Verify build + live preview and stop for approval
 
 ## Stage 2 — Hero (R3F Exploding Device) & First Service Demo
-- [ ] Install `@react-three/fiber` / `@react-three/drei` (React 19 compatible) or clean R3F setup
-- [ ] Build Hero: layered SVG mask + real-time 3D smart device exploding on scroll into screen, software, AI chip, sensors, and board
-- [ ] Build first working interactive Service Demo on Home
-- [ ] Verify 360px / 1440px + dark / light + reduced-motion and stop for approval
+- [x] Install `@react-three/fiber` / `@react-three/drei` (React 19 compatible)
+- [x] Build clean, clutter-free centered Hero: cursor-tracking layered SVG mask (`mountGaze`) + real-time 3D smart device exploding on scroll into screen, software, AI chip, sensors, and board
+- [x] Build first working interactive Service Demo (`01 — Software`) on Home
+- [x] Verify 360px / 1440px + dark / light + reduced-motion and stop for approval
 
 ## Stage 3 — Full Site Map, Remaining Sections, Demos & QA
 - [ ] Connected scroll transitions between sections (donor motion language, no visible line, no scroll hijacking)

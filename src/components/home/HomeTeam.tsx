@@ -84,7 +84,7 @@ export function HomeTeam({ photos }: { photos: Record<string, string> }) {
     <section ref={root} id="team" data-section="Team" className="relative overflow-hidden sec-pad">
       <div className="wrap">
         <SectionHead
-          index="02"
+          index="03"
           label="The team"
           title={
             <>
