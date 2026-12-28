@@ -40,13 +40,32 @@ export function Footer() {
                   PHANTOMS
                 </div>
                 <div className="mono text-[0.62rem] uppercase tracking-[0.18em] text-[#8B8B93]">
-                  Software &amp; Hardware Studio · Alexandria
+                  Software · Hardware · AI · Systems · Security · Tools
                 </div>
               </div>
             </div>
             <h3 className="font-display tight mt-8 max-w-[14ch] text-[clamp(2rem,3.6vw,3.2rem)] font-extrabold text-[#F4F4F6]">
               Let&apos;s build something <span className="slant text-red">worth</span> shipping.
             </h3>
+            <div className="relative mt-3 inline-block">
+              <div className="script text-[clamp(1.7rem,3vw,2.45rem)] leading-[1.2] text-[#F4F4F6]/90">
+                Design from the shadow
+              </div>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 14"
+                preserveAspectRatio="none"
+                className="absolute -bottom-1 left-[2%] h-2.5 w-[94%] overflow-visible"
+              >
+                <path
+                  d="M2 9 C 70 3, 150 2, 298 7"
+                  fill="none"
+                  stroke="var(--red)"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
             <FooterForm />
             <p className="ar mt-4 text-base font-medium text-[#8B8B93]" dir="rtl">
               من خلف الشاشة إلى أرض الواقع
@@ -106,7 +125,7 @@ export function Footer() {
         </div>
         <div className="mono flex flex-col items-center justify-between gap-3 border-t border-white/12 py-5 text-[0.64rem] uppercase tracking-[0.16em] text-[#8B8B93] sm:flex-row">
           <span>© {new Date().getFullYear()} Phantoms · All rights reserved</span>
-          <span className="normal-case tracking-[0.04em]">Built in the shadows. Felt everywhere.</span>
+          <span className="normal-case tracking-[0.04em]">Design from the shadow · Built in Alexandria</span>
           <BackToTop />
         </div>
       </div>

@@ -3,7 +3,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://the-phantoms.vercel.app",
   tagline: "Built in the shadows. Felt everywhere.",
   description:
-    "Phantoms is an Alexandria-based product team building websites, apps and SaaS — and two flagship graduation projects, RAFIQ and OMNI.",
+    "Phantoms is an Alexandria-based engineering studio building software, hardware, AI, web & mobile apps, systems, security architectures, and custom tools.",
   email: "the.phantoms.dev@gmail.com",
   phone: "+20 122 136 9658",
   whatsapp: "https://wa.me/201221369658",
