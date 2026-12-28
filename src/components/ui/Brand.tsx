@@ -54,7 +54,7 @@ export function ThemeToggle() {
         });
         if (!ok) return;
       }}
-      className="grid h-10 w-10 place-items-center rounded-[var(--r)] border border-line bg-surface text-fg transition-colors hover:border-red hover:bg-red hover:text-white"
+      className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-red hover:text-red"
     >
       {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>

@@ -28,8 +28,8 @@ export function Navbar() {
     }
     gsap.fromTo(
       bar.current,
-      { yPercent: -140, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.75, ease: "expo.out", delay: 0.1 },
+      { yPercent: -160, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", delay: 0.2 },
     );
   }, [ready]);
 
@@ -43,10 +43,10 @@ export function Navbar() {
       const show = y < lastY - 2 || y < 320;
       if (bar.current && hide && !hidden) {
         hidden = true;
-        gsap.to(bar.current, { yPercent: -140, duration: 0.45, ease: "expo.out", overwrite: "auto" });
+        gsap.to(bar.current, { yPercent: -140, duration: 0.6, ease: "expo.out", overwrite: "auto" });
       } else if (bar.current && show && hidden) {
         hidden = false;
-        gsap.to(bar.current, { yPercent: 0, duration: 0.45, ease: "expo.out", overwrite: "auto" });
+        gsap.to(bar.current, { yPercent: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
       }
       lastY = y;
     };
@@ -62,7 +62,7 @@ export function Navbar() {
     if (!wrap || !el) return;
     const place = (target?: HTMLElement | null, instant = false) => {
       if (!target) {
-        gsap.to(el, { opacity: 0, duration: 0.25 });
+        gsap.to(el, { opacity: 0, duration: 0.3 });
         return;
       }
       const w = wrap.getBoundingClientRect();
@@ -71,7 +71,7 @@ export function Navbar() {
         x: r.left - w.left,
         width: r.width,
         opacity: 1,
-        duration: instant ? 0 : 0.35,
+        duration: instant ? 0 : 0.5,
         ease: "expo.out",
       });
     };
@@ -102,18 +102,18 @@ export function Navbar() {
       gsap.set(m, { display: "flex" });
       gsap.fromTo(
         m,
-        { clipPath: "inset(0% 0% 100% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.inOut" },
+        { clipPath: "circle(0% at 92% 4%)" },
+        { clipPath: "circle(150% at 92% 4%)", duration: 0.9, ease: "expo.inOut" },
       );
       gsap.fromTo(
         m.querySelectorAll("[data-m]"),
-        { y: 32, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, stagger: 0.045, delay: 0.18, ease: "expo.out" },
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, delay: 0.3, ease: "expo.out" },
       );
     } else {
       gsap.to(m, {
-        clipPath: "inset(0% 0% 100% 0%)",
-        duration: 0.4,
+        clipPath: "circle(0% at 92% 4%)",
+        duration: 0.6,
         ease: "expo.inOut",
         onComplete: () => void gsap.set(m, { display: "none" }),
       });
@@ -129,27 +129,25 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary"
-          className={`site-nav pointer-events-auto flex items-center gap-1 p-1.5 pl-2 transition-colors duration-300 ${
-            scrolled ? "border-line-strong" : "border-line"
+          className={`pill-nav pointer-events-auto flex items-center gap-1 rounded-full p-1.5 pl-2 transition-shadow duration-500 ${
+            scrolled ? "border-line" : "border-transparent"
           }`}
         >
           <TLink
             href="/"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 rounded-[var(--r-sm)] py-1 pl-1 pr-3"
+            className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3"
             data-cursor="HOME"
             aria-label="Phantoms home"
           >
             <Logo size={32} decorative />
-            <span className="font-display slant text-[1rem] font-extrabold tracking-[-0.03em] text-fg">
-              PHANTOMS
-            </span>
+            <span className="font-display slant text-[0.98rem] font-extrabold tracking-[-0.03em]">PHANTOMS</span>
           </TLink>
 
           <div ref={list} className="relative ml-1 hidden items-center lg:flex">
             <span
               ref={ind}
-              className="pointer-events-none absolute inset-y-0 left-0 border-b-2 border-red bg-fg/[0.06]"
+              className="absolute inset-y-0 left-0 rounded-full bg-fg/[0.08]"
               style={{ opacity: 0, width: 0 }}
             />
             {nav.map((n) => (
@@ -157,7 +155,7 @@ export function Navbar() {
                 key={n.href}
                 href={n.href}
                 data-href={n.href}
-                className="relative px-3.5 py-2.5 text-[0.8rem] font-semibold tracking-[0.01em] text-fg/80 transition-colors hover:text-fg"
+                className="relative rounded-full px-4 py-2.5 text-[0.8rem] font-semibold tracking-[0.01em] text-fg/80 transition-colors hover:text-fg"
               >
                 <span className="roll" data-text={n.label}>
                   <span>{n.label}</span>
@@ -171,7 +169,7 @@ export function Navbar() {
               type="button"
               onClick={openCommand}
               aria-label="Open command menu"
-              className="mono flex h-10 items-center gap-1.5 rounded-[var(--r)] border border-line bg-bg px-3 text-[0.7rem] text-muted transition-colors hover:border-fg hover:text-fg"
+              className="mono flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-[0.7rem] text-muted transition-colors hover:border-red hover:text-fg"
             >
               <Command size={13} /> K
             </button>
@@ -180,11 +178,11 @@ export function Navbar() {
               href="/contact"
               data-magnet="0.15"
               data-cursor="TALK"
-              className="group flex h-10 items-center gap-2.5 rounded-[var(--r)] bg-red pl-4 pr-1.5 text-[0.76rem] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-reddeep"
+              className="group flex h-10 items-center gap-2 rounded-full bg-fg pl-5 pr-1.5 text-[0.8rem] font-bold text-bg transition-colors hover:bg-red hover:text-white"
             >
               Start a project
-              <span className="grid h-7 w-7 place-items-center rounded-[var(--r-sm)] bg-black/25 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight size={14} strokeWidth={2.5} />
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-red text-white transition-colors group-hover:bg-white group-hover:text-red">
+                <ArrowUpRight size={14} strokeWidth={2.6} />
               </span>
             </TLink>
           </div>
@@ -195,7 +193,7 @@ export function Navbar() {
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((o) => !o)}
-              className="grid h-10 w-10 place-items-center rounded-[var(--r)] bg-fg text-bg"
+              className="grid h-10 w-10 place-items-center rounded-full bg-fg text-bg"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -207,7 +205,7 @@ export function Navbar() {
       <div
         ref={menu}
         className="fixed inset-0 z-40 hidden flex-col justify-between bg-bg px-6 pb-8 pt-28 lg:hidden"
-        style={{ clipPath: "inset(0% 0% 100% 0%)" }}
+        style={{ clipPath: "circle(0% at 92% 4%)" }}
       >
         <div className="relative flex flex-col">
           {[{ href: "/", label: "Home" }, ...nav].map((n, i) => (
@@ -216,7 +214,7 @@ export function Navbar() {
               href={n.href}
               onClick={() => setOpen(false)}
               data-m
-              className="font-display flex items-baseline gap-4 border-b border-line py-3.5 text-[clamp(2rem,9vw,3.4rem)] font-extrabold tracking-[-0.05em] text-fg"
+              className="font-display flex items-baseline gap-4 border-b border-line py-3.5 text-[clamp(2.2rem,10vw,3.6rem)] font-extrabold tracking-[-0.05em]"
             >
               <span className="mono text-xs font-normal text-muted">0{i + 1}</span>
               {n.label}
@@ -230,9 +228,8 @@ export function Navbar() {
               <ArrowUpRight size={16} />
             </span>
           </TLink>
-          <p className="ar text-center text-base font-semibold text-fg" dir="rtl">
-            من خلف الشاشة إلى أرض الواقع
-          </p>
+          <p className="script text-center text-3xl">Design from the shadow</p>
+          <p className="ar text-center text-lg" dir="rtl">من خلف الشاشة إلى أرض الواقع</p>
           <p className="mono text-center text-xs text-muted">{site.email}</p>
         </div>
       </div>
