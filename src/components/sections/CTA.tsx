@@ -49,21 +49,13 @@ export function CTA() {
     >
       <div className="wrap">
         <div className="ink relative overflow-hidden rounded-[var(--r-lg)] border border-white/12 px-6 py-[clamp(4rem,8vw,6.5rem)] sm:px-12 lg:px-16">
-          {/* Subtle dot grid + crimson ambient glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-35"
-            style={{
-              backgroundImage: "radial-gradient(rgba(244,244,246,0.22) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          />
+          {/* Subtle crimson ambient glow only (dots stay exclusive to Hero) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(52% 60% at 78% 45%, rgba(225,13,13,0.22) 0%, transparent 72%)",
+                "radial-gradient(52% 60% at 78% 45%, rgba(225,13,13,0.2) 0%, transparent 72%)",
             }}
           />
 
