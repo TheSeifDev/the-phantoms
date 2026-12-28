@@ -472,8 +472,8 @@ export function FounderSpotlight({
           data-cursor="ID"
           className="group relative w-full overflow-hidden rounded-[var(--r)] border border-white/[0.10] bg-card text-left transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-red"
         >
-          <div className="grid gap-2 p-2 sm:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]">
-            <div className="relative min-h-[13rem] overflow-hidden rounded-[calc(var(--r)-6px)]">
+          <div className="grid gap-6 p-2 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-10">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--r)-6px)]">
               <MemberVisual
                 member={founder}
                 src={photos[founder.slug]}
@@ -481,7 +481,7 @@ export function FounderSpotlight({
               />
             </div>
 
-            <div className="flex flex-col justify-between gap-6 rounded-[calc(var(--r)-6px)] p-4 sm:p-7">
+            <div className="flex flex-col justify-between gap-8 p-2 sm:py-6 sm:pr-8">
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
