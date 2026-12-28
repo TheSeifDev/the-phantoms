@@ -1,55 +1,49 @@
-# Phantoms — full redesign (v3 "Shadow Atelier")
+# PHANTOMS — Redesign Plan (`redesign` branch)
 
 ## Goal
-Redesign the Home, Team, About, Services and Work pages from scratch so they read as an
-Awwwards-grade startup/team portfolio, use GSAP deliberately, and load noticeably faster.
-Visual reference: the Phantoms LinkedIn poster (concrete + mist + red sun + vertical spaced
-captions + 幽霊 kanji + script signature) and the hooded red/white mark.
+Refactor and upgrade `the-phantoms` into a modern, clearly technical software-and-hardware studio website with a unified, unmistakable brand identity that convinces clients to start a project.
 
-## Design
-Style candidates: (a) Shadow Atelier — concrete paper, ink, phantom red, poster-style
-spaced captions (chosen); (b) Night Terminal — black HUD with mono telemetry (0.06);
-(c) Swiss Kinetic — pure type grid with red blocks (0.04).
+## 1. Brand Identity
+- **Palette:** Phantom Red `#E10D0D`, Deep Red `#7A0606`, Ink `#050505`, Bone `#F4F4F6`, Ash `#8B8B93`.
+- **Purge:** Remove the v4/v4.1 cool blue/sky/cobalt/indigo system completely (`--ice`, `--glow`, blue values in `--red`, frosted `.glass` / `.glass-ice` effects, and hue-shifted images in `public/opt`, `public/art`, and `public/work`).
+- **Themes:** Dark (`#050505`) is default; Light (`#F4F4F6`) is fully designed with balanced surfaces and borders.
+- **Accessibility:** Small text is never red on black. Small copy, indices, and captions on dark surfaces use bone (`#F4F4F6`) or ash (`#8B8B93`).
+- **Geometry:** Sharp, confident architectural shapes (`--r-sm: 2px`, `--r: 4px`, `--r-lg: 6px`) replacing large soft radii and pill chrome.
+- **Mark:** Clean layered SVG (`public/brand/phantom.svg` and `<PhantomLogo />`) rebuilt from `public/brand/logo.png` with distinct semantic layers (`hood`, `ribbon-plume`, `ribbon-mid`, `ribbon-low`, `ribbon-shell`, `mask`, `eyes` [`near` / `far`], `ribbon-crest`). Shown side-by-side with the original on `/brand` and used across nav, loader, footer, favicon, and OG image.
 
-- **Design Movement**: Japanese editorial minimalism meets technical HUD (poster → web).
-- **Core Principles**: one idea per viewport; air over decoration; precise tech detail
-  (indices, coordinates, live clock) as texture; soft radius (20–32px) on every surface.
-- **Color Philosophy**: concrete paper `#efede9` / ink `#0b0b0d` / phantom red `#e3161d`.
-  Red is a signal (sun, rules, active states), never a gradient. Dark theme = ink night.
-- **Layout Paradigm**: asymmetric poster compositions — corner captions, vertical kanji
-  rails, huge slanted wordmark; pinned/stacked/horizontal chapters instead of card grids.
-- **Signature Elements**: vertical caption with a short red rule; thin orbit circle with
-  crosshair around the mark; red sun disc; slanted heavy wordmark; script signature line.
-- **Interaction Philosophy**: things respond to intent — magnetic CTAs, scramble-on-hover
-  labels, image previews that follow the active row, cursor label.
-- **Animation**: GSAP only. Entrance = mask line reveals + stroke draws (expo.out ~1s);
-  scroll = scrub parallax, pinned stacking cards, horizontal chapters (ease none);
-  Flip for filtering. Every effect has a reduced-motion fallback. No idle loops on heavy
-  layers; no WebGL on the five redesigned pages.
-- **Typography System**: Bricolage Grotesque 800 (display, `-0.06em`, slanted accent via
-  skew), Montserrat (body + wide 0.4em spaced caps), IBM Plex Sans Arabic (AR lines),
-  Mrs Saint Delafield (one script signature per page), Noto Serif JP subset (幽霊 etc.).
-- **Brand Essence**: A 35-person product team from Alexandria that builds web, apps and
-  SaaS end-to-end — quiet, precise, ambitious.
-- **Brand Voice**: short, confident, concrete. "Design from the shadow." / "Same vision.
-  Bigger impact."
-- **Wordmark & Logo**: existing hooded mark inside an orbit ring; PHANTOMS set heavy and
-  slanted like the poster.
-- **Signature Brand Color**: Phantom red `#e3161d`.
+## 2. Site Map
+| Route | Purpose |
+|---|---|
+| `/` | Home (8 ordered sections) |
+| `/work`, `/work/[slug]` | Client work archive with type filter (`Products` filter auto-appears only when a product exists) |
+| `/services` | Software, AI, IoT & Hardware, Security, 3D + Process |
+| `/graduation`, `/graduation/rafiq`, `/graduation/omni` | Graduation projects (moved from `/flagship`) |
+| `/about` | About + The Name + Team + Memories |
+| `/team/[slug]` | Member profiles, linked from `/about` |
+| `/contact` | Start a project (real delivery via Neon/Resend) |
+| `/brand` | Brand identity & SVG vs PNG comparison sheet |
 
-## Performance approach
-Measured with `scripts/perf.sh` (Lighthouse mobile, simulated throttling) before/after.
-Remove the fixed animated film-grain overlay and the global backdrop-blur selector, drop
-Three.js from the home page (SVG RAFIQ face + image for OMNI), shorten the preloader, use
-`next/image` with sizes for covers/art, trim font weights.
+- **Redirects:** `/team` → `/about`, `/memories` → `/about`, `/process` → `/services`, `/flagship` → `/graduation`, `/flagship/:path*` → `/graduation/:path*`.
+- **Primary Nav:** Work, Services, Graduation Projects, About, "Start a project".
 
-## Structure
-- `src/app/globals.css` — new tokens + kit classes (caption, orbit, sun, slant, script).
-- `src/components/kit/*` — shared primitives: `Caption`, `Orbit`, `SectionHead`,
-  `Scramble`, `Magnetic`, `Art` image.
-- `src/components/home/*` — Hero, Manifesto, Flagships (stacking), Capabilities,
-  SelectedWork (sticky preview index), Process (horizontal), TeamStrip, Memories, CTA.
-- `src/components/pages/*` — Team, About, Services, Work page bodies.
-- Shared shell: Navbar, Footer, Preloader, PageHero rewritten in the new language.
-- Untouched routes (contact, process, memories, flagship/*, detail pages) keep working and
-  inherit the new tokens/shell.
+## 3. Home Architecture (in order)
+1. **Hero:** Layered SVG mask + real-time 3D smart device (React Three Fiber) exploding on scroll into screen, software, AI chip, sensors, and PCB board. Replaces the blue dot field.
+2. **Graduation Projects:** RAFIQ and OMNI as two full-screen chapters.
+3. **Services:** Software, AI, IoT & Hardware, Security, 3D — each with a compact working interactive demo. Replaces the capabilities accordion.
+4. **Selected Work:** 3 highlighted projects.
+5. **Process:** Concise, unpinned flow.
+6. **Team:** One strong typographic moment linking to `/about`.
+7. **Memories:** Small preview, automatically hidden until real photos exist in `public/memories`.
+8. **Contact CTA.**
+
+- Remove `HomeName` from home (move its concept to `/about`) and remove extra floating chrome (`QuickContact`, `SideIndex`, duplicate back-to-top widgets).
+
+## 4. Motion & Content
+- Connected section transitions adapted from `phantoms-portfolio`: each exit feeds the next entrance with an invisible thread (no drawn connector line).
+- Fast, decisive timing (`junni.co.jp` energy); no blanket fade-up, no scroll hijacking; full `prefers-reduced-motion` support and lighter mobile behavior.
+- Real content from `src/data` only; no invented clients, metrics, or testimonials. English with Arabic RTL accents including `من خلف الشاشة إلى أرض الواقع`.
+
+## 5. Staged Delivery
+1. **Stage 1:** File-by-file audit, docs update, image restoration, brand identity tokens, sharp shapes, layered SVG logo + `/brand` comparison, nav/loader/footer/favicon/OG wiring. Stop & preview.
+2. **Stage 2:** 3D exploding smart device Hero (R3F) + one working interactive Service Demo. Stop & preview.
+3. **Stage 3:** Complete all remaining pages, sections, remaining 4 service demos, redirects, real contact delivery, lint/type/Lighthouse/responsive QA, and final checklist.
