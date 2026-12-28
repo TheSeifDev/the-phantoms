@@ -336,8 +336,8 @@ export function HomePoint() {
             .fromTo(
               slit,
               { clipPath: closed, opacity: 0 },
-              { clipPath: open, opacity: 1, duration: 1.85, ease: "power2.inOut" },
-              2.95,
+              { clipPath: open, opacity: 1, duration: 1.6, ease: "power2.inOut" },
+              3.9,
             )
             .fromTo(
               markWrap,
