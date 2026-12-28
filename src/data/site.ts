@@ -10,7 +10,7 @@ export const site = {
   location: "Alexandria, Egypt",
   coords: "31.2001° N · 29.9187° E",
   github: "https://github.com/ThePhantoms",
-  rafiqUrl: "https://rafiq-tech.vercel.app",
+  rafiqUrl: "https://rafiq.theseif.com",
 };
 
 /** Primary top navigation (paired with the "Start a project" CTA button in Navbar). */
