@@ -55,7 +55,6 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const [cr, cg, cb] = parseRGB(cover);
   const isLight = (cr * 299 + cg * 587 + cb * 114) / 1000 > 128;
-  const baseRgb = isLight ? "5,5,5" : "244,244,246";
   const coverRgb = `${cr},${cg},${cb}`;
 
   const cv = document.createElement("canvas");
@@ -106,36 +105,21 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
     }
   }
 
-  const inSpread = 0.52;
-  const inDotDur = 0.38;
+  const inSpread = 0.32;
+  const inDotDur = 0.24;
   const inTotal = inSpread + inDotDur;
 
-  const outSpread = 0.42;
-  const outDotDur = 0.36;
+  const outSpread = 0.28;
+  const outDotDur = 0.24;
   const outTotal = outSpread + outDotDur;
 
   const feather = Math.max(120, maxD * 0.14);
 
-  // Pre-allocated bucket arrays for batched canvas drawing (4 red alpha bands + 1 base band)
+  // Pre-allocated bucket arrays for batched canvas drawing (4 red alpha bands)
   const redBuckets: number[][] = [[], [], [], []];
   const redAlphas = [0.28, 0.55, 0.82, 1.0];
-  const baseBucket: number[] = [];
 
-  const drawBuckets = (baseAlpha: number) => {
-    if (baseBucket.length) {
-      ctx.fillStyle = `rgba(${baseRgb},${baseAlpha})`;
-      ctx.beginPath();
-      for (let k = 0; k < baseBucket.length; k += 3) {
-        const px = baseBucket[k];
-        const py = baseBucket[k + 1];
-        const pr = baseBucket[k + 2];
-        ctx.moveTo(px + pr, py);
-        ctx.arc(px, py, pr, 0, Math.PI * 2);
-      }
-      ctx.fill();
-      baseBucket.length = 0;
-    }
-
+  const drawBuckets = () => {
     for (let b = 0; b < 4; b++) {
       const arr = redBuckets[b];
       if (!arr.length) continue;
@@ -157,7 +141,7 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
     ctx.clearRect(0, 0, vw, vh);
 
     // 1. Destination cover sweeps right behind the leading red-dot wave front
-    const coverP = Math.max(0, Math.min(1, (t - 0.06) / (inSpread + 0.24)));
+    const coverP = Math.max(0, Math.min(1, (t - 0.04) / (inSpread + 0.14)));
     const outerR = coverP * (maxD + feather * 1.4);
     const innerR = Math.max(0, outerR - feather);
 
@@ -191,43 +175,35 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
     // 3. Literal fine hero dots flooding radially from origin
     for (let i = 0; i < count; i++) {
       const lt = t - nds[i] * inSpread;
-      if (lt <= 0) continue;
+      if (lt <= 0 || lt >= inDotDur) continue;
 
-      if (lt < inDotDur) {
-        const u = lt / inDotDur;
-        if (u < 0.35) {
-          // Leading edge: tiny crisp Phantom Red dot pops in
-          const p = easeOutCubic(u / 0.35);
-          const r = 0.6 + p * 2.15; // up to 2.75px literal dot
-          const bi = Math.min(3, Math.floor(p * 3.99));
-          redBuckets[bi].push(xs[i], ys[i], r);
-        } else {
-          // Trail: bright red dot settles into subtle hero-matrix dot
-          const p = (u - 0.35) / 0.65;
-          const redAlpha = 1 - easeOutCubic(p);
-          const rRed = 2.75 - p * 1.5;
-          if (redAlpha > 0.08) {
-            const bi = Math.min(3, Math.floor(redAlpha * 3.99));
-            redBuckets[bi].push(xs[i], ys[i], rRed);
-          }
-          if (p > 0.25) {
-            baseBucket.push(xs[i], ys[i], 1.15);
-          }
-        }
+      const u = lt / inDotDur;
+      if (u < 0.35) {
+        // Leading edge: tiny crisp Phantom Red dot pops in
+        const p = easeOutCubic(u / 0.35);
+        const r = 0.6 + p * 2.15; // up to 2.75px literal dot
+        const bi = Math.min(3, Math.floor(p * 3.99));
+        redBuckets[bi].push(xs[i], ys[i], r);
       } else {
-        // Settled subtle hero dot on the covered surface
-        baseBucket.push(xs[i], ys[i], 1.15);
+        // Trail: bright red dot fades out cleanly into the solid cover
+        const p = (u - 0.35) / 0.65;
+        const redAlpha = 1 - easeOutCubic(p);
+        const rRed = 2.75 - p * 1.5;
+        if (redAlpha > 0.08) {
+          const bi = Math.min(3, Math.floor(redAlpha * 3.99));
+          redBuckets[bi].push(xs[i], ys[i], rRed);
+        }
       }
     }
 
-    drawBuckets(isLight ? 0.14 : 0.15);
+    drawBuckets();
   };
 
   const renderOut = (t: number) => {
     ctx.clearRect(0, 0, vw, vh);
 
     // 1. Cover dissolves radially outward from origin
-    const coverP = Math.max(0, Math.min(1, (t - 0.03) / (outSpread + 0.24)));
+    const coverP = Math.max(0, Math.min(1, (t - 0.02) / (outSpread + 0.14)));
     const outerR = coverP * (maxD + feather * 1.4);
     const innerR = Math.max(0, outerR - feather);
 
@@ -246,31 +222,26 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
     // 2. Literal fine hero dots spark red along the receding wave edge and shrink to 0
     for (let i = 0; i < count; i++) {
       const lt = t - nds[i] * outSpread;
-      if (lt <= 0) {
-        // Still covered: subtle hero dot
-        baseBucket.push(xs[i], ys[i], 1.15);
-        continue;
-      }
-      if (lt < outDotDur) {
-        const u = lt / outDotDur;
-        if (u < 0.35) {
-          const p = easeOutCubic(u / 0.35);
-          const r = 1.15 + p * 1.45; // flares to 2.6px red dot
-          const bi = Math.min(3, Math.floor((0.35 + p * 0.65) * 3.99));
+      if (lt <= 0 || lt >= outDotDur) continue;
+
+      const u = lt / outDotDur;
+      if (u < 0.35) {
+        const p = easeOutCubic(u / 0.35);
+        const r = 0.6 + p * 2.0; // flares cleanly to 2.6px red dot
+        const bi = Math.min(3, Math.floor(p * 3.99));
+        redBuckets[bi].push(xs[i], ys[i], r);
+      } else {
+        const p = easeInCubic((u - 0.35) / 0.65);
+        const rem = 1 - p;
+        if (rem > 0.06) {
+          const r = 2.6 * rem;
+          const bi = Math.min(3, Math.floor(rem * 3.99));
           redBuckets[bi].push(xs[i], ys[i], r);
-        } else {
-          const p = easeInCubic((u - 0.35) / 0.65);
-          const rem = 1 - p;
-          if (rem > 0.06) {
-            const r = 2.6 * rem;
-            const bi = Math.min(3, Math.floor(rem * 3.99));
-            redBuckets[bi].push(xs[i], ys[i], r);
-          }
         }
       }
     }
 
-    drawBuckets(isLight ? 0.14 : 0.15);
+    drawBuckets();
   };
 
   const cleanup = () => {
@@ -299,7 +270,7 @@ export function hexWave({ origin, cover, onCovered, ready, onDone }: Opts) {
     onComplete: () => {
       renderIn(inTotal);
       onCovered();
-      const go = () => setTimeout(out, 100);
+      const go = () => setTimeout(out, 20);
       if (ready) {
         let fired = false;
         const fire = () => !fired && ((fired = true), go());

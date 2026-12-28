@@ -29,7 +29,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
     const r = resolver.current;
     resolver.current = null;
-    const t = setTimeout(r, 140);
+    const t = setTimeout(r, 40);
     return () => clearTimeout(t);
   }, [pathname]);
 
