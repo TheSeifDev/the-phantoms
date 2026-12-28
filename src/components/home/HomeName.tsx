@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ArrowUpRight, Cpu, Layers, ShieldCheck, Wrench } from "lucide-react";
-import { gsap, useGSAP, prefersReducedMotion, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Counter, Reveal, WordScrub } from "@/components/ui";
 import { TLink } from "@/components/layout/PageTransition";
 
@@ -36,17 +36,6 @@ const pillars = [
     desc: "Custom dashboards, operational platforms, and developer tools built to solve real bottlenecks.",
   },
 ] as const;
-
-const capabilities = [
-  "Software",
-  "Hardware",
-  "AI Systems",
-  "Web Platforms",
-  "Mobile & Desktop Apps",
-  "Systems Architecture",
-  "Security",
-  "Custom Tools",
-];
 
 export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
   const root = useRef<HTMLElement>(null);
@@ -100,45 +89,6 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
           scrollTrigger: { trigger: q("[data-facts]")[0], start: "top 88%", once: true },
         },
       );
-
-      // "The point" dark identity panel
-      gsap.fromTo(
-        q("[data-identity]"),
-        { y: 36, opacity: 0.88 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: { trigger: q("[data-identity]")[0], start: "top 92%", end: "top 35%", scrub: 0.5 },
-        },
-      );
-
-      const split = SplitText.create(q("[data-point]"), { type: "words" });
-      gsap.fromTo(
-        split.words,
-        { opacity: 0.16 },
-        {
-          opacity: 1,
-          stagger: 0.14,
-          ease: "none",
-          scrollTrigger: { trigger: q("[data-point]")[0], start: "top 82%", end: "bottom 48%", scrub: 0.5 },
-        },
-      );
-
-      gsap.fromTo(
-        q("[data-dual]"),
-        { y: 32, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "expo.out",
-          stagger: 0.12,
-          scrollTrigger: { trigger: q("[data-dual-wrap]")[0], start: "top 84%", once: true },
-        },
-      );
-
-      return () => split.revert();
     },
     { scope: root },
   );
@@ -256,93 +206,6 @@ export function HomeName({ groupPhoto }: { groupPhoto?: string | null }) {
                 <div className="mt-2 text-sm text-muted">{f.note}</div>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 02 — THE POINT (clean dark surface + subtle crimson glow, NO dots) */}
-      <div className="wrap pb-10">
-        <div
-          data-identity
-          className="ink relative overflow-hidden rounded-[var(--r-lg)] border border-white/12 px-6 py-[clamp(4rem,8vw,7rem)] sm:px-12 lg:px-16"
-        >
-          {/* Subtle crimson ambient glow only (dots stay exclusive to Hero) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(58% 52% at 50% 24%, rgba(225,13,13,0.16) 0%, transparent 72%)",
-            }}
-          />
-
-          <div className="relative z-10">
-            <div className="flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-red" />
-              <span className="mono text-[0.68rem] uppercase tracking-[0.2em] text-[#8B8B93]">
-                02 — The point
-              </span>
-            </div>
-
-            <p
-              data-point
-              className="font-display tight mt-6 max-w-[18ch] text-[clamp(2.4rem,6vw,5.4rem)] font-extrabold text-[#F4F4F6]"
-            >
-              We engineer the whole stack so it feels effortless.
-            </p>
-
-            <div data-dual-wrap className="mt-14 grid gap-5 lg:grid-cols-2">
-              <article
-                data-dual
-                className="rounded-[var(--r)] border border-white/10 bg-[#0b0b0f]/85 p-7 backdrop-blur-sm sm:p-9"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="mono text-[0.64rem] uppercase tracking-[0.2em] text-[#8B8B93]">
-                    01 · Architecture &amp; Security
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-red" />
-                </div>
-                <h3 className="font-display mt-5 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-3xl">
-                  The System
-                </h3>
-                <p className="mt-4 text-[0.98rem] leading-relaxed text-[#a8a8b2]">
-                  Software, APIs, databases, AI models, embedded firmware, and security boundaries
-                  designed as one coherent system — typed end to end, audited for real traffic, and
-                  built to stay maintainable long after launch.
-                </p>
-              </article>
-
-              <article
-                data-dual
-                className="rounded-[var(--r)] border border-white/10 bg-[#0b0b0f]/85 p-7 backdrop-blur-sm sm:p-9"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="mono text-[0.64rem] uppercase tracking-[0.2em] text-[#8B8B93]">
-                    02 · Craft &amp; Ownership
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-red" />
-                </div>
-                <h3 className="font-display mt-5 text-2xl font-extrabold tracking-[-0.03em] text-[#F4F4F6] sm:text-3xl">
-                  The Experience
-                </h3>
-                <p className="mt-4 text-[0.98rem] leading-relaxed text-[#a8a8b2]">
-                  Clear hierarchy, purposeful motion, and direct communication with the people
-                  building your product — zero sales layers, weekly working builds, and tools
-                  crafted so complexity stays out of the user&apos;s way.
-                </p>
-              </article>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-white/10 pt-8">
-              {capabilities.map((cap) => (
-                <span
-                  key={cap}
-                  className="mono rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[0.62rem] uppercase tracking-[0.14em] text-[#F4F4F6]/85"
-                >
-                  {cap}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </div>
