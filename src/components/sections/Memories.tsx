@@ -76,7 +76,7 @@ function MemoryFrame({ frame, onOpen, frameRef }: { frame: Frame; onOpen: (index
         </button>
         <div className="mt-2 flex items-center justify-between gap-2 px-1">
           <span className="serif-i whitespace-nowrap text-[1.15rem] leading-none">{CAPTIONS[frame.index]}</span>
-          <span className="mono text-[0.48rem] uppercase tracking-[0.15em] text-ink/45">PH / 0{frame.index + 1}</span>
+          <span className="mono hidden text-[0.48rem] uppercase tracking-[0.15em] text-ink/45 sm:inline">PH / 0{frame.index + 1}</span>
         </div>
         {frame.index === 2 && <span className="absolute -right-4 top-[28%] rotate-12 rounded-full bg-red px-2.5 py-1 text-[0.53rem] font-bold uppercase tracking-[0.16em] text-white shadow-lg">keep this</span>}
       </div>
