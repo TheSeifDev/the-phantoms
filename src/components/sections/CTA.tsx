@@ -151,7 +151,7 @@ export function CTA() {
                     className="group mt-6 flex w-full flex-wrap items-center justify-between gap-3 text-left"
                     aria-label={`Copy ${site.email}`}
                   >
-                    <span className="min-w-0 whitespace-nowrap font-display text-[0.95rem] font-extrabold tracking-[-0.045em] text-[#F4F4F6] sm:text-[clamp(1.2rem,1.7vw,1.6rem)]">
+                    <span className="min-w-0 whitespace-nowrap font-display text-[0.9rem] font-extrabold tracking-[-0.045em] text-[#F4F4F6] sm:text-[clamp(1.2rem,1.7vw,1.6rem)]">
                       {copied ? "Copied to clipboard" : site.email}
                     </span>
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-red text-white transition duration-500 group-hover:rotate-[18deg]">
