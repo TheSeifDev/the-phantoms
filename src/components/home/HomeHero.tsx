@@ -82,7 +82,7 @@ export function HomeHero() {
 
   return (
     <section ref={root} id="intro" data-section="Intro" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-      {/* calm field: breathing dot grid + two soft cool glows */}
+      {/* technical dot grid backdrop */}
       <div data-art aria-hidden className="absolute inset-0 -z-20 origin-center">
         <HeroField />
       </div>
@@ -120,7 +120,7 @@ export function HomeHero() {
           </span>
         </h1>
         <p data-in className="spaced mt-[clamp(0.6rem,1.6vh,1.1rem)] text-center text-fg/80">
-          Product team <span className="text-red">/</span> Web · Apps · SaaS
+          Software &amp; Hardware Studio <span className="text-muted">/</span> Alexandria
         </p>
         <div className="relative mt-1">
           <div data-script className="script text-[clamp(2rem,4.2vw,3.7rem)] leading-[1.25] text-fg">
@@ -134,22 +134,22 @@ export function HomeHero() {
 
       {/* bottom bar */}
       <div className="wrap relative mt-auto grid gap-3 pb-5 pt-8 sm:pb-6 lg:grid-cols-12 lg:items-end">
-        <div data-in className="glass p-5 sm:p-6 lg:col-span-5">
+        <div data-in className="card p-5 sm:p-6 lg:col-span-5">
           <p className="max-w-md text-[0.95rem] leading-relaxed text-fg/85">
             A 35-person team from Alexandria that designs, engineers and launches websites, apps and SaaS people actually trust.
           </p>
-          <p className="ar mt-2 text-base font-semibold text-muted">فريق بيبني منتجات بجد.</p>
+          <p className="ar mt-2 text-base font-semibold text-muted" dir="rtl">من خلف الشاشة إلى أرض الواقع</p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Button href="/contact" variant="red" cursor="START">
               Start a project
             </Button>
-            <Button href="/work" variant="ghost">
-              See the work
+            <Button href="/brand" variant="ghost">
+              Brand &amp; Mark
             </Button>
           </div>
         </div>
         <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-          <div data-in className="glass flex items-center justify-between gap-6 p-5">
+          <div data-in className="card flex items-center justify-between gap-6 p-5">
             <div className="mono space-y-1 text-[0.64rem] uppercase tracking-[0.16em] text-muted">
               <div className="flex items-center gap-2">
                 <span className="status-dot pulse-dot" /> Open for new projects

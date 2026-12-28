@@ -68,7 +68,7 @@ export function SectionHead({
     <div className={`grid gap-8 lg:grid-cols-12 lg:items-end ${className}`}>
       <div className="lg:col-span-8">
         <div className="flex items-center gap-4">
-          <span className="mono text-[0.7rem] text-red">{index}</span>
+          <span className="mono text-[0.7rem] text-muted">{index}</span>
           <span className="label">{label}</span>
         </div>
         <Reveal as="h2" className={`font-display tight mt-6 text-[clamp(2.7rem,6.6vw,6.6rem)] font-extrabold ${titleClass}`}>

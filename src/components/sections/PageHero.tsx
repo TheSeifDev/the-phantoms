@@ -63,7 +63,7 @@ export function PageHero({
 
   return (
     <section ref={root} className="relative isolate overflow-hidden pb-[clamp(3rem,6vw,5rem)] pt-[clamp(7.5rem,17vh,11rem)]">
-      {/* abstract cold-light field — no photographic hero backgrounds */}
+      {/* sharp architectural grid backdrop — no photographic hero backgrounds */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="page-hero-field absolute inset-0" />
         <div data-ph-orbit className="absolute right-[-14vw] top-[6%] hidden aspect-square w-[min(46vw,40rem)] text-fg md:block lg:right-[-6vw] lg:w-[min(38vw,34rem)]">
@@ -87,7 +87,7 @@ export function PageHero({
       <div className="wrap relative">
         <div data-ph-in className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="mono text-[0.7rem] text-red">{index}</span>
+            <span className="mono text-[0.7rem] text-muted">{index}</span>
             <span className="label">{label}</span>
           </div>
           <div className="mono hidden items-center gap-3 text-[0.64rem] uppercase tracking-[0.18em] text-muted sm:flex">
@@ -107,7 +107,7 @@ export function PageHero({
         <div data-ph-rule className="mt-[clamp(2rem,5vh,3.5rem)] h-px origin-left bg-line-strong" style={{ background: "var(--line-strong)" }} />
 
         <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="glass max-w-xl rounded-[var(--r)] p-5 sm:p-6 lg:col-span-6">
+          <div className="card max-w-xl p-5 sm:p-6 lg:col-span-6">
             {ar && (
               <p data-ph-in className="ar text-[clamp(1.25rem,2.2vw,1.9rem)] font-semibold">
                 {ar}
@@ -122,7 +122,7 @@ export function PageHero({
           {meta && (
             <dl data-ph-in className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:col-span-4 lg:col-start-8 lg:grid-cols-2">
               {meta.map(([k, v]) => (
-                <div key={k} className="glass rounded-[var(--r-sm)] px-4 py-3">
+                <div key={k} className="card px-4 py-3">
                   <dt className="mono text-[0.58rem] uppercase tracking-[0.18em] text-muted">{k}</dt>
                   <dd className="font-display mt-1 text-lg font-bold tracking-[-0.02em]">{v}</dd>
                 </div>
